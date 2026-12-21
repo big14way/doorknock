@@ -1,0 +1,71 @@
+
+> base-builder-vault@1.0.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.33
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ⚠ Compiled with warnings
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/bubbywo/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/utils/helpers.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/client.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/index.js
+./config/wagmi.ts
+./context/Web3Modal.tsx
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/bubbywo/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/utils/helpers.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/client.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/index.js
+./config/wagmi.ts
+./context/Web3Modal.tsx
+
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+(node:84197) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    12.6 kB         525 kB
+└ ƒ /_not-found                          880 B          89.6 kB
++ First Load JS shared by all            88.7 kB
+  ├ chunks/2117-9d80f88f937934f7.js      31.9 kB
+  ├ chunks/fd9d1056-76ef4ce4d9db9dd9.js  53.6 kB
+  └ other shared chunks (total)          3.21 kB
+
+
+ƒ  (Dynamic)  server-rendered on demand
+

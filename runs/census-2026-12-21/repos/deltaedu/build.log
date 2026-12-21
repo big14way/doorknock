@@ -1,0 +1,96 @@
+
+> deltaedu@1.0.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.5
+  - Experiments (use with caution):
+    · instrumentationHook
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (128kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ⚠ Compiled with warnings
+
+./node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js
+A Node.js API is used (process.versions at line: 39) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js
+./node_modules/@supabase/realtime-js/dist/module/index.js
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+
+./node_modules/@supabase/supabase-js/dist/module/index.js
+A Node.js API is used (process.version at line: 32) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/@supabase/supabase-js/dist/module/index.js
+./node_modules/@supabase/ssr/dist/module/createBrowserClient.js
+./node_modules/@supabase/ssr/dist/module/index.js
+
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/21) ...
+   Generating static pages (5/21) 
+   Generating static pages (10/21) 
+   Generating static pages (15/21) 
+ ✓ Generating static pages (21/21)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    172 B          94.1 kB
+├ ○ /_not-found                          871 B            88 kB
+├ ƒ /api/activity/log                    0 B                0 B
+├ ƒ /api/activity/recent                 0 B                0 B
+├ ƒ /api/auth/login                      0 B                0 B
+├ ƒ /api/auth/logout                     0 B                0 B
+├ ƒ /api/auth/register                   0 B                0 B
+├ ƒ /api/chat                            0 B                0 B
+├ ƒ /api/dashboard/stats                 0 B                0 B
+├ ƒ /api/notes                           0 B                0 B
+├ ƒ /api/notes/[id]                      0 B                0 B
+├ ƒ /api/notes/upload                    0 B                0 B
+├ ƒ /api/profile                         0 B                0 B
+├ ƒ /api/quiz/[id]                       0 B                0 B
+├ ƒ /api/quiz/generate                   0 B                0 B
+├ ƒ /api/quiz/history                    0 B                0 B
+├ ƒ /api/quiz/results                    0 B                0 B
+├ ƒ /api/study-sessions                  0 B                0 B
+├ ○ /api/test-env                        0 B                0 B
+├ ƒ /api/upload                          0 B                0 B
+├ ○ /dashboard                           3.82 kB         155 kB
+├ ○ /dashboard/notes                     2.58 kB         159 kB
+├ ƒ /dashboard/notes/[id]                2.97 kB         154 kB
+├ ○ /dashboard/notes/upload              19.5 kB         176 kB
+├ ƒ /dashboard/quiz/[quizId]             4.93 kB        98.8 kB
+├ ○ /dashboard/quiz/generate             2.53 kB         154 kB
+├ ○ /dashboard/tutor                     3.62 kB         103 kB
+├ ○ /login                               1.96 kB         153 kB
+└ ○ /register                            2.17 kB         153 kB
++ First Load JS shared by all            87.1 kB
+  ├ chunks/23-9a9d3d34fd9bcb9f.js        31.5 kB
+  ├ chunks/fd9d1056-79c5ad9da5262500.js  53.6 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+ƒ Middleware                             75.7 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

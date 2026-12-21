@@ -1,0 +1,116 @@
+
+> frontend@0.1.0 build
+> next build --turbopack
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * ~/Developer/doorknock-run/.work/event/frontend/package-lock.json
+   * ~/Developer/doorknock-run/.work/event/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.5.3 (Turbopack)
+
+   Creating an optimized production build ...
+(node:65114) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ Finished writing to disk in 250ms
+ ✓ Compiled successfully in 4.7s
+   Linting and checking validity of types ...
+
+./src/app/create-event/page.tsx
+12:65  Warning: 'ArrowLeft' is defined but never used.  @typescript-eslint/no-unused-vars
+17:11  Warning: 'address' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+258:25  Warning: Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images.  jsx-a11y/alt-text
+
+./src/app/dashboard/page.tsx
+3:22  Warning: 'useBalance' is defined but never used.  @typescript-eslint/no-unused-vars
+9:10  Warning: 'useRecentTickets' is defined but never used.  @typescript-eslint/no-unused-vars
+9:28  Warning: 'useUserTickets' is defined but never used.  @typescript-eslint/no-unused-vars
+9:44  Warning: 'formatPrice' is defined but never used.  @typescript-eslint/no-unused-vars
+10:30  Warning: 'useState' is defined but never used.  @typescript-eslint/no-unused-vars
+12:10  Warning: 'toast' is defined but never used.  @typescript-eslint/no-unused-vars
+14:27  Warning: 'useReadContracts' is defined but never used.  @typescript-eslint/no-unused-vars
+20:31  Warning: 'userStatsLoading' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+23:17  Warning: 'totalTickets' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+23:42  Warning: 'loadingTotalTickets' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+30:47  Warning: 'loadingRecentTickets' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+71:13  Warning: 'Ticket' is defined but never used.  @typescript-eslint/no-unused-vars
+286:37  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/marketplace/[id]/page.tsx
+8:126  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/marketplace/page.tsx
+14:32  Warning: 'MarketplaceEvent' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/page.tsx
+6:10  Warning: 'Badge' is defined but never used.  @typescript-eslint/no-unused-vars
+7:32  Warning: 'MapPin' is defined but never used.  @typescript-eslint/no-unused-vars
+7:40  Warning: 'Users' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/tickets/page.tsx
+5:10  Warning: 'WalletConnectButton' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/ticket-management-system.tsx
+3:40  Warning: 'use' is defined but never used.  @typescript-eslint/no-unused-vars
+26:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+544:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+641:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/wallet-connect-button.tsx
+89:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/10) ...
+(node:65175) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ReferenceError: location is not defined
+    at B (.next/server/chunks/ssr/_work_event_frontend_src_app_create-event_page_tsx_9909e5a5._.js:1:2643)
+ReferenceError: location is not defined
+    at x (.next/server/chunks/ssr/_work_event_frontend_ab9d859f._.js:1:2790)
+   Generating static pages (2/10) 
+   Generating static pages (4/10) 
+   Generating static pages (7/10) 
+ ✓ Generating static pages (10/10)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                         Size  First Load JS
+┌ ○ /                              14 kB         388 kB
+├ ○ /_not-found                      0 B         374 kB
+├ ○ /create-event                10.3 kB         385 kB
+├ ○ /dashboard                   7.35 kB         382 kB
+├ ○ /marketplace                 13.8 kB         388 kB
+├ ƒ /marketplace/[id]            18.8 kB         393 kB
+├ ○ /resources                       0 B         374 kB
+└ ○ /tickets                     51.8 kB         426 kB
++ First Load JS shared by all     396 kB
+  ├ chunks/0213d9af5cc5fb16.js   17.2 kB
+  ├ chunks/1cbf9669e0b31bfe.js   11.3 kB
+  ├ chunks/2ceefe113bd8bce0.js   10.3 kB
+  ├ chunks/393321315c6efdef.js   11.9 kB
+  ├ chunks/4cab254cb7683b5e.js   25.8 kB
+  ├ chunks/6bacf282eb978e7d.js   11.5 kB
+  ├ chunks/7d38649da4e2f4e1.js   11.2 kB
+  ├ chunks/7f51c9b93b26c1f9.js   23.8 kB
+  ├ chunks/9de2b1a0ed5099e0.js   12.3 kB
+  ├ chunks/b28affb86cbfe110.js   99.9 kB
+  ├ chunks/b749d40f44defff9.js   59.2 kB
+  ├ chunks/d9ea0199969f1ffe.js   22.8 kB
+  ├ chunks/f6dfd8227ac88045.js     13 kB
+  ├ chunks/4e5ead8c29f958da.css  16.1 kB
+  └ other shared chunks (total)  49.5 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

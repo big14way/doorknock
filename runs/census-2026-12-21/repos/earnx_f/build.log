@@ -1,0 +1,151 @@
+
+> frontend@0.1.0 build
+> craco build
+
+Creating an optimized production build...
+Browserslist: browsers data (caniuse-lite) is 16 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 16 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+Treating warnings as errors because process.env.CI = true.
+Most CI servers set it automatically.
+
+Failed to compile.
+
+[eslint] 
+src/App.tsx
+  Line 121:6:  React Hook useEffect has a missing dependency: 'activeTab'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src/components/NFTInvoiceGallery.tsx
+  Line 4:33:   'ExternalLink' is defined but never used                  @typescript-eslint/no-unused-vars
+  Line 4:33:   'ExternalLink' is defined but never used                  no-unused-vars
+  Line 4:47:   'Hash' is defined but never used                          @typescript-eslint/no-unused-vars
+  Line 4:47:   'Hash' is defined but never used                          no-unused-vars
+  Line 5:10:   'Users' is defined but never used                         @typescript-eslint/no-unused-vars
+  Line 5:10:   'Users' is defined but never used                         no-unused-vars
+  Line 5:17:   'MapPin' is defined but never used                        @typescript-eslint/no-unused-vars
+  Line 5:17:   'MapPin' is defined but never used                        no-unused-vars
+  Line 5:25:   'Calendar' is defined but never used                      @typescript-eslint/no-unused-vars
+  Line 5:25:   'Calendar' is defined but never used                      no-unused-vars
+  Line 5:35:   'Target' is defined but never used                        @typescript-eslint/no-unused-vars
+  Line 5:35:   'Target' is defined but never used                        no-unused-vars
+  Line 5:43:   'Zap' is defined but never used                           @typescript-eslint/no-unused-vars
+  Line 5:43:   'Zap' is defined but never used                           no-unused-vars
+  Line 6:3:    'Download' is defined but never used                      @typescript-eslint/no-unused-vars
+  Line 6:3:    'Download' is defined but never used                      no-unused-vars
+  Line 6:13:   'Upload' is defined but never used                        @typescript-eslint/no-unused-vars
+  Line 6:13:   'Upload' is defined but never used                        no-unused-vars
+  Line 6:47:   'XCircle' is defined but never used                       @typescript-eslint/no-unused-vars
+  Line 6:47:   'XCircle' is defined but never used                       no-unused-vars
+  Line 7:3:    'Calculator' is defined but never used                    @typescript-eslint/no-unused-vars
+  Line 7:3:    'Calculator' is defined but never used                    no-unused-vars
+  Line 7:15:   'ArrowRight' is defined but never used                    @typescript-eslint/no-unused-vars
+  Line 7:15:   'ArrowRight' is defined but never used                    no-unused-vars
+  Line 18:5:   'error' is assigned a value but never used                @typescript-eslint/no-unused-vars
+  Line 18:5:   'error' is assigned a value but never used                no-unused-vars
+  Line 31:16:  'earnXLoading' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  Line 31:16:  'earnXLoading' is assigned a value but never used         no-unused-vars
+  Line 32:5:   'address' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  Line 32:5:   'address' is assigned a value but never used              no-unused-vars
+  Line 36:10:  'selectedOpportunity' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  Line 36:10:  'selectedOpportunity' is assigned a value but never used  no-unused-vars
+
+src/components/layout/Navigation.tsx
+  Line 6:45:  'Flame' is defined but never used  @typescript-eslint/no-unused-vars
+  Line 6:45:  'Flame' is defined but never used  no-unused-vars
+
+src/components/pages/Dashboard.tsx
+  Line 5:3:     'Shield' is defined but never used                                                                                       @typescript-eslint/no-unused-vars
+  Line 5:3:     'Shield' is defined but never used                                                                                       no-unused-vars
+  Line 6:62:    'ArrowDownRight' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+  Line 6:62:    'ArrowDownRight' is defined but never used                                                                               no-unused-vars
+  Line 7:3:     'Users' is defined but never used                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:     'Users' is defined but never used                                                                                        no-unused-vars
+  Line 69:6:    React Hook useCallback has a missing dependency: 'removeNotification'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 164:5:   'getInvoiceDetails' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  Line 164:5:   'getInvoiceDetails' is assigned a value but never used                                                                   no-unused-vars
+  Line 165:5:   'getVerificationData' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  Line 165:5:   'getVerificationData' is assigned a value but never used                                                                 no-unused-vars
+  Line 178:27:  'setFunctionsConfig' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+  Line 178:27:  'setFunctionsConfig' is assigned a value but never used                                                                  no-unused-vars
+  Line 179:33:  'setLastFunctionsResponse' is assigned a value but never used                                                            @typescript-eslint/no-unused-vars
+  Line 179:33:  'setLastFunctionsResponse' is assigned a value but never used                                                            no-unused-vars
+
+src/components/pages/InvestPage.tsx
+  Line 3:10:    'Shield' is defined but never used                               @typescript-eslint/no-unused-vars
+  Line 3:10:    'Shield' is defined but never used                               no-unused-vars
+  Line 3:18:    'Clock' is defined but never used                                @typescript-eslint/no-unused-vars
+  Line 3:18:    'Clock' is defined but never used                                no-unused-vars
+  Line 3:25:    'ExternalLink' is defined but never used                         @typescript-eslint/no-unused-vars
+  Line 3:25:    'ExternalLink' is defined but never used                         no-unused-vars
+  Line 3:111:   'CheckCircle' is defined but never used                          @typescript-eslint/no-unused-vars
+  Line 3:111:   'CheckCircle' is defined but never used                          no-unused-vars
+  Line 3:124:   'MapPin' is defined but never used                               @typescript-eslint/no-unused-vars
+  Line 3:124:   'MapPin' is defined but never used                               no-unused-vars
+  Line 3:132:   'Building' is defined but never used                             @typescript-eslint/no-unused-vars
+  Line 3:132:   'Building' is defined but never used                             no-unused-vars
+  Line 3:142:   'Users' is defined but never used                                @typescript-eslint/no-unused-vars
+  Line 3:142:   'Users' is defined but never used                                no-unused-vars
+  Line 6:30:    'LoadingSkeleton' is defined but never used                      @typescript-eslint/no-unused-vars
+  Line 6:30:    'LoadingSkeleton' is defined but never used                      no-unused-vars
+  Line 100:7:   'isValidOpportunity' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  Line 100:7:   'isValidOpportunity' is assigned a value but never used          no-unused-vars
+  Line 111:7:   'isValidPortfolioInvestment' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  Line 111:7:   'isValidPortfolioInvestment' is assigned a value but never used  no-unused-vars
+  Line 125:5:   'isLoading' is assigned a value but never used                   @typescript-eslint/no-unused-vars
+  Line 125:5:   'isLoading' is assigned a value but never used                   no-unused-vars
+  Line 130:5:   'fAssetBalances' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  Line 130:5:   'fAssetBalances' is assigned a value but never used              no-unused-vars
+  Line 132:5:   'investInInvoice' is assigned a value but never used             @typescript-eslint/no-unused-vars
+  Line 132:5:   'investInInvoice' is assigned a value but never used             no-unused-vars
+  Line 134:5:   'mintFAssets' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  Line 134:5:   'mintFAssets' is assigned a value but never used                 no-unused-vars
+  Line 135:5:   'approveUSDC' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  Line 135:5:   'approveUSDC' is assigned a value but never used                 no-unused-vars
+  Line 136:5:   'getUSDCAllowance' is assigned a value but never used            @typescript-eslint/no-unused-vars
+  Line 136:5:   'getUSDCAllowance' is assigned a value but never used            no-unused-vars
+  Line 138:5:   'contractAddresses' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  Line 138:5:   'contractAddresses' is assigned a value but never used           no-unused-vars
+  Line 146:16:  'hybridLoading' is assigned a value but never used               @typescript-eslint/no-unused-vars
+  Line 146:16:  'hybridLoading' is assigned a value but never used               no-unused-vars
+  Line 147:12:  'hybridError' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  Line 147:12:  'hybridError' is assigned a value but never used                 no-unused-vars
+
+src/components/pages/TransactionHistory.tsx
+  Line 4:46:  'Filter' is defined but never used                                                                                         @typescript-eslint/no-unused-vars
+  Line 4:46:  'Filter' is defined but never used                                                                                         no-unused-vars
+  Line 4:62:  'Calendar' is defined but never used                                                                                       @typescript-eslint/no-unused-vars
+  Line 4:62:  'Calendar' is defined but never used                                                                                       no-unused-vars
+  Line 5:3:   'ArrowUpDown' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:   'ArrowUpDown' is defined but never used                                                                                    no-unused-vars
+  Line 5:61:  'Eye' is defined but never used                                                                                            @typescript-eslint/no-unused-vars
+  Line 5:61:  'Eye' is defined but never used                                                                                            no-unused-vars
+  Line 6:24:  'Award' is defined but never used                                                                                          @typescript-eslint/no-unused-vars
+  Line 6:24:  'Award' is defined but never used                                                                                          no-unused-vars
+  Line 41:6:  React Hook useEffect has a missing dependency: 'loadTransactionHistory'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src/components/ui/TransactionNotification.tsx
+  Line 247:6:  React Hook useEffect has a missing dependency: 'addNotification'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src/hooks/useEarnX.ts
+  Line 111:11:  'InvoiceSubmission' is defined but never used                                                                                                                     @typescript-eslint/no-unused-vars
+  Line 111:11:  'InvoiceSubmission' is defined but never used                                                                                                                     no-unused-vars
+  Line 165:15:  'timestamp' is assigned a value but never used                                                                                                                    @typescript-eslint/no-unused-vars
+  Line 165:15:  'timestamp' is assigned a value but never used                                                                                                                    no-unused-vars
+  Line 521:6:   React Hook useCallback has missing dependencies: 'generateSecureInvoiceId' and 'requestBusinessVerification'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 692:9:   'mockBalance' is assigned a value but never used                                                                                                                  @typescript-eslint/no-unused-vars
+  Line 692:9:   'mockBalance' is assigned a value but never used                                                                                                                  no-unused-vars
+
+src/hooks/useMarketData.ts
+  Line 5:10:  'useReadContract' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 5:10:  'useReadContract' is defined but never used        no-unused-vars
+  Line 12:7:  'WNAT_ADDRESS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  Line 12:7:  'WNAT_ADDRESS' is assigned a value but never used  no-unused-vars
+
+src/utils/transactionUtils.ts
+  Line 276:1:  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+

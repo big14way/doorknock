@@ -1,0 +1,9 @@
+npm warn deprecated vitest-environment-clarinet@2.6.0: Please ugprade to vitest-environment-clarinet >= v3 and use @stacks/clarinet-sdk
+npm warn deprecated @hirosystems/clarinet-sdk@3.8.1: The Clarinet SDK has been moved to @stacks/clarinet-sdk
+npm warn deprecated @hirosystems/clarinet-sdk-wasm@3.8.1: The Clarinet SDK has been moved to @stacks/clarinet-sdk-wasm
+
+added 79 packages in 2s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

@@ -1,0 +1,130 @@
+Compiled 7 Solidity files successfully (evm target: paris).
+
+
+  🚩 Challenge 4: ⚖️ 🪙 DEX
+    Checkpoint 2: Reserves
+      Deploying the contracts and testing the init function
+	  💦 Expecting total liquidity to be 0 before initializing.  Total liquidity: 0.0
+	  🔰 Calling init with 5 Eth
+	  💦 Expecting new total liquidity to be 5.  Total liquidity: 5.0
+        ✔ Should deploy contracts (97ms)
+    Checkpoint 3: Price
+      price()
+        ✔ Should calculate the price correctly
+    Checkpoint 4: Trading
+	  🛫 Deploying new contracts...
+      ethToToken()
+	  💵 Dex contract's initial Eth balance: 5.0
+	  📞 Calling ethToToken with a value of 1 Eth...
+	  🔰 Initializing...
+	  🔼 Expecting the Eth value emitted to be 1.  Value: 1.0
+	  💵 Dex contract's new Eth balance: 6.0
+	  💵 Expecting final Dex balance to have increased by 1...
+        ✔ Should be able to send 1 Ether to DEX in exchange for _ $BAL
+        ✔ Should revert if 0 ETH sent
+	  💵 User2 initial $BAL balance: 10.0
+	  🥈 User2 calling ethToToken with value of 1 ETH...
+	  💵 User2 new $BAL balance: 10.594003828649592291
+	  💵 User3 initial $BAL balance: 10.0
+	  🥉 User3 calling ethToToken with value of 1 ETH...
+	  💵 User3 new $BAL balance: 10.445669997736345348
+	  💵 Expecting User2 to have aquired more $BAL than User3...
+        ✔ Should send less tokens after the first trade (ethToToken called)
+        ✔ Should emit an event when ethToToken() called
+	  💵 User3 initial $BAL balance: 10.445669997736345348
+	  🥉 User3 calling ethToToken with value of 1 ETH...
+	  💵 User3 new $BAL balance: 10.723151484632512447
+	  🥉 Expecting user3's $BAL balance to increase by the correct amount...
+        ✔ Should transfer tokens to purchaser after trade
+      tokenToEth()
+	  💵 Initial Ballons $BAL balance: 2.504847925843032998
+	  💵 Initial DEX Eth balance: 10.0
+	  📞 Calling tokenToEth with 1 Eth...
+	  💵 Final Ballons $BAL balance: 3.504847925843032998
+	  💵 Final DEX Eth balance: 7.152931763134794745
+	  🎈 Expecting the $BAL balance of the Ballon contract to have increased by 1...
+	  ⚖️ Expecting the balance of the Dex contract to have decreased...
+        ✔ Should send 1 $BAL to DEX in exchange for _ $ETH
+        ✔ Should revert if 0 tokens sent to the DEX
+        ✔ Should emit event TokenToEthSwap when tokenToEth() called
+	  💵 Initial Dex balance: 5.568810512190956194
+	  📞 Calling tokenToEth with 1 Eth...
+	  💵 Next Dex balance: 4.55967609853781079  Eth sent: 1.009134413653145404
+	  📞 Calling tokenToEth with 1 Eth...
+	  💵 Final Dex balance: 3.860490709692721646  Eth sent: 0.699185388845089144
+	  ➖ Expecting the first call to get more Eth than the second...
+        ✔ Should send less eth after the first trade (tokenToEth() called)
+    Checkpoint 5: Liquidity
+      deposit()
+	  🛫 Deploying new contracts...
+	  💵 Approving 100 ETH...
+	  ⚖️ Starting Dex liquidity 5.0
+	  ⚖️ Expecting user's liquidity to be 0. Liquidity: 0.0
+	  🔼 Expecting the deposit function to emit correctly...
+	  💸 Final liquidity should increase by 5.  Final liquidity: 10.0
+	  ⚖️ User's liquidity provided should be 5. LP: 5.0
+        ✔ Should increase liquidity in the pool when ETH is deposited
+        ✔ Should revert if 0 ETH deposited
+      withdraw()
+	  🛫 Deploying new contracts...
+	  ⚖️ Starting liquidity: 5.0
+	  💵 User's starting $BAL balance: 975.0
+	  🔽 Calling withdraw with with a value of 1 Eth...
+	  💵 User's new $BAL balance: 976.0
+	  🎈 Expecting the balance to have increased by 1 976.0
+	  🔽 Expecting the Eth withdrawn emit to be 1...
+	  🔽 Expecting the $BAL withdrawn emit to be 1...
+        ✔ Should withdraw 1 ETH and 1 $BAL when pool is at a 1:1 ratio
+	  ✋ Expecting withdraw to revert when there is not enough liquidity...
+        ✔ Should revert if sender does not have enough liqudity
+	  ⚖️ Initial liquidity: 4.0
+	  📞 Calling withdraw with 1 Eth...
+	  ⚖️ Final liquidity: 3.0
+	  🔼 Emitted liquidity removed: 1.0
+        ✔ Should decrease total liquidity
+        ✔ Should emit event LiquidityWithdrawn when withdraw() called
+
+
+  17 passing (2s)
+
+·············································································································
+|  [32m[1mSolidity and Network Configuration[22m[39m                                                                       │
+························|·················|···············|·················|································
+|  [36mSolidity: 0.8.20[39m     ·  [36mOptim: true[39m    ·  [36mRuns: 200[39m    ·  [36mviaIR: false[39m   ·     [36mBlock: 30,000,000 gas[39m     │
+························|·················|···············|·················|································
+|  [32m[1mMethods[22m[39m                                                                                                  │
+························|·················|···············|·················|················|···············
+|  [32m[1mContracts / Methods[22m[39m  ·  [1mMin[22m            ·  [1mMax[22m          ·  [1mAvg[22m            ·  [1m# calls[22m       ·  [1musd (avg)[22m   │
+························|·················|···············|·················|················|···············
+|  [1mBalloons[22m             ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      approve          ·              [90m-[39m  ·            [90m-[39m  ·         46,383  ·             5  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|      transfer         ·         [36m51,608[39m  ·       [31m51,620[39m  ·         51,614  ·             6  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|  [1mDEX[22m                  ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      deposit          ·              [90m-[39m  ·            [90m-[39m  ·         75,784  ·             2  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|      ethToToken       ·              [90m-[39m  ·            [90m-[39m  ·         42,411  ·             9  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|      init             ·              [90m-[39m  ·            [90m-[39m  ·        106,756  ·             4  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|      tokenToEth       ·              [90m-[39m  ·            [90m-[39m  ·         55,307  ·             7  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|      withdraw         ·              [90m-[39m  ·            [90m-[39m  ·         60,419  ·             6  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|  [32m[1mDeployments[22m[39m                            ·                                 ·  [1m% of limit[22m    ·              │
+························|·················|···············|·················|················|···············
+|  [1mBalloons[22m             ·              [90m-[39m  ·            [90m-[39m  ·        552,631  ·         1.8 %  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|  [1mDEX[22m                  ·        [36m858,172[39m  ·      [31m858,184[39m  ·        858,181  ·         2.9 %  ·           [32m[90m-[39m[32m[39m  │
+························|·················|···············|·················|················|···············
+|  [32m[1mKey[22m[39m                                                                                                      │
+·············································································································
+|  [35m[1m◯[22m[39m  Execution gas for this method does not include intrinsic gas overhead                                 │
+·············································································································
+|  [35m[1m△[22m[39m  Cost was non-zero but below the precision setting for the currency display (see options)              │
+·············································································································
+|  [35mToolchain:[39m  hardhat                                                                                      │
+·············································································································

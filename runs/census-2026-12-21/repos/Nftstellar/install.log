@@ -1,0 +1,11 @@
+npm warn deprecated js-xdr@1.3.0: ⚠️ This package has moved to @stellar/js-xdr! 🚚
+npm warn deprecated stellar-sdk@10.4.1: ⚠️ This package has moved to @stellar/stellar-sdk! 🚚
+npm warn deprecated stellar-base@8.2.2: ⚠️ This package has moved to @stellar/stellar-base! 🚚
+npm warn deprecated soroban-client@1.0.1: ⚠️ This package is now deprecated: transition to @stellar/stellar-sdk@latest, instead! 🚚 All future updates and bug fixes will happen there. Please refer to the migration guide for details on porting your codebase: https://github.com/stellar/js-soroban-client/tree/main/docs/migration.md
+npm warn deprecated stellar-base@10.0.0: ⚠️ This package has moved to @stellar/stellar-base! 🚚
+
+added 86 packages in 16s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   sodium-native@3.4.1 (install: node-gyp-build)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

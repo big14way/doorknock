@@ -1,0 +1,18 @@
+➤ YN0050: The --frozen-lockfile option is deprecated; use --immutable and/or --immutable-cache instead
+
+➤ YN0087: Migrated your project to the latest Yarn version 🚀
+
+➤ YN0000: · Yarn 4.18.1
+➤ YN0000: ┌ Resolution step
+➤ YN0085: │ + @craco/craco@npm:7.1.0, @emotion/react@npm:11.14.0, @emotion/styled@npm:11.14.0, @lifi/sdk@npm:3.7.9, @metamask/delegation-toolkit@npm:0.11.0, and 1689 more.
+➤ YN0000: └ Completed in 6s 933ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ typescript is listed by your project with version 4.9.5 (pfaa041), which doesn't satisfy what viem and other dependencies request (but they have non-overlapping ranges!).
+➤ YN0002: │ global-usdc-remittance-platform@workspace:. doesn't provide @ethersproject/abi (p0b6ed0), requested by @typechain/ethers-v5.
+➤ YN0002: │ global-usdc-remittance-platform@workspace:. doesn't provide @ethersproject/providers (pc08f95), requested by @typechain/ethers-v5.
+➤ YN0002: │ global-usdc-remittance-platform@workspace:. doesn't provide @testing-library/dom (pcd2f4a), requested by @testing-library/user-event.
+➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+➤ YN0028: │ The lockfile would have been modified by this install, which is explicitly forbidden.
+➤ YN0000: └ Completed
+➤ YN0000: · Failed with errors in 7s 1ms

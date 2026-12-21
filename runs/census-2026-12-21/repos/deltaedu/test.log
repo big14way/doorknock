@@ -1,0 +1,13 @@
+
+> deltaedu@1.0.0 test
+> jest
+
+PASS src/__tests__/lib/env.test.ts
+PASS src/__tests__/hooks/useStudyTimeTracker.test.tsx
+PASS src/__tests__/components/ErrorBoundary.test.tsx
+
+Test Suites: 3 passed, 3 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        0.791 s
+Ran all test suites.

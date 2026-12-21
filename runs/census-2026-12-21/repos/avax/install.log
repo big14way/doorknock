@@ -1,0 +1,38 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @reown/appkit-adapter-wagmi@1.8.12
+npm error Found: @wagmi/core@2.17.3
+npm error node_modules/@wagmi/core
+npm error   peer @wagmi/core@"2.17.3" from @wagmi/connectors@5.8.5
+npm error   node_modules/@wagmi/connectors
+npm error     @wagmi/connectors@"5.8.5" from wagmi@2.15.6
+npm error     node_modules/wagmi
+npm error       wagmi@"^2.15.6" from the root project
+npm error       2 more (@rainbow-me/rainbowkit, porto)
+npm error   peer @wagmi/core@">=2.16.3" from porto@0.2.34
+npm error   node_modules/porto
+npm error     porto@"0.2.34" from @wagmi/connectors@6.1.1
+npm error     node_modules/@reown/appkit-adapter-wagmi/node_modules/@wagmi/connectors
+npm error       optional @wagmi/connectors@">=5.9.9" from @reown/appkit-adapter-wagmi@1.8.12
+npm error       node_modules/@reown/appkit-adapter-wagmi
+npm error         @reown/appkit-adapter-wagmi@"^1.8.12" from the root project
+npm error   1 more (wagmi)
+npm error
+npm error Could not resolve dependency:
+npm error peer @wagmi/core@">=2.21.2" from @reown/appkit-adapter-wagmi@1.8.12
+npm error node_modules/@reown/appkit-adapter-wagmi
+npm error   @reown/appkit-adapter-wagmi@"^1.8.12" from the root project
+npm error
+npm error Conflicting peer dependency: @wagmi/core@3.6.10
+npm error node_modules/@wagmi/core
+npm error   peer @wagmi/core@">=2.21.2" from @reown/appkit-adapter-wagmi@1.8.12
+npm error   node_modules/@reown/appkit-adapter-wagmi
+npm error     @reown/appkit-adapter-wagmi@"^1.8.12" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error ~/.npm/_logs/2026-12-21T21_26_45_990Z-eresolve-report.txt
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-21T21_26_45_990Z-debug-0.log

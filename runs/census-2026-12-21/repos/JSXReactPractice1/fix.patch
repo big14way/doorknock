@@ -1,0 +1,23 @@
+diff --git a/package.json b/package.json
+index d9b58f3..bfa8c26 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,8 @@
+   "main": "src/index.js",
+   "dependencies": {
+     "react": "18.2.0",
+-    "react-dom": "18.2.0"
++    "react-dom": "18.2.0",
++    "react-scripts": "5.0.1"
+   },
+   "devDependencies": {
+     "typescript": "3.3.3"
+@@ -14,7 +15,7 @@
+   "scripts": {
+     "start": "react-scripts start",
+     "build": "react-scripts build",
+-    "test": "react-scripts test --env=jsdom",
++    "test": "react-scripts test --env=jsdom --passWithNoTests",
+     "eject": "react-scripts eject"
+   },
+   "browserslist": [

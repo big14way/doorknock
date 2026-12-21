@@ -1,0 +1,114 @@
+
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v7.1.9 [32mbuilding for production...[36m[39m
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+transforming...
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[33mnode_modules/@reown/appkit-universal-connector/node_modules/@walletconnect/utils/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "node_modules/@reown/appkit-universal-connector/node_modules/@walletconnect/utils/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[33mnode_modules/@reown/appkit-universal-connector/node_modules/@walletconnect/utils/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "node_modules/@reown/appkit-universal-connector/node_modules/@walletconnect/utils/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[32m✓[39m 2277 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                    [39m[1m[2m  0.62 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-DWeWo-AM.css                     [39m[1m[2m 22.88 kB[22m[1m[22m[2m │ gzip:   4.96 kB[22m
+[2mdist/[22m[2massets/[22m[36mcursor-CmvgiemM.js                     [39m[1m[2m  0.24 kB[22m[1m[22m[2m │ gzip:   0.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mcircle-w9iKePsT.js                     [39m[1m[2m  0.28 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-left-DUwn9COt.js               [39m[1m[2m  0.38 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-top-Bnlgx7Oc.js                [39m[1m[2m  0.38 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+[2mdist/[22m[2massets/[22m[36mexternal-link-D4yXgCdg.js              [39m[1m[2m  0.38 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-bottom-DNCeBuGn.js             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-right-BKgXWhsn.js              [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-top-CCb-x_kl.js                  [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-bottom-CrVvhCjm.js               [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-left-ESC9y9PS.js                 [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-right-gvWgssqZ.js                [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36msearch-v8cn1pz9.js                     [39m[1m[2m  0.42 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mclose-CO4JqQmk.js                      [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mall-wallets-CvJGz6Bo.js                [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[2massets/[22m[36mfilters-CJxsihsq.js                    [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+[2mdist/[22m[2massets/[22m[36minfo-circle-D6MkrKQK.js                [39m[1m[2m  0.46 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mmore-DNj6eiqN.js                       [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2mdist/[22m[2massets/[22m[36mrefresh-D_g7-62j.js                    [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mwarning-circle-C0aTO6fF.js             [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+[2mdist/[22m[2massets/[22m[36mcoinPlaceholder-TS28pToV.js            [39m[1m[2m  0.49 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mcompass-B417joL2.js                    [39m[1m[2m  0.51 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapVertical-C3xpXnxn.js               [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontal-wa0Fu3uZ.js             [39m[1m[2m  0.54 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+[2mdist/[22m[2massets/[22m[36mx-CTJXxk56.js                          [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+[2mdist/[22m[2massets/[22m[36mcursor-transparent-BtLckDX0.js         [39m[1m[2m  0.57 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+[2mdist/[22m[2massets/[22m[36mtwitterIcon-DI7CqUJx.js                [39m[1m[2m  0.57 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+[2mdist/[22m[2massets/[22m[36mmobile-BxzbwfcS.js                     [39m[1m[2m  0.58 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mcheckmark-bold-BEJbyY1K.js             [39m[1m[2m  0.63 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[36metherscan-DP1MRW7o.js                  [39m[1m[2m  0.69 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[2massets/[22m[36mcheckmark-Cf9BZUsX.js                  [39m[1m[2m  0.69 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2mdist/[22m[2massets/[22m[36mhelp-circle-6pyEJkqI.js                [39m[1m[2m  0.70 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mwallet-B8lD25ix.js                     [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mplus-DI73VOC2.js                       [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mverify-filled-CPhsy4EB.js              [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+[2mdist/[22m[2massets/[22m[36madd-fQAnUJY0.js                        [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mx-mark-KF-4WSYD.js                     [39m[1m[2m  0.78 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mgoogle-CsyH0Cv7.js                     [39m[1m[2m  0.80 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m
+[2mdist/[22m[2massets/[22m[36mthree-dots-BnrBoVCU.js                 [39m[1m[2m  0.82 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mclock-BIi-DF3H.js                      [39m[1m[2m  0.83 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2mdist/[22m[2massets/[22m[36mdisconnect-dRzoud79.js                 [39m[1m[2m  0.87 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+[2mdist/[22m[2massets/[22m[36mtwitch-CHBGcldC.js                     [39m[1m[2m  0.88 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+[2mdist/[22m[2massets/[22m[36mbank-D1tQvmP2.js                       [39m[1m[2m  0.93 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mapple-Cv-ZfYKM.js                      [39m[1m[2m  0.94 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mplay-store-COcNb44o.js                 [39m[1m[2m  0.99 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+[2mdist/[22m[2massets/[22m[36mfarcaster-C_1cNF8Z.js                  [39m[1m[2m  1.00 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36moff-D7IVCr1J.js                        [39m[1m[2m  1.04 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
+[2mdist/[22m[2massets/[22m[36methereum-BEIHBpp8.js                   [39m[1m[2m  1.08 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-bottom-circle-DLR1Tf_M.js        [39m[1m[2m  1.11 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36mgithub-DWS_ualb.js                     [39m[1m[2m  1.12 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalBold-VTOCkBxD.js         [39m[1m[2m  1.15 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+[2mdist/[22m[2massets/[22m[36mapp-store--TcORetv.js                  [39m[1m[2m  1.18 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[2massets/[22m[36mmail-Bqx1ZDm9.js                       [39m[1m[2m  1.19 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+[2mdist/[22m[2massets/[22m[36mfacebook-DjCDJYfY.js                   [39m[1m[2m  1.22 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mwallet-placeholder-D4AWVLxH.js         [39m[1m[2m  1.25 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+[2mdist/[22m[2massets/[22m[36mdesktop-CCCcX_Ue.js                    [39m[1m[2m  1.26 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mdiscord-BwygPk55.js                    [39m[1m[2m  1.29 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalMedium-BW7-UmfJ.js       [39m[1m[2m  1.29 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[2massets/[22m[36mrecycle-horizontal-_-ArgItE.js         [39m[1m[2m  1.33 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+[2mdist/[22m[2massets/[22m[36mextension-CCdvwMCz.js                  [39m[1m[2m  1.42 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+[2mdist/[22m[2massets/[22m[36mtelegram-u2qu9rYX.js                   [39m[1m[2m  1.44 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalRoundedBold-B75Y1Lk2.js  [39m[1m[2m  1.44 kB[22m[1m[22m[2m │ gzip:   0.76 kB[22m
+[2mdist/[22m[2massets/[22m[36mverify-BCuPKeTd.js                     [39m[1m[2m  1.46 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+[2mdist/[22m[2massets/[22m[36mqr-code-DZTc-yUY.js                    [39m[1m[2m  1.50 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mbrowser-CnVKhfWa.js                    [39m[1m[2m  1.56 kB[22m[1m[22m[2m │ gzip:   0.78 kB[22m
+[2mdist/[22m[2massets/[22m[36mnetwork-placeholder-BWVxerpL.js        [39m[1m[2m  1.64 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mnftPlaceholder-DX-7FsyD.js             [39m[1m[2m  1.74 kB[22m[1m[22m[2m │ gzip:   0.86 kB[22m
+[2mdist/[22m[2massets/[22m[36mid-BWyDqU9j.js                         [39m[1m[2m  1.74 kB[22m[1m[22m[2m │ gzip:   0.81 kB[22m
+[2mdist/[22m[2massets/[22m[36mbin-BCqw0xrI.js                        [39m[1m[2m  1.75 kB[22m[1m[22m[2m │ gzip:   0.88 kB[22m
+[2mdist/[22m[2massets/[22m[36muser-BKagoQh_.js                       [39m[1m[2m  2.02 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
+[2mdist/[22m[2massets/[22m[36mbitcoin-XwldU3cy.js                    [39m[1m[2m  2.02 kB[22m[1m[22m[2m │ gzip:   1.11 kB[22m
+[2mdist/[22m[2massets/[22m[36minfo-CL6JBR2Q.js                       [39m[1m[2m  2.25 kB[22m[1m[22m[2m │ gzip:   1.13 kB[22m
+[2mdist/[22m[2massets/[22m[36mexclamation-triangle-DADquJ_Q.js       [39m[1m[2m  2.41 kB[22m[1m[22m[2m │ gzip:   1.13 kB[22m
+[2mdist/[22m[2massets/[22m[36msend-Cxxy3a2Q.js                       [39m[1m[2m  2.41 kB[22m[1m[22m[2m │ gzip:   1.27 kB[22m
+[2mdist/[22m[2massets/[22m[36msolana-waXGYSnf.js                     [39m[1m[2m  2.53 kB[22m[1m[22m[2m │ gzip:   1.20 kB[22m
+[2mdist/[22m[2massets/[22m[36mcard-BBeslTnZ.js                       [39m[1m[2m  2.58 kB[22m[1m[22m[2m │ gzip:   1.17 kB[22m
+[2mdist/[22m[2massets/[22m[36mchrome-store-YQs3C3nU.js               [39m[1m[2m  2.58 kB[22m[1m[22m[2m │ gzip:   1.01 kB[22m
+[2mdist/[22m[2massets/[22m[36mreown-logo-CGYLSF0F.js                 [39m[1m[2m  2.59 kB[22m[1m[22m[2m │ gzip:   1.06 kB[22m
+[2mdist/[22m[2massets/[22m[36mlightbulb-uzui1w2w.js                  [39m[1m[2m  2.70 kB[22m[1m[22m[2m │ gzip:   1.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mimage-CWHYEeG0.js                      [39m[1m[2m  3.48 kB[22m[1m[22m[2m │ gzip:   1.50 kB[22m
+[2mdist/[22m[2massets/[22m[36mcopy-CT7bANQg.js                       [39m[1m[2m  3.80 kB[22m[1m[22m[2m │ gzip:   1.47 kB[22m
+[2mdist/[22m[2massets/[22m[36mwalletconnect-g1bPax2H.js              [39m[1m[2m  4.05 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m
+[2mdist/[22m[2massets/[22m[36mreact-vendor-BeRe0AgH.js               [39m[1m[2m 12.44 kB[22m[1m[22m[2m │ gzip:   4.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mconnect-modal.entry-CCw41Lqa.js        [39m[1m[2m 20.65 kB[22m[1m[22m[2m │ gzip:   6.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-Dmwcx7yD.js                      [39m[1m[2m 37.41 kB[22m[1m[22m[2m │ gzip:   8.62 kB[22m
+[2mdist/[22m[2massets/[22m[36mw3m-modal-BHmnysXf.js                  [39m[1m[2m 39.54 kB[22m[1m[22m[2m │ gzip:   9.21 kB[22m
+[2mdist/[22m[2massets/[22m[36mbasic-BAAu-L0k.js                      [39m[1m[2m145.91 kB[22m[1m[22m[2m │ gzip:  33.84 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-N97Fpoej.js                      [39m[1m[2m281.54 kB[22m[1m[22m[2m │ gzip:  81.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mstacks-vendor-JCc-FFDJ.js              [39m[1m[2m965.77 kB[22m[1m[22m[2m │ gzip: 299.41 kB[22m
+[32m✓ built in 2.92s[39m

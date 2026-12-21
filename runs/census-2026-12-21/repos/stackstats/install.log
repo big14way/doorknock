@@ -1,0 +1,31 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @cartridge/controller@0.7.13
+npm error Found: @metamask/sdk@0.33.0
+npm error node_modules/@metamask/sdk
+npm error   @metamask/sdk@"^0.33.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @metamask/sdk@"^0.32.1" from @cartridge/controller@0.7.13
+npm error node_modules/@cartridge/controller
+npm error   @cartridge/controller@"^0.7.13" from the root project
+npm error   @cartridge/controller@"0.7.13" from @cartridge/connector@0.7.13
+npm error   node_modules/@cartridge/connector
+npm error     @cartridge/connector@"^0.7.13" from the root project
+npm error
+npm error Conflicting peer dependency: @metamask/sdk@0.32.1
+npm error node_modules/@metamask/sdk
+npm error   peer @metamask/sdk@"^0.32.1" from @cartridge/controller@0.7.13
+npm error   node_modules/@cartridge/controller
+npm error     @cartridge/controller@"^0.7.13" from the root project
+npm error     @cartridge/controller@"0.7.13" from @cartridge/connector@0.7.13
+npm error     node_modules/@cartridge/connector
+npm error       @cartridge/connector@"^0.7.13" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error ~/.npm/_logs/2026-12-21T20_56_26_024Z-eresolve-report.txt
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-21T20_56_26_024Z-debug-0.log
