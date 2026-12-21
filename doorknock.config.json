@@ -1,0 +1,9 @@
+{
+  "owner": "big14way",
+  "model": "accounts/fireworks/models/glm-5p3",
+  "skip": [],
+  "pullRequestsOnlyIfPushedBefore": "2026-09-01",
+  "alsoAllowPullRequests": ["simpatico"],
+  "neverPullRequest": [],
+  "maxRepairAttempts": 2
+}

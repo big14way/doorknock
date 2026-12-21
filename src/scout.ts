@@ -77,7 +77,8 @@ export async function checkRepo(request: CheckRepoRequest): Promise<RepoCheck> {
   return check;
 }
 
-const repoName = (repo: string): string => repo.split("/").pop() ?? repo;
+/** The last path segment of "owner/name". */
+export const repoName = (repo: string): string => repo.split("/").pop() ?? repo;
 
 const emptyCheck = (repo: string): RepoCheck => ({
   repo,
@@ -181,7 +182,7 @@ const tidyClone = (cloneDir: string, projectDir: string | null, status: RepoStat
 };
 
 /** Only PATH, HOME, LANG, TMPDIR and CI=1 reach the checked repository. */
-const safeEnv = (): Record<string, string> => {
+export const safeEnv = (): Record<string, string> => {
   const env: Record<string, string> = { CI: "1" };
   for (const key of PASS_THROUGH_KEYS) {
     const value = process.env[key];
@@ -191,7 +192,7 @@ const safeEnv = (): Record<string, string> => {
 };
 
 /** The last 60 lines of a step's combined output. */
-const tailOf = (output: string): string =>
+export const tailOf = (output: string): string =>
   output.replace(/\r?\n$/, "").split(/\r?\n/).slice(-TAIL_LINES).join("\n");
 
 /** The real runner: spawn with the given environment and kill on timeout. */

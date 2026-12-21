@@ -99,11 +99,11 @@ export async function commitAndPush(
 }
 
 /**
- * Open a pull request for `branch`, or return the one already open for it, so
- * a restarted step never opens a second.
+ * Open a pull request for `branch` — a draft when `draft` is true — or return
+ * the one already open for it, so a restarted step never opens a second.
  */
 export async function openPullRequest(
-  request: { dir: string; repo: string; branch: string; title: string; body: string },
+  request: { dir: string; repo: string; branch: string; title: string; body: string; draft?: boolean },
   run: CommandRunner = runCommand
 ): Promise<PullRequestRef> {
   const existing = await existingPullRequest(request, run);
@@ -112,6 +112,7 @@ export async function openPullRequest(
     command: "gh",
     args: [
       "pr", "create",
+      ...(request.draft === true ? ["--draft"] : []),
       "--repo", request.repo,
       "--head", request.branch,
       "--title", request.title,
