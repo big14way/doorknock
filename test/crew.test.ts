@@ -251,39 +251,117 @@ test("a break the diagnosis says is not repairable is left alone", async () => {
   }
 });
 
-test("killing the crew during the fixer and restarting does not repeat the finished steps", { timeout: 120_000 }, async () => {
-  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-resume-"));
-  const child = fileURLToPath(new URL("./crew-child.ts", import.meta.url));
+test("a checkOnly crew re-checks a broken repository but never repairs it", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
   try {
-    const first = startCrewChild(child, dir, "crew-crash");
-    const firstExit = exitOf(first);
-    assert.equal(
-      await waitForEvent(dir, "crew-crash", (event) => event.kind === "child", 30_000),
-      true,
-      "the fixer never started, so there was nothing to kill"
-    );
-    first.kill("SIGKILL");
-    assert.deepEqual(await firstExit, { code: null, signal: "SIGKILL" });
+    const check = scriptedCheck([brokenCheck(), brokenCheck()]);
+    const ask: Ask = async (): Promise<string> => JSON.stringify(DIAGNOSIS);
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run in a check-only pass"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
 
-    const second = startCrewChild(child, dir, "crew-crash");
-    assert.deepEqual(await exitOf(second), { code: 0, signal: null }, "the restarted crew finished");
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-checkonly",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: check.check,
+      ask,
+      fix,
+      sleep,
+      checkOnly: true
+    }));
 
-    assert.equal(lines(dir, "checks.txt"), 2, "the scout ran once: two checks, both broken");
-    assert.equal(lines(dir, "diagnoses.txt"), 1, "the diagnoser did not run again");
-    assert.equal(lines(dir, "fixes.txt"), 2, "the fixer was in flight when killed, so it ran again");
-    const result = readEvents(dir, "crew-crash").find((event) => event.kind === "result");
-    assert.ok(result, "the reporter wrote the result event");
-    assert.equal((result?.data as CrewResult).outcome, "not-repaired");
+    assert.equal(result.status, "broken");
+    assert.equal(result.cause, DIAGNOSIS.cause, "the diagnoser still runs");
+    assert.equal(result.outcome, "no-repair");
+    assert.deepEqual(result.tirion, { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 });
+    assert.equal(check.calls(), 2, "the repository is still checked twice");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });
 
-const startCrewChild = (script: string, dir: string, runId: string): ChildProcess =>
-  spawn(process.execPath, [
+test("a noPullRequests crew passes the mode on to the fixer", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const seen: boolean[] = [];
+    const fix: Fix = async (request) => {
+      seen.push(request.noPullRequests === true);
+      return repaired();
+    };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-nopr",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: scriptedCheck([brokenCheck(), brokenCheck()]).check,
+      ask: async (): Promise<string> => JSON.stringify(DIAGNOSIS),
+      fix,
+      sleep,
+      noPullRequests: true
+    }));
+
+    assert.equal(result.outcome, "pull-request");
+    assert.deepEqual(seen, [true], "the fixer is told that no pull request may open");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("killing the crew during the fixer and restarting does not repeat the finished steps", { timeout: 120_000 }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-resume-"));
+  const child = fileURLToPath(new URL("./crew-child.ts", import.meta.url));
+  try {
+    const first = startCrewChild(child, dir, "crew-crash");
+    const firstExit = exitOf(first.child);
+    assert.equal(
+      await waitForEvent(dir, "crew-crash", (event) => event.kind === "child", 30_000),
+      true,
+      "the fixer never started, so there was nothing to kill"
+    );
+    first.child.kill("SIGKILL");
+    assert.deepEqual(await firstExit, { code: null, signal: "SIGKILL" });
+
+    const second = startCrewChild(child, dir, "crew-crash");
+    assert.deepEqual(await exitOf(second.child), { code: 0, signal: null }, "the restarted crew finished");
+
+    assert.equal(lines(dir, "checks.txt"), 2, "the scout's tool is not called a second time");
+    assert.equal(lines(dir, "diagnoses.txt"), 1, "the diagnoser's tool is not called a second time");
+    assert.equal(lines(dir, "fixes.txt"), 2, "the fixer was in flight when killed, so it ran again");
+    const result = readEvents(dir, "crew-crash").find((event) => event.kind === "result");
+    assert.ok(result, "the reporter wrote the result event");
+    assert.equal((result?.data as CrewResult).outcome, "not-repaired");
+
+    assert.equal(
+      first.stderr().includes("OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT"),
+      false,
+      "the durable tool journal is in use, so the warning is gone"
+    );
+    assert.equal(second.stderr().includes("OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT"), false, "nor after the restart");
+    assert.ok(existsSync(join(dir, "state", "tool-journal.json")), "the journal is file-backed under the state folder");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/** The crew child, with its stderr collected so a test can read warnings back. */
+const startCrewChild = (script: string, dir: string, runId: string): { child: ChildProcess; stderr: () => string } => {
+  const child = spawn(process.execPath, [
     script, runId, "owner/name",
     join(dir, "runs"), join(dir, "state"), join(dir, "calls"), join(dir, "omega-home")
-  ], { cwd: dir, stdio: "ignore" });
+  ], { cwd: dir, stdio: ["ignore", "ignore", "pipe"] });
+  let stderr = "";
+  child.stderr?.on("data", (chunk: Buffer): void => {
+    stderr += chunk.toString();
+  });
+  return { child, stderr: (): string => stderr };
+};
 
 const exitOf = (child: ChildProcess): Promise<{ code: number | null; signal: string | null }> =>
   new Promise((resolve) => {

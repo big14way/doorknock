@@ -162,7 +162,8 @@ export async function pullRequestState(
   return JSON.parse(view) as PullRequestState;
 }
 
-const workFolder = (): string => process.env.NIGHTSHIFT_WORK ?? DEFAULT_WORK;
+/** Where clones land: NIGHTSHIFT_WORK (default ".work"). */
+export const workFolder = (): string => process.env.NIGHTSHIFT_WORK ?? DEFAULT_WORK;
 
 const insideWork = (dir: string): boolean => {
   const rel = relative(resolve(workFolder()), resolve(dir));

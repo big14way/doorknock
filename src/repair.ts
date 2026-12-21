@@ -12,6 +12,7 @@ import type { Target } from "./targets.ts";
 
 const TIRION_MS = 30 * 60_000;
 const COMMIT_MESSAGE = "Doorknock: overnight repair";
+const FAILING_TAIL_LINES = 15;
 
 /** Runs Tirion headlessly; injectable so tests never start the real CLI. */
 export type TirionRunner = (request: {
@@ -19,6 +20,7 @@ export type TirionRunner = (request: {
   prompt: string;
   model: string;
   timeoutMs: number;
+  providerProfile?: string;
 }) => Promise<TirionResult>;
 
 /** Verifies a branch from scratch; injectable so tests clone nothing. */
@@ -39,6 +41,8 @@ export type RepairRequest = {
   checkAgain?: CheckAgain;
   git?: CommandRunner;
   gate?: Gate;
+  /** Every repair ends as a saved patch, whatever the target allows. */
+  noPullRequests?: boolean;
 };
 
 /** Tirion usage summed over every attempt. */
@@ -133,6 +137,9 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
   while (attempts < ctx.request.config.maxRepairAttempts) {
     attempts += 1;
     const attempt = await runTirionAttempt(ctx, failing, hint);
+    if (attempt.result.reason === "setup") {
+      return repairResult(ctx, "not-repaired", attempts, { reason: "setup" });
+    }
     if (attempt.result.reason === "limit") {
       return repairResult(ctx, "not-repaired", attempts, { reason: "limit" });
     }
@@ -161,13 +168,29 @@ const runTirionAttempt = async (
     cwd: ctx.projectDir,
     prompt: repairPrompt(ctx, failing, hint),
     model: ctx.request.config.model,
-    timeoutMs: TIRION_MS
+    timeoutMs: TIRION_MS,
+    providerProfile: ctx.request.config.tirionProviderProfile
   });
   ctx.usage = addUsage(ctx.usage, result);
-  note(ctx, "tirion", `${ctx.request.check.repo} tirion ${result.ok ? "finished" : "failed"}`);
+  note(ctx, "tirion", `${ctx.request.check.repo} tirion ${result.ok ? "finished" : "failed"}`, tirionEventData(result));
   const files = await changedFiles({ dir: ctx.cloneRoot }, ctx.git);
   return { result, files };
 };
+
+/** What every "tirion" event carries: the outcome, the usage, and the tail when it failed. */
+const tirionEventData = (result: TirionResult): Record<string, unknown> => ({
+  ok: result.ok,
+  exitCode: result.exitCode,
+  reason: result.reason,
+  seconds: result.seconds,
+  inputTokens: result.inputTokens,
+  outputTokens: result.outputTokens,
+  costUsd: result.costUsd,
+  ...(result.ok ? {} : { outputTail: lastLines(result.output, FAILING_TAIL_LINES) })
+});
+
+const lastLines = (output: string, count: number): string =>
+  output.replace(/\r?\n$/, "").split(/\r?\n/).slice(-count).join("\n");
 
 const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): string =>
   [
@@ -239,7 +262,9 @@ const finishRepair = async (
   verification: Verification,
   attempts: number
 ): Promise<RepairResult> => {
-  if (ctx.request.target.pullRequestAllowed) return finishWithPullRequest(ctx, verification, attempts);
+  if (ctx.request.noPullRequests !== true && ctx.request.target.pullRequestAllowed) {
+    return finishWithPullRequest(ctx, verification, attempts);
+  }
   return finishWithPatch(ctx, attempts);
 };
 

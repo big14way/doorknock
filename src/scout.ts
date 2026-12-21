@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { detectManager, findProjects, planSteps, type PackageManager, type PlannedStep } from "./detect.ts";
 import { cloneFresh } from "./github.ts";
-import type { RunLog } from "./log.ts";
+import { redactPaths, type RunLog } from "./log.ts";
 
 /** One command to run inside a checked clone, with the stripped environment. */
 export type StepRequest = {
@@ -156,11 +156,11 @@ const stepRequest = (ctx: CheckContext, step: PlannedStep): StepRequest => ({
   env: safeEnv()
 });
 
-/** Each step's full output lands in runs/<runId>/repos/<name>/<step>.log. */
+/** Each step's full output lands in runs/<runId>/repos/<name>/<step>.log, without the home folder. */
 const writeStepLog = (ctx: CheckContext, step: string, output: string): void => {
   const dir = join("runs", ctx.runId, "repos", ctx.name);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `${step}.log`), output);
+  writeFileSync(join(dir, `${step}.log`), redactPaths(output));
 };
 
 const noteStep = (ctx: CheckContext, step: PlannedStep, outcome: StepOutcome): void => {

@@ -10,26 +10,32 @@ export type RunEvent = {
   data?: unknown;
 };
 
-/** One Tirion run's usage: kind "tirion", with the numbers from runTirion. */
-type UsageData = { inputTokens: number; outputTokens: number; costUsd: number };
+/** One repair's Tirion usage, as the "result" events' `tirion` field carries it. */
+type UsageData = { runs: number; inputTokens: number; outputTokens: number; costUsd: number };
 
 const BAD_KINDS = ["error", "restart", "paused"];
 
 /**
  * Render the morning report from one run's events: the count line first, then
  * Repaired, Stopped working, Went wrong tonight and The bill, in that order.
- * A repository checked more than once counts once, by its latest result.
+ * A repository checked more than once counts once, by its latest result. An
+ * event the report does not understand is skipped, never thrown on.
  */
-export function morningReport(events: RunEvent[]): string {
+export function morningReport(rawEvents: RunEvent[]): string {
+  const events = rawEvents.filter(isReadable);
   const results = latestResults(events);
   return [
     countLine(results),
     section("Repaired", repairedLines(results)),
     section("Stopped working, needs you", stoppedLines(results)),
     section("Went wrong tonight", wentWrongLines(events, results)),
-    section("The bill", billLines(events, results))
+    section("The bill", billLines(results))
   ].join("\n\n") + "\n";
 }
+
+/** A well-formed event: strings where strings belong; anything else is skipped. */
+const isReadable = (event: RunEvent): boolean =>
+  typeof event.time === "string" && typeof event.kind === "string" && typeof event.message === "string";
 
 /** The opening count line: how many repositories, by how each one ended. */
 export const countLine = (results: CrewResult[]): string =>
@@ -42,15 +48,25 @@ export const countLine = (results: CrewResult[]): string =>
 const countOf = (results: CrewResult[], status: CrewResult["status"]): number =>
   results.filter((result) => result.status === status).length;
 
-/** One result per repository: the latest wins. */
+/**
+ * One result per repository: the latest wins. A later re-check that repaired
+ * nothing keeps the earlier repair's fields, and a repository checked after
+ * Tirion turned out not to be set up is marked with that reason.
+ */
 export const latestResults = (events: RunEvent[]): CrewResult[] => {
-  const byRepo = new Map<string, CrewResult>();
-  for (const event of events) {
-    if (event.kind !== "result") continue;
-    const result = asResult(event.data);
-    if (result !== null) byRepo.set(result.repo, result);
-  }
-  return [...byRepo.values()];
+  const setupAt = events.findIndex(isSetupFailure);
+  const latest = new Map<string, CrewResult>();
+  const repaired = new Map<string, CrewResult>();
+  const lastAt = new Map<string, number>();
+  events.forEach((event, at) => {
+    const result = event.kind === "result" ? asResult(event.data) : null;
+    if (result === null) return;
+    if (result.outcome !== "no-repair") repaired.set(result.repo, result);
+    latest.set(result.repo, result);
+    lastAt.set(result.repo, at);
+  });
+  return [...latest.entries()].map(([repo, result]) =>
+    keptResult(result, repaired.get(repo) ?? null, setupAt >= 0 && (lastAt.get(repo) ?? -1) > setupAt));
 };
 
 /** The result data of an event, or null when the event carries none. */
@@ -58,6 +74,27 @@ export const asResult = (value: unknown): CrewResult | null =>
   typeof value === "object" && value !== null && "repo" in value && "status" in value
     ? (value as CrewResult)
     : null;
+
+/** The night's record that Tirion is not set up. */
+const isSetupFailure = (event: RunEvent): boolean =>
+  event.kind === "error" && (event.data as { tirionSetup?: unknown } | null | undefined)?.tirionSetup === true;
+
+/** What a re-checked repository keeps: its earlier repair, or the setup reason. */
+const keptResult = (result: CrewResult, repair: CrewResult | null, afterSetup: boolean): CrewResult => {
+  if (result.outcome !== "no-repair") return result;
+  if (repair !== null) return { ...result, ...repairFieldsOf(repair) };
+  return afterSetup ? { ...result, reason: "setup" } : result;
+};
+
+const repairFieldsOf = (repair: CrewResult): Partial<CrewResult> => ({
+  outcome: repair.outcome,
+  reason: repair.reason,
+  pullRequestUrl: repair.pullRequestUrl,
+  pullRequestNumber: repair.pullRequestNumber,
+  patchPath: repair.patchPath,
+  gate: repair.gate,
+  tirion: repair.tirion
+});
 
 /** A repair finished with a pull request or a patch. */
 export const isRepaired = (result: CrewResult): boolean =>
@@ -81,10 +118,13 @@ const stoppedLines = (results: CrewResult[]): string[] =>
     .filter((result) => result.status === "broken" && !isRepaired(result))
     .map((result) => `- ${result.repo}: ${result.cause ?? "could not be diagnosed"} — ${whyNotRepaired(result)}`);
 
-const whyNotRepaired = (result: CrewResult): string =>
-  result.outcome === "not-repaired"
-    ? `the repair did not finish (${result.reason ?? "no reason recorded"})`
-    : "the diagnosis said it was not repairable overnight";
+const whyNotRepaired = (result: CrewResult): string => {
+  if (result.reason === "setup") return "not repaired: Tirion was not set up";
+  if (result.outcome === "not-repaired") {
+    return `the repair did not finish (${result.reason ?? "no reason recorded"})`;
+  }
+  return "the diagnosis said it was not repairable overnight";
+};
 
 const wentWrongLines = (events: RunEvent[], results: CrewResult[]): string[] => [
   ...events
@@ -95,12 +135,13 @@ const wentWrongLines = (events: RunEvent[], results: CrewResult[]): string[] => 
     .map((result) => `- ${result.repo} failed once and passed on the second try`)
 ];
 
-const billLines = (events: RunEvent[], results: CrewResult[]): string[] => {
-  const usage = events.filter((event) => event.kind === "tirion").map((event) => asUsage(event.data));
+/** The bill, computed from the "result" events' `tirion` numbers. */
+const billLines = (results: CrewResult[]): string[] => {
+  const usage = results.map((result) => asUsage(result.tirion)).filter((usage): usage is UsageData => usage !== null);
   const repairs = results.filter(isRepaired).length;
   const cost = sum(usage.map((run) => run.costUsd));
   return [
-    `- Tirion runs: ${usage.length}`,
+    `- Tirion runs: ${sum(usage.map((run) => run.runs))}`,
     `- Input tokens: ${sum(usage.map((run) => run.inputTokens))}`,
     `- Output tokens: ${sum(usage.map((run) => run.outputTokens))}`,
     `- Cost: $${cost.toFixed(2)}`,
@@ -126,7 +167,15 @@ export function readEvents(file: string): RunEvent[] {
 const section = (title: string, lines: string[]): string =>
   [`## ${title}`, "", lines.length === 0 ? "Nothing." : lines.join("\n")].join("\n");
 
-const asUsage = (value: unknown): UsageData => value as UsageData;
+/** The usage numbers of a result, or null when they are absent or not numbers. */
+const asUsage = (value: unknown): UsageData | null => {
+  if (typeof value !== "object" || value === null) return null;
+  const { inputTokens, outputTokens, costUsd, runs } = value as Record<string, unknown>;
+  if (!isNumber(inputTokens) || !isNumber(outputTokens) || !isNumber(costUsd)) return null;
+  return { runs: isNumber(runs) ? runs : 0, inputTokens, outputTokens, costUsd };
+};
+
+const isNumber = (value: unknown): value is number => typeof value === "number";
 
 const hhmmss = (iso: string): string => iso.slice(11, 19);
 

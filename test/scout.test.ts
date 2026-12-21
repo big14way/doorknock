@@ -159,6 +159,27 @@ test("checkRepo marks a step that ran past its timeout", async () => {
   }
 });
 
+test("a saved step log never contains the home folder", async () => {
+  const home = mkdtempSync(join(tmpdir(), "doorknock-scout-home-"));
+  const prior = process.env.HOME;
+  process.env.HOME = home;
+  try {
+    const noisy = `node:internal/modules/cjs/loader:1145\n  at ${join(home, "Developer/doorknock/.work/name/src/a.ts")}:12:9\n`;
+    const { work, runId } = await runCheck({ pkg: {}, script: { install: ok(noisy) } });
+    try {
+      const log = readFileSync(join("runs", runId, "repos", "name", "install.log"), "utf8");
+      assert.ok(!log.includes(home), "the home folder never appears");
+      assert.ok(log.includes("~/Developer/doorknock/.work/name/src/a.ts"), "it appears as ~");
+    } finally {
+      cleanUp(work, runId);
+    }
+  } finally {
+    if (prior === undefined) delete process.env.HOME;
+    else process.env.HOME = prior;
+    rmSync(home, { recursive: true, force: true });
+  }
+});
+
 test("commands run with only PATH, HOME, LANG, TMPDIR and CI=1, never this project's secrets", async () => {
   process.env.FIREWORKS_API_KEY = "not-for-the-guest";
   process.env.SONAR_TOKEN = "also-not-for-the-guest";

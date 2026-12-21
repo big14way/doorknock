@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { FileWorkflowRunStore, createWorkflowCheckpointer } from "@future-agi/omega-core";
+import { FileOmegaDurableTaskJournalStore, FileWorkflowRunStore, createWorkflowCheckpointer } from "@future-agi/omega-core";
+import type { RuntimeJournalOptions } from "@future-agi/omega-core";
 
 /**
  * The crash-safe state under `.state/`: a `FileWorkflowRunStore` plus the
@@ -16,4 +17,15 @@ export function openState(dir = ".state"): {
   mkdirSync(dir, { recursive: true });
   const store = new FileWorkflowRunStore(join(dir, "workflow-runs.json"));
   return { store, checkpointer: createWorkflowCheckpointer({ store }) };
+}
+
+/**
+ * The crew workflow's durable, file-backed tool journal, kept beside the run
+ * store under `.state/` and keyed by one logical run (`runId`, the workflow
+ * thread id, stable across restarts): a tool step that already finished is
+ * replayed from the journal after a restart instead of running again.
+ */
+export function toolJournal(dir = ".state", runId: string): RuntimeJournalOptions {
+  mkdirSync(dir, { recursive: true });
+  return { store: new FileOmegaDurableTaskJournalStore(join(dir, "tool-journal.json")), runId };
 }

@@ -3,7 +3,8 @@
   "model": "accounts/fireworks/models/glm-5p3",
   "skip": [],
   "pullRequestsOnlyIfPushedBefore": "2026-09-01",
-  "alsoAllowPullRequests": ["simpatico"],
+  "alsoAllowPullRequests": [],
   "neverPullRequest": [],
-  "maxRepairAttempts": 2
+  "maxRepairAttempts": 2,
+  "tirionProviderProfile": "fireworks"
 }

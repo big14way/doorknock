@@ -9,6 +9,8 @@ export type DoorknockConfig = {
   alsoAllowPullRequests: string[];
   neverPullRequest: string[];
   maxRepairAttempts: number;
+  /** Which provider profile Tirion runs under; optional, no default. */
+  tirionProviderProfile?: string;
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -37,7 +39,8 @@ export function parseConfig(raw: string, file = "doorknock.config.json"): Doorkn
     pullRequestsOnlyIfPushedBefore: requiredDate(object, "pullRequestsOnlyIfPushedBefore", file),
     alsoAllowPullRequests: requiredTexts(object, "alsoAllowPullRequests", file),
     neverPullRequest: requiredTexts(object, "neverPullRequest", file),
-    maxRepairAttempts: requiredAttempts(object, "maxRepairAttempts", file)
+    maxRepairAttempts: requiredAttempts(object, "maxRepairAttempts", file),
+    ...optionalTextField(object, "tirionProviderProfile", file)
   };
 }
 
@@ -72,6 +75,18 @@ const requiredDate = (object: Record<string, unknown>, field: string, file: stri
   const value = requiredText(object, field, file);
   if (!DATE_PATTERN.test(value) || Number.isNaN(Date.parse(value))) throw malformedError(field, file);
   return value;
+};
+
+/** An optional text field as a spread: absent adds nothing, present but malformed is an error. */
+const optionalTextField = (
+  object: Record<string, unknown>,
+  field: string,
+  file: string
+): { tirionProviderProfile?: string } => {
+  const value = object[field];
+  if (value === undefined) return {};
+  if (typeof value !== "string" || value === "") throw malformedError(field, file);
+  return { tirionProviderProfile: value };
 };
 
 const requiredAttempts = (object: Record<string, unknown>, field: string, file: string): number => {

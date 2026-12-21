@@ -7,7 +7,7 @@ import { diagnose, type Ask, type Diagnosis, type DiagnosisKind } from "./diagno
 import { openRunLog, type RunLog } from "./log.ts";
 import { repairRepo, type RepairOutcome, type RepairRequest, type RepairResult, type TirionUsage } from "./repair.ts";
 import { checkRepo, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
-import { openState } from "./state.ts";
+import { openState, toolJournal } from "./state.ts";
 import type { Target } from "./targets.ts";
 
 const RETRY_MS = 2 * 60_000;
@@ -68,6 +68,10 @@ export type CrewRequest = {
   ask?: Ask;
   fix?: Fix;
   sleep?: (ms: number) => Promise<void>;
+  /** Re-check only: the Fixer returns null, so a repository is repaired at most once a night. */
+  checkOnly?: boolean;
+  /** Every repair ends as a saved patch, whatever the config or target says. */
+  noPullRequests?: boolean;
 };
 
 /** What every step of the crew works with. */
@@ -81,6 +85,8 @@ type CrewDeps = {
   ask?: Ask;
   fix: Fix;
   sleep: (ms: number) => Promise<void>;
+  checkOnly: boolean;
+  noPullRequests: boolean;
 };
 
 /**
@@ -134,8 +140,11 @@ const crewWorkflow = defineWorkflow({
 export async function runCrew(request: CrewRequest): Promise<CrewResult> {
   const log = request.log ?? openRunLog(request.runId);
   const deps = crewDeps(request, log);
-  const app = createOmega({ tools: crewTools(deps) });
   const { checkpointer } = openState(request.stateDir);
+  const app = createOmega({
+    tools: crewTools(deps),
+    journal: toolJournal(request.stateDir, threadOf(request))
+  });
   const input = {
     runId: request.runId,
     repo: request.target.repo,
@@ -155,7 +164,9 @@ const crewDeps = (request: CrewRequest, log: RunLog): CrewDeps => ({
   check: request.check ?? checkRepo,
   ask: request.ask,
   fix: request.fix ?? repairRepo,
-  sleep: request.sleep ?? sleepMs
+  sleep: request.sleep ?? sleepMs,
+  checkOnly: request.checkOnly === true,
+  noPullRequests: request.noPullRequests === true
 });
 
 const threadOf = (request: CrewRequest): string => {
@@ -235,14 +246,15 @@ const fixStep = async (
   deps: CrewDeps,
   input: { runId: string; scout: ScoutResult; diagnosis: Diagnosis | null }
 ): Promise<RepairDone | null> => {
-  if (input.diagnosis === null || !input.diagnosis.repairable) return null;
+  if (deps.checkOnly || input.diagnosis === null || !input.diagnosis.repairable) return null;
   const repair = await deps.fix({
     check: input.scout.check,
     diagnosis: input.diagnosis,
     target: deps.target,
     config: deps.config,
     runId: input.runId,
-    log: deps.log
+    log: deps.log,
+    noPullRequests: deps.noPullRequests
   });
   return repairDone(repair);
 };
@@ -296,24 +308,30 @@ const crewTools = (deps: CrewDeps) => [
   tool({
     name: "crew_scout",
     description: "Check one repository from a fresh clone; a failure counts as broken only when it happens twice.",
+    annotations: { readOnly: true },
     inputSchema: { repo: "string", runId: "string", workDir: "string" },
     execute: (input: { repo: string; runId: string; workDir: string }) => scoutStep(deps, input)
   }),
   tool({
     name: "crew_diagnoser",
     description: "Diagnose the failing step of a broken repository; null when it is not broken.",
+    annotations: { readOnly: true },
     inputSchema: { repo: "string", scout: OBJECT_SCHEMA },
     execute: (input: { repo: string; scout: ScoutResult }) => diagnoseStep(deps, input)
   }),
   tool({
     name: "crew_fixer",
     description: "Repair a repairable repository through Tirion; null when there is nothing to repair.",
+    // idempotent: the repair resets its own branch before it starts, so a repeat after a kill is safe.
+    annotations: { idempotent: true },
     inputSchema: { runId: "string", scout: OBJECT_SCHEMA, diagnosis: OBJECT_OR_NULL_SCHEMA },
     execute: (input: { runId: string; scout: ScoutResult; diagnosis: Diagnosis | null }) => fixStep(deps, input)
   }),
   tool({
     name: "crew_reporter",
     description: "Write the repository's result event to the run log.",
+    // idempotent: the latest result event for a repository is the one that counts.
+    annotations: { idempotent: true },
     inputSchema: {
       repo: "string",
       startedAt: "number",

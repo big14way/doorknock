@@ -1,12 +1,14 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statfsSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig, type DoorknockConfig } from "./config.ts";
 import { runCrew, type CrewRequest, type CrewResult } from "./crew.ts";
-import { pullRequestState, type PullRequestState } from "./github.ts";
+import { pullRequestState, runCommand, workFolder, type PullRequestState } from "./github.ts";
 import { openRunLog, type RunLog } from "./log.ts";
 import { asResult, countLine, isRepaired, latestResults, readEvents, writeMorningReport, type RunEvent } from "./report.ts";
 import { repoName } from "./scout.ts";
+import { runTirion } from "./tirion.ts";
 import { listTargets, type Target } from "./targets.ts";
 
 const DEFAULT_MIN_HOURS = 6;
@@ -15,6 +17,9 @@ const ROUND_MS = 30 * 60_000;
 const HEARTBEAT_MS = 10 * 60_000;
 const MAX_REQUEUES = 2;
 const PAUSE_MS: Record<string, number> = { network: 5 * 60_000, limit: 20 * 60_000 };
+const PREFLIGHT_MS = 2 * 60_000;
+const LOW_DISK_BYTES = 2 * 1024 ** 3;
+const READY_PROMPT = "Reply with the single word ready.";
 
 /** Lists the night's targets; injectable so tests run no `gh`. */
 export type ListTargets = (config: DoorknockConfig) => Promise<Target[]>;
@@ -24,6 +29,15 @@ export type RunCrew = (request: CrewRequest) => Promise<CrewResult>;
 
 /** Reads one pull request's state; injectable so tests run no `gh`. */
 export type PrState = (request: { repo: string; number: number }) => Promise<PullRequestState>;
+
+/** What the preflight found: gh is authenticated, and Tirion answers a one-line prompt. */
+export type PreflightReport = { gh: boolean; tirion: boolean };
+
+/** Everything the preflight checks; injectable so tests start no `gh` and no Tirion. */
+export type Preflight = (config: DoorknockConfig) => Promise<PreflightReport>;
+
+/** Reads a folder's free space in bytes; injectable so tests touch no filesystem. */
+export type DiskFree = (dir: string) => number;
 
 /** What one night needs beyond its command-line options. */
 export type NightOptions = {
@@ -38,6 +52,12 @@ export type NightOptions = {
   prState?: PrState;
   sleep?: (ms: number) => Promise<void>;
   now?: () => Date;
+  /** Every repair ends as a saved patch: no branch pushed, no pull request opened. */
+  noPullRequests?: boolean;
+  /** The preflight checks; injectable so tests start no `gh` and no Tirion. */
+  preflight?: Preflight;
+  /** Reads the work folder's free space in bytes; injectable so tests touch no filesystem. */
+  diskFree?: DiskFree;
 };
 
 /** Everything one running night holds after its options are filled in. */
@@ -48,13 +68,17 @@ type Night = {
   clock: () => Date;
   sleep: (ms: number) => Promise<void>;
   crew: RunCrew;
+  /** True when no repair may run for the rest of the night: Tirion is not set up. */
+  repairsOff: boolean;
+  /** True when the night stopped early, so follow-up rounds are skipped. */
+  stoppedEarly: boolean;
 };
 
 /**
- * Work one night shift: load (or reuse) the queue, work through it one
- * repository at a time, requeue network failures and provider limits, hold
- * follow-up rounds until the minimum hours are up, then write the morning
- * report and log the totals.
+ * Work one night shift: preflight the tools, load (or reuse) the queue, work
+ * through it one repository at a time, requeue network failures and provider
+ * limits, hold follow-up rounds until the minimum hours are up, then write the
+ * morning report and log the totals.
  */
 export async function runNight(options: NightOptions): Promise<void> {
   const night: Night = {
@@ -63,21 +87,77 @@ export async function runNight(options: NightOptions): Promise<void> {
     log: openRunLog(options.runId, options.runsDir ?? "runs"),
     clock: options.now ?? ((): Date => new Date()),
     sleep: options.sleep ?? sleepMs,
-    crew: options.crew ?? runCrew
+    crew: options.crew ?? runCrew,
+    repairsOff: false,
+    stoppedEarly: false
   };
   withStopSignals(night);
   try {
     const queue = await loadQueue(night);
     const done = doneRepos(eventsOf(night));
     logStart(night, queue, done);
+    await preflight(night);
     await workQueue(night, [...queue], done);
-    await followUpRounds(night, queue);
+    if (!night.stoppedEarly) await followUpRounds(night, queue);
     writeMorningReport(options.runId, night.runsDir);
     night.log.event("finished", `finished: ${countLine(resultsOf(night))}`);
   } finally {
     withoutStopSignals();
   }
 }
+
+/** The real preflight: `gh auth status` succeeds, and Tirion answers from an empty folder. */
+export const runPreflight: Preflight = async (config) => ({
+  gh: await ghAuthenticated(),
+  tirion: await tirionReady(config)
+});
+
+const ghAuthenticated = async (): Promise<boolean> => {
+  try {
+    await runCommand({ command: "gh", args: ["auth", "status"], cwd: "." });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const tirionReady = async (config: DoorknockConfig): Promise<boolean> => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-preflight-"));
+  try {
+    const answer = await runTirion({
+      cwd: dir,
+      prompt: READY_PROMPT,
+      model: config.model,
+      timeoutMs: PREFLIGHT_MS,
+      providerProfile: config.tirionProviderProfile
+    });
+    return answer.ok;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+};
+
+/** Run the preflight and log what passed; a Tirion that is not set up means checks only. */
+const preflight = async (night: Night): Promise<void> => {
+  const check = night.options.preflight ?? runPreflight;
+  const report = await check(night.options.config);
+  night.log.event("preflight", `preflight: ${preflightLine(report)}`, report);
+  if (report.tirion) return;
+  turnRepairsOff(night, null);
+};
+
+const preflightLine = (report: PreflightReport): string =>
+  `gh auth ${report.gh ? "ok" : "failed"}, tirion ${report.tirion ? "ready" : "not set up"}`;
+
+/** Tirion is not set up: say so once, and run the rest of the night as checks only. */
+const turnRepairsOff = (night: Night, repo: string | null): void => {
+  if (night.repairsOff) return;
+  night.repairsOff = true;
+  night.log.event("error", "Tirion is not set up: running checks only, no repairs tonight", {
+    tirionSetup: true,
+    ...(repo === null ? {} : { repo })
+  });
+};
 
 /** The saved queue is reused on a restart; the first run lists once and saves. */
 const loadQueue = async (night: Night): Promise<Target[]> => {
@@ -108,7 +188,10 @@ const filterQueue = (targets: Target[], only?: string[], limit?: number): Target
 const logStart = (night: Night, queue: Target[], done: Set<string>): void => {
   const events = eventsOf(night);
   if (events.length === 0) {
-    night.log.event("start", "night shift starting", { runId: night.options.runId });
+    night.log.event("start", "night shift starting", {
+      runId: night.options.runId,
+      pullRequests: night.options.noPullRequests !== true
+    });
     return;
   }
   const next = queue.find((target) => !done.has(target.repo));
@@ -120,15 +203,40 @@ const logStart = (night: Night, queue: Target[], done: Set<string>): void => {
   });
 };
 
-/** One repository at a time; a repository already finished when the night started is skipped. */
+/**
+ * One repository at a time; a repository already finished when the night started
+ * is skipped, and the night stops taking new repositories when the disk runs low.
+ */
 const workQueue = async (night: Night, pending: Target[], done: Set<string>): Promise<void> => {
   while (pending.length > 0) {
     const target = pending.shift();
     if (target === undefined) break;
     if (done.has(target.repo)) continue;
-    const result = await runOne(night, target);
-    if (result !== null) await requeue(night, target, result, pending);
+    if (stoppedForLowDisk(night)) return;
+    const result = await runOne(night, target, night.repairsOff);
+    if (result === null) continue;
+    if (isSetupFailure(result)) turnRepairsOff(night, result.repo);
+    await requeue(night, target, result, pending);
   }
+};
+
+/** A repair that met an unset-up Tirion: not a failed attempt, but a stop to repairing. */
+const isSetupFailure = (result: CrewResult): boolean =>
+  result.outcome === "not-repaired" && result.reason === "setup";
+
+/** Below 2 GB free in the work folder the night stops, still writing its report. */
+const stoppedForLowDisk = (night: Night): boolean => {
+  const free = (night.options.diskFree ?? diskFreeBytes)(workFolder());
+  if (free >= LOW_DISK_BYTES) return false;
+  night.stoppedEarly = true;
+  night.log.event("stopped", `stopped: low disk (${(free / 1024 ** 3).toFixed(1)} GB free)`, { freeBytes: free });
+  return true;
+};
+
+/** The work folder's free space, as fs.statfsSync reports it. */
+const diskFreeBytes: DiskFree = (dir): number => {
+  const stats = statfsSync(dir);
+  return stats.bavail * stats.bsize;
 };
 
 /** A network result or a repair stopped by a limit goes back at the end, at most twice each. */
@@ -160,14 +268,16 @@ const isPausedFor = (event: RunEvent, repo: string, reason: string): boolean => 
 };
 
 /** Run one crew pass with a heartbeat, then refresh the morning report. */
-const runOne = async (night: Night, target: Target): Promise<CrewResult | null> => {
+const runOne = async (night: Night, target: Target, checkOnly: boolean): Promise<CrewResult | null> => {
   const request: CrewRequest = {
     runId: night.options.runId,
     target,
     config: night.options.config,
     log: night.log,
     pass: resultCount(night, target.repo) + 1,
-    sleep: night.sleep
+    sleep: night.sleep,
+    checkOnly,
+    noPullRequests: night.options.noPullRequests === true
   };
   try {
     const result = await withHeartbeat(night, target, (): Promise<CrewResult> => night.crew(request));
@@ -191,7 +301,7 @@ const withHeartbeat = async <T>(night: Night, target: Target, work: () => Promis
   }
 };
 
-/** Until the minimum hours are up: a follow-up round every 30 minutes. */
+/** Until the minimum hours are up: a follow-up round every 30 minutes, re-checking only. */
 const followUpRounds = async (night: Night, queue: Target[]): Promise<void> => {
   const deadline = deadlineOf(night);
   while (night.clock().getTime() + ROUND_MS <= deadline) {
@@ -216,7 +326,7 @@ const runRound = async (night: Night, queue: Target[]): Promise<void> => {
     count: toCheck.length
   });
   for (const target of toCheck) {
-    await runOne(night, target);
+    await runOne(night, target, true);
   }
   await readPullRequests(night);
   writeMorningReport(night.options.runId, night.runsDir);
@@ -267,8 +377,27 @@ const eventsOf = (night: Night): RunEvent[] =>
 
 const resultsOf = (night: Night): CrewResult[] => latestResults(eventsOf(night));
 
-const doneRepos = (events: RunEvent[]): Set<string> =>
-  new Set(events.filter((event) => event.kind === "result").map((event) => asResult(event.data)?.repo ?? ""));
+/**
+ * Repositories this run has finished: one with a result event is done, unless
+ * its latest outcome was a requeue still waiting to run again — a restart picks
+ * such a repository up as still pending.
+ */
+const doneRepos = (events: RunEvent[]): Set<string> => {
+  const done = new Set<string>();
+  for (const event of events) {
+    const result = event.kind === "result" ? asResult(event.data) : null;
+    if (result !== null) done.add(result.repo);
+    const paused = pausedRepo(event);
+    if (paused !== null) done.delete(paused);
+  }
+  return done;
+};
+
+/** The repository a "paused" event put back in the queue, or null for any other event. */
+const pausedRepo = (event: RunEvent): string | null => {
+  if (event.kind !== "paused") return null;
+  return (event.data as { repo?: string } | null | undefined)?.repo ?? null;
+};
 
 const resultCount = (night: Night, repo: string): number =>
   eventsOf(night).filter((event) => event.kind === "result" && asResult(event.data)?.repo === repo).length;
@@ -297,16 +426,21 @@ const sleepMs = (ms: number): Promise<void> => new Promise((resolve) => { setTim
 const errorText = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 /** The command-line arguments. */
-type NightArgs = { runId: string; minHours?: number; only?: string[]; limit?: number };
+type NightArgs = { runId: string; minHours?: number; only?: string[]; limit?: number; noPullRequests?: boolean };
 
 const FLAGS = ["--run", "--min-hours", "--only", "--limit"];
 
 const parseArgs = (argv: string[]): NightArgs | null => {
   const args: NightArgs = { runId: "" };
-  for (let at = 0; at < argv.length; at += 2) {
-    const flag = argv[at];
+  for (let at = 0; at < argv.length;) {
+    if (argv[at] === "--no-pull-requests") {
+      args.noPullRequests = true;
+      at += 1;
+      continue;
+    }
     const value = argv[at + 1];
-    if (value === undefined || !FLAGS.includes(flag) || !setArg(args, flag, value)) return null;
+    if (value === undefined || !FLAGS.includes(argv[at]) || !setArg(args, argv[at], value)) return null;
+    at += 2;
   }
   return args.runId === "" ? null : args;
 };
@@ -330,7 +464,9 @@ const setArg = (args: NightArgs, flag: string, value: string): boolean => {
 const main = async (): Promise<void> => {
   const args = parseArgs(process.argv.slice(2));
   if (args === null) {
-    console.error("usage: node src/night.ts --run <runId> [--min-hours 6] [--only a,b,c] [--limit N]");
+    console.error(
+      "usage: node src/night.ts --run <runId> [--min-hours 6] [--only a,b,c] [--limit N] [--no-pull-requests]"
+    );
     process.exitCode = 1;
     return;
   }

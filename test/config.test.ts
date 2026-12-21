@@ -74,6 +74,16 @@ test("a malformed field is an error that names the field", () => {
   assert.throws(() => parseConfig(rawWith("pullRequestsOnlyIfPushedBefore", "2026-9-1")), /"pullRequestsOnlyIfPushedBefore"/);
 });
 
+test("tirionProviderProfile is optional, with no default, but present it must be text", () => {
+  assert.equal(parseConfig(VALID).tirionProviderProfile, undefined, "absent means undefined");
+  assert.equal(
+    parseConfig(rawWith("tirionProviderProfile", "fireworks")).tirionProviderProfile,
+    "fireworks"
+  );
+  assert.throws(() => parseConfig(rawWith("tirionProviderProfile", "")), /"tirionProviderProfile"/);
+  assert.throws(() => parseConfig(rawWith("tirionProviderProfile", 5)), /"tirionProviderProfile"/);
+});
+
 test("text that is not one JSON object is an error", () => {
   assert.throws(() => parseConfig("not json"), /not valid JSON/);
   assert.throws(() => parseConfig("[]"), /one JSON object/);

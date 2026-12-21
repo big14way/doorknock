@@ -51,7 +51,8 @@ const patched = result("owner/patchy", {
   kind: "dependency",
   outcome: "patch-only",
   patchPath: PATCH_PATH,
-  seconds: 400
+  seconds: 400,
+  tirion: { runs: 1, inputTokens: 1_000, outputTokens: 10, costUsd: 0.01 }
 });
 
 const secret = result("owner/secret", {
@@ -76,7 +77,7 @@ const worn = result("owner/worn", {
   reason: "no attempt produced a verified repair"
 });
 
-/** One fixed night: two repairs, one flaky repository, a pause, a restart, an error and two Tirion runs. */
+/** One fixed night: two repairs, one flaky repository, a pause, a restart, an error and two Tirion events. */
 const NIGHT: RunEvent[] = [
   event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
   event("2026-01-01T22:31:00.000Z", "tirion", "tirion run finished",
@@ -146,7 +147,7 @@ test("Went wrong lists every pause, restart and error with its time, and the rep
   assert.ok(report.includes("- owner/flaky failed once and passed on the second try"));
 });
 
-test("The bill counts the runs, tokens, cost and cost per repair", () => {
+test("The bill counts the runs, tokens, cost and cost per repair, from the results", () => {
   const report = morningReport(NIGHT);
 
   assert.ok(report.includes("- Tirion runs: 2"));
@@ -154,6 +155,95 @@ test("The bill counts the runs, tokens, cost and cost per repair", () => {
   assert.ok(report.includes("- Output tokens: 66"));
   assert.ok(report.includes("- Cost: $0.04"));
   assert.ok(report.includes("- Cost per repair: $0.02"));
+});
+
+test("a tirion event without data, or any event the report does not understand, is skipped", () => {
+  const odd = [
+    ...NIGHT,
+    event("2026-01-02T07:00:00.000Z", "tirion", "tirion failed", null),
+    event("2026-01-02T07:01:00.000Z", "tirion", "tirion failed", "not an object"),
+    event("2026-01-02T07:02:00.000Z", "mystery", "some future event", { costUsd: 1 })
+  ];
+  const report = morningReport(odd);
+  assert.ok(report.includes("- Tirion runs: 2"), "the bill comes from the results, and never throws");
+  assert.ok(report.includes("- Cost: $0.04"));
+});
+
+test("a repair stopped by an unset-up Tirion is reported as not repaired because of setup", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/x broken", result("owner/x", {
+      status: "broken",
+      cause: "the tests fail on the newest Node",
+      kind: "code",
+      outcome: "not-repaired",
+      reason: "setup"
+    })),
+    event("2026-01-01T22:31:00.000Z", "error", "Tirion is not set up: running checks only", { tirionSetup: true })
+  ];
+  const report = morningReport(events);
+  assert.ok(report.includes("- owner/x: the tests fail on the newest Node — not repaired: Tirion was not set up"));
+});
+
+test("a repository first checked after Tirion proved not set up is reported as such", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:10:00.000Z", "preflight", "preflight: gh auth ok, tirion not set up", { gh: true, tirion: false }),
+    event("2026-01-01T22:11:00.000Z", "error", "Tirion is not set up: running checks only", { tirionSetup: true }),
+    event("2026-01-01T23:00:00.000Z", "result", "owner/late broken", result("owner/late", {
+      status: "broken",
+      cause: "the tests fail on the newest Node",
+      kind: "code",
+      outcome: "no-repair"
+    }))
+  ];
+  const report = morningReport(events);
+  assert.ok(report.includes("- owner/late: the tests fail on the newest Node — not repaired: Tirion was not set up"));
+});
+
+test("a repository checked before Tirion proved not set up keeps its own reason", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:05:00.000Z", "result", "owner/early broken", result("owner/early", {
+      status: "broken",
+      cause: "the build needs an API key to run",
+      kind: "secret-needed",
+      outcome: "no-repair"
+    })),
+    event("2026-01-01T22:11:00.000Z", "error", "Tirion is not set up: running checks only", { tirionSetup: true })
+  ];
+  const report = morningReport(events);
+  assert.ok(
+    report.includes("- owner/early: the build needs an API key to run — the diagnosis said it was not repairable overnight")
+  );
+});
+
+test("a follow-up re-check that repaired nothing keeps the earlier repair's fields and usage", () => {
+  const attempted = result("owner/worn", {
+    status: "broken",
+    cause: "the tests fail on the newest Node",
+    kind: "code",
+    outcome: "not-repaired",
+    reason: "no attempt produced a verified repair",
+    tirion: { runs: 2, inputTokens: 500, outputTokens: 50, costUsd: 0.05 }
+  });
+  const rechecked = result("owner/worn", {
+    status: "broken",
+    cause: "the tests fail on the newest Node",
+    kind: "code",
+    outcome: "no-repair"
+  });
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/worn broken", attempted),
+    event("2026-01-02T01:00:00.000Z", "result", "owner/worn broken", rechecked)
+  ];
+  const report = morningReport(events);
+  assert.ok(
+    report.includes("- owner/worn: the tests fail on the newest Node — the repair did not finish (no attempt produced a verified repair)")
+  );
+  assert.ok(report.includes("- Tirion runs: 2"));
+  assert.ok(report.includes("- Cost: $0.05"));
 });
 
 test("with no repairs the bill says so instead of dividing by zero", () => {

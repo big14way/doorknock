@@ -43,12 +43,16 @@ const result = (repo: string, over: Partial<CrewResult> = {}): CrewResult => ({
 });
 
 /** A crew that answers from a script, repeating the last answer; "error" throws. */
-const fakeCrew = (script: Record<string, (CrewResult | "error")[]>): { crew: RunCrew; calls: string[] } => {
+const fakeCrew = (
+  script: Record<string, (CrewResult | "error")[]>
+): { crew: RunCrew; calls: string[]; requests: CrewRequest[] } => {
   const calls: string[] = [];
+  const requests: CrewRequest[] = [];
   const next: Record<string, number> = {};
   const crew: RunCrew = async (request: CrewRequest): Promise<CrewResult> => {
     const repo = request.target.repo;
     calls.push(repo);
+    requests.push({ ...request });
     const at = next[repo] ?? 0;
     next[repo] = at + 1;
     const answers = script[repo] ?? [];
@@ -57,7 +61,7 @@ const fakeCrew = (script: Record<string, (CrewResult | "error")[]>): { crew: Run
     request.log?.event("result", `${repo} ${answer.status}`, answer);
     return answer;
   };
-  return { crew, calls };
+  return { crew, calls, requests };
 };
 
 /** A target list that counts its calls. */
@@ -89,6 +93,8 @@ const nightOptions = (dir: string, runId: string, over: Partial<NightOptions>): 
   config: CONFIG,
   minHours: 0,
   runsDir: join(dir, "runs"),
+  preflight: async (): Promise<{ gh: boolean; tirion: boolean }> => ({ gh: true, tirion: true }),
+  diskFree: (): number => 500 * 1024 ** 3,
   ...over
 });
 
@@ -276,6 +282,11 @@ test("follow-up rounds re-check the broken repositories and read the pull reques
     }));
 
     assert.deepEqual(crew.calls, ["owner/a", "owner/b", "owner/b", "owner/b"], "the broken repository is re-checked every round");
+    assert.deepEqual(
+      crew.requests.map((request) => request.checkOnly === true),
+      [false, false, true, true],
+      "the first pass of each repository may repair; every follow-up round re-checks only"
+    );
     const rounds = readEvents(join(dir, "runs", "night-rounds", "events.jsonl"))
       .filter((event) => event.kind === "round");
     assert.deepEqual(rounds.map((event) => event.message), [
@@ -287,6 +298,206 @@ test("follow-up rounds re-check the broken repositories and read the pull reques
       { repo: "owner/a", number: 3 }
     ], "each round reads the pull request it opened");
     assert.ok(existsSync(join(dir, "runs", "night-rounds", "morning-report.md")), "the morning report is written");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a Tirion that fails the preflight means checks only, and every repository says so in the report", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a", {
+        status: "broken",
+        cause: "the tests fail on the newest Node",
+        kind: "code",
+        outcome: "no-repair"
+      })]
+    });
+
+    await runNight(nightOptions(dir, "night-preflight", {
+      list: fakeList([target("a")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      preflight: async (): Promise<{ gh: boolean; tirion: boolean }> => ({ gh: true, tirion: false })
+    }));
+
+    assert.ok(crew.requests.every((request) => request.checkOnly === true), "the night runs as checks only");
+    const events = readEvents(join(dir, "runs", "night-preflight", "events.jsonl"));
+    assert.ok(
+      events.some((event) => event.kind === "preflight" && /tirion not set up/.test(event.message)),
+      "the preflight logs what passed"
+    );
+    const setup = events.filter((event) => event.kind === "error");
+    assert.equal(setup.length, 1);
+    assert.equal((setup[0].data as { tirionSetup?: boolean }).tirionSetup, true);
+    const report = readFileSync(join(dir, "runs", "night-preflight", "morning-report.md"), "utf8");
+    assert.ok(report.includes("- owner/a: the tests fail on the newest Node — not repaired: Tirion was not set up"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a repair that meets an unset-up Tirion turns repairs off for the rest of the night", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a", {
+        status: "broken",
+        cause: "the tests fail on the newest Node",
+        kind: "code",
+        outcome: "not-repaired",
+        reason: "setup"
+      })],
+      "owner/b": [result("owner/b", {
+        status: "broken",
+        cause: "a dependency stopped installing",
+        kind: "dependency",
+        outcome: "no-repair"
+      })]
+    });
+
+    await runNight(nightOptions(dir, "night-setup", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+
+    assert.deepEqual(
+      crew.requests.map((request) => request.checkOnly === true),
+      [false, true],
+      "after the setup failure the next repository is only checked"
+    );
+    const events = readEvents(join(dir, "runs", "night-setup", "events.jsonl"));
+    assert.equal(
+      events.filter((event) => event.kind === "error" && (event.data as { tirionSetup?: boolean }).tirionSetup).length,
+      1,
+      "the night logs one error that says Tirion is not set up"
+    );
+    const report = readFileSync(join(dir, "runs", "night-setup", "morning-report.md"), "utf8");
+    assert.ok(report.includes("- owner/a: the tests fail on the newest Node — not repaired: Tirion was not set up"));
+    assert.ok(report.includes("- owner/b: a dependency stopped installing — not repaired: Tirion was not set up"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a restart picks up a repository whose latest result was requeued as still pending", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const network = (): CrewResult => result("owner/a", {
+      status: "broken",
+      cause: "the step could not reach the registry or host it needed",
+      kind: "network",
+      outcome: "no-repair"
+    });
+    const first = fakeCrew({
+      "owner/a": [network(), "error"],
+      "owner/b": [result("owner/b")]
+    });
+
+    await runNight(nightOptions(dir, "night-requeue", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: first.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+    assert.deepEqual(first.calls, ["owner/a", "owner/b", "owner/a"], "the requeued repository was tried again and failed");
+
+    const second = fakeCrew({ "owner/a": [result("owner/a")] });
+    await runNight(nightOptions(dir, "night-requeue", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: second.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+    assert.deepEqual(second.calls, ["owner/a"], "the requeued repository is still pending; the finished one is skipped");
+    const events = readEvents(join(dir, "runs", "night-requeue", "events.jsonl"));
+    assert.ok(
+      events.some((event) => event.kind === "restart" && /picking up at a \(1 of 2 done\)/.test(event.message))
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("low disk stops the night before the next repository, still writing the report and the totals", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    let reads = 0;
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a")],
+      "owner/b": [result("owner/b")]
+    });
+
+    await runNight(nightOptions(dir, "night-disk", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      diskFree: (): number => (reads += 1) === 1 ? 500 * 1024 ** 3 : 1 * 1024 ** 3
+    }));
+
+    assert.deepEqual(crew.calls, ["owner/a"], "no new repository is taken once the disk is low");
+    const events = readEvents(join(dir, "runs", "night-disk", "events.jsonl"));
+    assert.ok(
+      events.some((event) => event.kind === "stopped" && event.message === "stopped: low disk (1.0 GB free)"),
+      "the stop is logged with the free space"
+    );
+    assert.ok(events.some((event) => event.kind === "finished"), "the totals are still logged");
+    assert.ok(existsSync(join(dir, "runs", "night-disk", "morning-report.md")), "the report is still written");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("--no-pull-requests is recorded in the start event and reaches every crew", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({ "owner/a": [result("owner/a")] });
+
+    await runNight(nightOptions(dir, "night-nopr", {
+      list: fakeList([target("a")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      noPullRequests: true
+    }));
+
+    assert.ok(crew.requests.every((request) => request.noPullRequests === true), "every crew is told");
+    const events = readEvents(join(dir, "runs", "night-nopr", "events.jsonl"));
+    const start = events.find((event) => event.kind === "start");
+    assert.ok(start, "the night logs its start");
+    assert.equal((start?.data as { pullRequests?: boolean }).pullRequests, false, "the start event records the mode");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("without --no-pull-requests the start event records pull requests as allowed", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({ "owner/a": [result("owner/a")] });
+
+    await runNight(nightOptions(dir, "night-pr", {
+      list: fakeList([target("a")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+
+    assert.ok(crew.requests.every((request) => request.noPullRequests !== true));
+    const events = readEvents(join(dir, "runs", "night-pr", "events.jsonl"));
+    const start = events.find((event) => event.kind === "start");
+    assert.equal((start?.data as { pullRequests?: boolean }).pullRequests, true);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

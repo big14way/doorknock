@@ -64,19 +64,26 @@ const okVerification = (): Verification => ({
   ]
 });
 
-const fakeTirion = (results: TirionResult[]): { run: TirionRunner; prompts: string[]; cwds: string[] } => {
+const fakeTirion = (results: TirionResult[]): {
+  run: TirionRunner;
+  prompts: string[];
+  cwds: string[];
+  profiles: (string | undefined)[];
+} => {
   const prompts: string[] = [];
   const cwds: string[] = [];
+  const profiles: (string | undefined)[] = [];
   let next = 0;
   const run: TirionRunner = async (request) => {
     prompts.push(request.prompt);
     cwds.push(request.cwd);
+    profiles.push(request.providerProfile);
     const result = results[next];
     next += 1;
     if (result === undefined) throw new Error(`no scripted tirion result for call ${next}`);
     return result;
   };
-  return { run, prompts, cwds };
+  return { run, prompts, cwds, profiles };
 };
 
 const fakeCheckAgain = (results: Verification[]): { check: CheckAgain; seen: { dir: string; branch: string }[] } => {
@@ -101,10 +108,16 @@ const fakeGate = (result: GateResult): { gate: Gate; seen: GateInput[] } => {
   return { gate, seen };
 };
 
-const fakeLog = (): { log: RunLog; kinds: string[] } => {
+const fakeLog = (): { log: RunLog; kinds: string[]; events: { kind: string; data: unknown }[] } => {
   const kinds: string[] = [];
-  const log: RunLog = { event: (kind) => { kinds.push(kind); } };
-  return { log, kinds };
+  const events: { kind: string; data: unknown }[] = [];
+  const log: RunLog = {
+    event: (kind, _message, data = null) => {
+      kinds.push(kind);
+      events.push({ kind, data });
+    }
+  };
+  return { log, kinds, events };
 };
 
 /** A git runner that answers by pattern, so the order of commands does not matter. */
@@ -139,6 +152,7 @@ const repairKit = (options: {
   tirionResults: TirionResult[];
   verifications: Verification[];
   pullRequestAllowed?: boolean;
+  noPullRequests?: boolean;
   gateResult?: GateResult;
   gitOverrides?: [RegExp, string][];
 }) => {
@@ -166,7 +180,8 @@ const repairKit = (options: {
     runTirion: tirion.run,
     checkAgain: checkAgain.check,
     git: git.run,
-    gate: gate.gate
+    gate: gate.gate,
+    noPullRequests: options.noPullRequests === true
   };
   return {
     request,
@@ -312,6 +327,90 @@ test("a Tirion run stopped by a provider limit is passed through as not-repaired
     assert.deepEqual(result.tirion, { runs: 1, inputTokens: 10, outputTokens: 5, costUsd: 0.01 });
     assert.equal(kit.git.seen.some((request) => request.args[0] === "commit"), false, "nothing is committed");
     assert.equal(existsSync(join(kit.projectDir, "node_modules")), false, "node_modules is still deleted");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("the configured provider profile is passed to every tirion run", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  kit.request.config = { ...kit.request.config, tirionProviderProfile: "fireworks" };
+  try {
+    await repairRepo(kit.request);
+    assert.deepEqual(kit.tirion.profiles, ["fireworks"]);
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a Tirion that is not set up stops the repair at once, with its tail in the event", async () => {
+  const id = runId();
+  const longOutput = `error: no provider is configured\n${[...Array(20).keys()].map((n) => `line ${n + 1}`).join("\n")}`;
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion({ ok: false, exitCode: 1, reason: "setup", output: longOutput })],
+    verifications: []
+  });
+  try {
+    const result = await repairRepo(kit.request);
+    assert.equal(result.outcome, "not-repaired");
+    assert.equal(result.reason, "setup");
+    assert.equal(result.attempts, 1);
+    assert.equal(kit.tirion.prompts.length, 1, "a setup failure is not a failed attempt: no second try");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "commit"), false, "nothing is committed");
+
+    const tirionEvent = kit.logged.events.find((event) => event.kind === "tirion");
+    assert.ok(tirionEvent, "the tirion attempt is logged with data");
+    const data = tirionEvent?.data as Record<string, unknown>;
+    assert.equal(data.ok, false);
+    assert.equal(data.exitCode, 1);
+    assert.equal(data.reason, "setup");
+    assert.equal(typeof data.seconds, "number");
+    assert.equal(data.inputTokens, 100);
+    assert.equal(data.outputTokens, 20);
+    assert.equal(data.costUsd, 0.02);
+    const tail = data.outputTail as string;
+    assert.equal(tail.split("\n").length, 15, "the last 15 lines of output");
+    assert.ok(tail.endsWith("line 20"));
+    assert.equal(tail.includes("line 5"), false, "the earlier lines are dropped");
+    assert.ok(tail.includes("line 6"), "exactly the last 15 lines are kept");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a successful tirion run is logged with its data and no output tail", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  try {
+    await repairRepo(kit.request);
+    const data = kit.logged.events.find((event) => event.kind === "tirion")?.data as Record<string, unknown>;
+    assert.equal(data.ok, true);
+    assert.equal(data.reason, null);
+    assert.equal(data.costUsd, 0.02);
+    assert.equal("outputTail" in data, false, "no tail when it succeeded");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("with noPullRequests every repair ends as a patch, whatever the target allows", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion()],
+    verifications: [okVerification()],
+    pullRequestAllowed: true,
+    noPullRequests: true
+  });
+  try {
+    const result = await repairRepo(kit.request);
+    assert.equal(result.outcome, "patch-only");
+    assert.equal(result.pullRequestUrl, undefined);
+    assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH);
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+    assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request command runs");
   } finally {
     kit.cleanUp();
   }

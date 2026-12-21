@@ -6,15 +6,20 @@ const LAST_LINE =
   "tirion: completed in 8s · 1 tool call · 1 file · accounts/fireworks/models/glm · " +
   "18,939 input and 56 output tokens · $0.02 · session sess_x";
 
-type SpawnRequest = { command: string; args: string[]; cwd: string; timeoutMs: number };
+type SpawnRequest = { command: string; args: string[]; cwd: string; timeoutMs: number; env?: Record<string, string> };
 
 const seen: SpawnRequest[] = [];
 
 const fakeSpawner =
-  (result: { exitCode: number | null; output: string; timedOut?: boolean }): TirionSpawner =>
+  (result: { exitCode: number | null; output: string; timedOut?: boolean; started?: boolean }): TirionSpawner =>
   async (request) => {
     seen.push(request);
-    return { exitCode: result.exitCode, output: result.output, timedOut: result.timedOut ?? false };
+    return {
+      exitCode: result.exitCode,
+      output: result.output,
+      timedOut: result.timedOut ?? false,
+      started: result.started ?? true
+    };
   };
 
 test("parses tokens, cost and success from the last tirion line", async () => {
@@ -125,6 +130,54 @@ test("the reason is failed for any other non-zero exit", async () => {
     exec: fakeSpawner({ exitCode: 2, output: "the tool crashed" })
   });
   assert.equal(result.reason, "failed");
+});
+
+test("the reason is setup when no provider is configured", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: 1, output: "error: no provider is configured" })
+  });
+  assert.equal(result.reason, "setup");
+  assert.equal(result.ok, false);
+});
+
+test("the reason is setup when the binary cannot be started", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: null, output: "Error: spawn tirion ENOENT", started: false })
+  });
+  assert.equal(result.reason, "setup");
+});
+
+test("a configured provider profile reaches the child as TIRION_BUILD_PROVIDER_PROFILE", async () => {
+  await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "p",
+    model: "glm",
+    timeoutMs: 1_000,
+    providerProfile: "fireworks",
+    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+  });
+  const env = seen.at(-1)?.env;
+  assert.equal(env?.TIRION_BUILD_PROVIDER_PROFILE, "fireworks");
+  assert.equal(env?.PATH, process.env.PATH, "the rest of the environment is inherited");
+});
+
+test("without a provider profile the environment is inherited unchanged", async () => {
+  await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "p",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+  });
+  assert.equal(seen.at(-1)?.env, undefined);
 });
 
 test("the summary line is the last tirion line, and usage falls back to null without one", async () => {
