@@ -1,0 +1,24 @@
+{"time":"2026-12-21T19:30:46.152Z","kind":"start","message":"night shift starting","data":{"runId":"rehearsal-1"}}
+{"time":"2026-12-21T19:31:24.510Z","kind":"step","message":"big14way/afriflow install passed","data":{"repo":"big14way/afriflow","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:31:25.879Z","kind":"step","message":"big14way/afriflow build failed","data":{"repo":"big14way/afriflow","step":"build","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:31:29.026Z","kind":"repo","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken"}}
+{"time":"2026-12-21T19:33:42.066Z","kind":"step","message":"big14way/afriflow install passed","data":{"repo":"big14way/afriflow","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:33:43.267Z","kind":"step","message":"big14way/afriflow build failed","data":{"repo":"big14way/afriflow","step":"build","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:33:46.449Z","kind":"repo","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken"}}
+{"time":"2026-12-21T19:33:48.693Z","kind":"branch","message":"big14way/afriflow starting doorknock/rehearsal-1","data":null}
+{"time":"2026-12-21T19:33:51.179Z","kind":"tirion","message":"big14way/afriflow tirion failed","data":null}
+{"time":"2026-12-21T19:33:53.397Z","kind":"tirion","message":"big14way/afriflow tirion failed","data":null}
+{"time":"2026-12-21T19:33:53.416Z","kind":"result","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken","cause":"The backend build ran TypeScript without its dependencies (express, zod, openai, etc.) ever being installed, so tsc could not resolve any of them.","kind":"dependency","outcome":"not-repaired","reason":"no attempt produced a verified repair","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":187.255,"tirion":{"runs":2,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T19:33:53.426Z","kind":"error","message":"big14way/afriflow: Cannot read properties of null (reading 'costUsd')","data":{"repo":"big14way/afriflow"}}
+{"time":"2026-12-21T19:34:10.071Z","kind":"step","message":"big14way/accrue install passed","data":{"repo":"big14way/accrue","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:35:34.234Z","kind":"step","message":"big14way/accrue build passed","data":{"repo":"big14way/accrue","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:35:35.707Z","kind":"step","message":"big14way/accrue test passed","data":{"repo":"big14way/accrue","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:35:50.799Z","kind":"repo","message":"big14way/accrue works","data":{"repo":"big14way/accrue","status":"works"}}
+{"time":"2026-12-21T19:35:50.808Z","kind":"result","message":"big14way/accrue works","data":{"repo":"big14way/accrue","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":117.382,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T19:35:50.819Z","kind":"error","message":"big14way/accrue: Cannot read properties of null (reading 'costUsd')","data":{"repo":"big14way/accrue"}}
+{"time":"2026-12-21T19:35:56.632Z","kind":"step","message":"big14way/simpatico install passed","data":{"repo":"big14way/simpatico","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:36:07.784Z","kind":"step","message":"big14way/simpatico build passed","data":{"repo":"big14way/simpatico","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:36:12.799Z","kind":"step","message":"big14way/simpatico test passed","data":{"repo":"big14way/simpatico","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:36:14.669Z","kind":"repo","message":"big14way/simpatico works","data":{"repo":"big14way/simpatico","status":"works"}}
+{"time":"2026-12-21T19:36:14.680Z","kind":"result","message":"big14way/simpatico works","data":{"repo":"big14way/simpatico","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":23.86,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T19:36:14.692Z","kind":"error","message":"big14way/simpatico: Cannot read properties of null (reading 'costUsd')","data":{"repo":"big14way/simpatico"}}

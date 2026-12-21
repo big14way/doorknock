@@ -1,0 +1,24 @@
+19:30:46  start  night shift starting
+19:31:24  step  big14way/afriflow install passed
+19:31:25  step  big14way/afriflow build failed
+19:31:29  repo  big14way/afriflow broken
+19:33:42  step  big14way/afriflow install passed
+19:33:43  step  big14way/afriflow build failed
+19:33:46  repo  big14way/afriflow broken
+19:33:48  branch  big14way/afriflow starting doorknock/rehearsal-1
+19:33:51  tirion  big14way/afriflow tirion failed
+19:33:53  tirion  big14way/afriflow tirion failed
+19:33:53  result  big14way/afriflow broken
+19:33:53  error  big14way/afriflow: Cannot read properties of null (reading 'costUsd')
+19:34:10  step  big14way/accrue install passed
+19:35:34  step  big14way/accrue build passed
+19:35:35  step  big14way/accrue test passed
+19:35:50  repo  big14way/accrue works
+19:35:50  result  big14way/accrue works
+19:35:50  error  big14way/accrue: Cannot read properties of null (reading 'costUsd')
+19:35:56  step  big14way/simpatico install passed
+19:36:07  step  big14way/simpatico build passed
+19:36:12  step  big14way/simpatico test passed
+19:36:14  repo  big14way/simpatico works
+19:36:14  result  big14way/simpatico works
+19:36:14  error  big14way/simpatico: Cannot read properties of null (reading 'costUsd')

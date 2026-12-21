@@ -1,0 +1,186 @@
+
+> accrue@0.1.0 test ~/Developer/doorknock/.work/accrue
+> pnpm -r --filter './packages/**' test
+
+Scope: 6 of 8 workspace projects
+packages/contracts test$ forge test -vv
+packages/sdk test$ node --test --import tsx dist/../src/**/*.test.ts
+packages/sdk test: ℹ tests 0
+packages/sdk test: ℹ suites 0
+packages/sdk test: ℹ pass 0
+packages/sdk test: ℹ fail 0
+packages/sdk test: ℹ cancelled 0
+packages/sdk test: ℹ skipped 0
+packages/sdk test: ℹ todo 0
+packages/sdk test: ℹ duration_ms 4.442167
+packages/sdk test: Done
+packages/contracts test: No files changed, compilation skipped
+packages/contracts test: Ran 6 tests for test/CreditScorer.t.sol:CreditScorerTest
+packages/contracts test: [PASS] test_explainExposesEveryInput() (gas: 514898)
+packages/contracts test: [PASS] test_lateCountsLessThanOnTime() (gas: 246425)
+packages/contracts test: [PASS] test_limitCapsAt80Percent() (gas: 1780294)
+packages/contracts test: [PASS] test_onlyDesignatedClientsCount() (gas: 394441)
+packages/contracts test: [PASS] test_rejectionsAndDefaultsPenalise() (gas: 766382)
+packages/contracts test: [PASS] test_unregisteredAgentGetsBaseTier() (gas: 11363)
+packages/contracts test: Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 12.78ms (2.35ms CPU time)
+packages/contracts test: Ran 16 tests for test/AdvancePool.t.sol:AdvancePoolTest
+packages/contracts test: [PASS] testFuzz_interestIsLinearInBlocks(uint64,uint96) (runs: 256, μ: 964335, ~: 965263)
+packages/contracts test: [PASS] test_advance_enforcesCreditLimitFromScore() (gas: 759279)
+packages/contracts test: [PASS] test_advance_requiresFundedJobProviderAndRouting() (gas: 700569)
+packages/contracts test: [PASS] test_advance_respectsLiquidityAndCap() (gas: 3085699)
+packages/contracts test: [PASS] test_advance_transfersFundsTakesBondLocksRoute() (gas: 989811)
+packages/contracts test: [PASS] test_completion_repaysPoolWithInterestThenProvider() (gas: 1442336)
+packages/contracts test: [PASS] test_completion_withoutLienForwardsEverything() (gas: 1005510)
+packages/contracts test: [PASS] test_creditFeedbackWrittenOnRepayment() (gas: 1382905)
+packages/contracts test: [PASS] test_depositMintsSharesAtPar() (gas: 23585)
+packages/contracts test: [PASS] test_onDisbursement_onlyEscrow() (gas: 16660)
+packages/contracts test: [PASS] test_rejection_leavesLienOpenUntilResolved() (gas: 1269054)
+packages/contracts test: [PASS] test_resolve_afterExpiryClaimRefund() (gas: 1028187)
+packages/contracts test: [PASS] test_resolve_requiresTerminalJob() (gas: 948561)
+packages/contracts test: [PASS] test_resolve_seizesBondAndRecordsShortfall() (gas: 1464378)
+packages/contracts test: [PASS] test_utilisation() (gas: 943623)
+packages/contracts test: [PASS] test_withdrawCappedByCash() (gas: 1006362)
+packages/contracts test: Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 71.90ms (69.90ms CPU time)
+packages/contracts test: Ran 9 tests for test/ReputationHook.t.sol:ReputationHookTest
+packages/contracts test: [PASS] test_cancelWhileOpenWritesNothing() (gas: 316652)
+packages/contracts test: [PASS] test_deadlineEnforcementCountsAsRejection() (gas: 760461)
+packages/contracts test: [PASS] test_gasFloorPreventsSilentSkip() (gas: 887676)
+packages/contracts test: [PASS] test_onTimeCompletionWritesPositiveFeedback() (gas: 963937)
+packages/contracts test: [PASS] test_providerCannotWriteOwnFeedback() (gas: 22513)
+packages/contracts test: [PASS] test_registryFailureNeverBlocksSettlement() (gas: 815862)
+packages/contracts test: [PASS] test_rejectionWritesZero() (gas: 931157)
+packages/contracts test: [PASS] test_scoreImprovesWithHistory() (gas: 3231054)
+packages/contracts test: [PASS] test_unregisteredProviderIsSkippedNotBlocked() (gas: 735328)
+packages/contracts test: Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 715.44ms (10.99ms CPU time)
+packages/contracts test: Ran 12 tests for test/SLAHook.t.sol:SLAHookTest
+packages/contracts test: [PASS] test_commitTerms_deadlineMustBeInsideExpiryAndFuture() (gas: 318417)
+packages/contracts test: [PASS] test_commitTerms_onlyClientWhileOpen() (gas: 372455)
+packages/contracts test: [PASS] test_fund_afterDeadlineRefused() (gas: 449111)
+packages/contracts test: [PASS] test_fund_requiresCommittedTerms() (gas: 635008)
+packages/contracts test: [PASS] test_hooksRejectUntrustedCallers() (gas: 17745)
+packages/contracts test: [PASS] test_router_listsHooks() (gas: 17789)
+packages/contracts test: [PASS] test_submit_emptyDeliverableRefused() (gas: 626767)
+packages/contracts test: [PASS] test_submit_freshDataAccepted() (gas: 705443)
+packages/contracts test: [PASS] test_submit_futureBlockRefused() (gas: 627349)
+packages/contracts test: [PASS] test_submit_lateIsRefused() (gas: 627550)
+packages/contracts test: [PASS] test_submit_missingOptParamsTreatedAsBlockZero() (gas: 700759)
+packages/contracts test: [PASS] test_submit_staleDataIsRefusedOnChain() (gas: 635332)
+packages/contracts test: Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 796.16ms (3.82ms CPU time)
+packages/contracts test: Ran 4 tests for test/Invariants.t.sol:InvariantsTest
+packages/contracts test: [PASS] invariant_escrowHoldsNoIdleTokens() (runs: 64, calls: 2048, reverts: 0)
+packages/contracts test: ╭----------+-------------+-------+---------+----------╮
+packages/contracts test: | Contract | Selector    | Calls | Reverts | Discards |
+packages/contracts test: +=====================================================+
+packages/contracts test: | Handler  | borrow      | 403   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverBad  | 413   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverOk   | 395   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | openAndFund | 442   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | passTime    | 395   | 0       | 0        |
+packages/contracts test: ╰----------+-------------+-------+---------+----------╯
+packages/contracts test: [PASS] invariant_lockMatchesLien() (runs: 64, calls: 2048, reverts: 0)
+packages/contracts test: ╭----------+-------------+-------+---------+----------╮
+packages/contracts test: | Contract | Selector    | Calls | Reverts | Discards |
+packages/contracts test: +=====================================================+
+packages/contracts test: | Handler  | borrow      | 403   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverBad  | 413   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverOk   | 395   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | openAndFund | 442   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | passTime    | 395   | 0       | 0        |
+packages/contracts test: ╰----------+-------------+-------+---------+----------╯
+packages/contracts test: [PASS] invariant_poolAccounting() (runs: 64, calls: 2048, reverts: 0)
+packages/contracts test: ╭----------+-------------+-------+---------+----------╮
+packages/contracts test: | Contract | Selector    | Calls | Reverts | Discards |
+packages/contracts test: +=====================================================+
+packages/contracts test: | Handler  | borrow      | 403   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverBad  | 413   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverOk   | 395   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | openAndFund | 442   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | passTime    | 395   | 0       | 0        |
+packages/contracts test: ╰----------+-------------+-------+---------+----------╯
+packages/contracts test: [PASS] invariant_vaultCoversLiveBudgets() (runs: 64, calls: 2048, reverts: 0)
+packages/contracts test: ╭----------+-------------+-------+---------+----------╮
+packages/contracts test: | Contract | Selector    | Calls | Reverts | Discards |
+packages/contracts test: +=====================================================+
+packages/contracts test: | Handler  | borrow      | 403   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverBad  | 413   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | deliverOk   | 395   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | openAndFund | 442   | 0       | 0        |
+packages/contracts test: |----------+-------------+-------+---------+----------|
+packages/contracts test: | Handler  | passTime    | 395   | 0       | 0        |
+packages/contracts test: ╰----------+-------------+-------+---------+----------╯
+packages/contracts test: Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 796.13ms (2.50s CPU time)
+packages/contracts test: Ran 5 tests for test/ComplianceHook.t.sol:ComplianceHookTest
+packages/contracts test: [PASS] test_complete_requiresProviderStillVerified() (gas: 936872)
+packages/contracts test: [PASS] test_compliantRouterAlsoWritesReputation() (gas: 955892)
+packages/contracts test: [PASS] test_credentialRegistry_onlyIssuer() (gas: 43643)
+packages/contracts test: [PASS] test_expiredCredentialFails() (gas: 524803)
+packages/contracts test: [PASS] test_fund_requiresBothPartiesVerified() (gas: 746362)
+packages/contracts test: Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 796.21ms (5.06ms CPU time)
+packages/contracts test: Ran 33 tests for test/AccrueEscrow.t.sol:AccrueEscrowTest
+packages/contracts test: [PASS] testFuzz_yieldSplitSumsExactly(uint16,uint16,uint256) (runs: 256, μ: 1946, ~: 1979)
+packages/contracts test: [PASS] test_claimRefund_afterExpiryByAnyone() (gas: 402444)
+packages/contracts test: [PASS] test_claimRefund_frozenVaultReturnsSharesToClient() (gas: 427136)
+packages/contracts test: [PASS] test_claimRefund_isNotHookable() (gas: 499134)
+packages/contracts test: [PASS] test_claimRefund_openJobExpiresWithoutTransfer() (gas: 265124)
+packages/contracts test: [PASS] test_claimRefund_submittedRespectsGracePeriod() (gas: 426608)
+packages/contracts test: [PASS] test_complete_onlyEvaluatorAndOnlySubmitted() (gas: 423010)
+packages/contracts test: [PASS] test_complete_paysPrincipalAndSplitsYield() (gas: 474893)
+packages/contracts test: [PASS] test_complete_withoutVaultPaysExactBudget() (gas: 2701718)
+packages/contracts test: [PASS] test_createJob_noHookIsAllowed() (gas: 155782)
+packages/contracts test: [PASS] test_createJob_revertsOnNonHookAddress() (gas: 27511)
+packages/contracts test: [PASS] test_createJob_revertsOnShortExpiry() (gas: 22091)
+packages/contracts test: [PASS] test_createJob_revertsWhenClientIsProvider() (gas: 19384)
+packages/contracts test: [PASS] test_createJob_revertsWhenEvaluatorIsProvider() (gas: 20035)
+packages/contracts test: [PASS] test_createJob_storesFieldsAndEmits() (gas: 228302)
+packages/contracts test: [PASS] test_fund_movesBudgetIntoVault() (gas: 400568)
+packages/contracts test: [PASS] test_fund_onlyClient() (gas: 239700)
+packages/contracts test: [PASS] test_fund_revertsOnMismatchedExpectations() (gas: 247923)
+packages/contracts test: [PASS] test_fund_revertsOnZeroBudget() (gas: 150047)
+packages/contracts test: [PASS] test_fund_revertsWithoutProvider() (gas: 143182)
+packages/contracts test: [PASS] test_hookReceivesReferenceEncodings() (gas: 905748)
+packages/contracts test: [PASS] test_lockPayoutReceiver_onlyByCurrentContractReceiver() (gas: 306789)
+packages/contracts test: [PASS] test_payout_routesToReceiverEOA() (gas: 452779)
+packages/contracts test: [PASS] test_reject_fundedOnlyByEvaluator() (gas: 390536)
+packages/contracts test: [PASS] test_reject_fundedRefundsClientAndProviderForfeitsYield() (gas: 458183)
+packages/contracts test: [PASS] test_reject_openCanBeCancelledByClientOrProvider() (gas: 262317)
+packages/contracts test: [PASS] test_reject_terminalReverts() (gas: 246639)
+packages/contracts test: [PASS] test_setBudget_onlyProviderAndOnlyEscrowToken() (gas: 225893)
+packages/contracts test: [PASS] test_setPayoutReceiver_providerCanRerouteUntilLocked() (gas: 448768)
+packages/contracts test: [PASS] test_setProvider_onlyClientAndOnlyOnce() (gas: 196270)
+packages/contracts test: [PASS] test_setYieldPolicy_validation() (gas: 407733)
+packages/contracts test: [PASS] test_vaultShortfall_isBorneByPayee() (gas: 449405)
+packages/contracts test: [PASS] test_yieldAccruesWhileFunded() (gas: 400558)
+packages/contracts test: Suite result: ok. 33 passed; 0 failed; 0 skipped; finished in 796.24ms (31.86ms CPU time)
+packages/contracts test: Ran 14 tests for test/Evaluator.t.sol:EvaluatorTest
+packages/contracts test: [PASS] test_attest_requiresSubmittedJob() (gas: 709758)
+packages/contracts test: [PASS] test_committee_negativeVerdictRejects() (gas: 932799)
+packages/contracts test: [PASS] test_committee_rejectsNonMembersAndDoubleVotes() (gas: 765411)
+packages/contracts test: [PASS] test_committee_thresholdCompletesJob() (gas: 972326)
+packages/contracts test: [PASS] test_constructor_validatesCommittee() (gas: 949676)
+packages/contracts test: [PASS] test_enforceDeadline_refundsFundedJobAfterDeadline() (gas: 774507)
+packages/contracts test: [PASS] test_enforceDeadline_requiresFundedStatus() (gas: 711811)
+packages/contracts test: [PASS] test_onReport_fromForwarderCompletes() (gas: 887495)
+packages/contracts test: [PASS] test_onReport_fromForwarderRejects() (gas: 855171)
+packages/contracts test: [PASS] test_onReport_rejectsNonForwarder() (gas: 710217)
+packages/contracts test: [PASS] test_onReport_rejectsWrongWorkflowOwner() (gas: 711176)
+packages/contracts test: [PASS] test_onReport_wrongDeliverableRefused() (gas: 719391)
+packages/contracts test: [PASS] test_supportsIReceiver() (gas: 5555)
+packages/contracts test: [PASS] test_verdictBoundToSubmittedDeliverable() (gas: 794667)
+packages/contracts test: Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 796.25ms (9.45ms CPU time)
+packages/contracts test: Ran 8 test suites in 806.42ms (4.78s CPU time): 99 tests passed, 0 failed, 0 skipped (99 total tests)
+packages/contracts test: Done

@@ -1,0 +1,64 @@
+
+> simpatico@ build ~/Developer/doorknock/.work/simpatico
+> pnpm --filter @simpatico/web build
+
+
+> @simpatico/web@0.1.0 build ~/Developer/doorknock/.work/simpatico/apps/web
+> node scripts/copy-maplibre-worker.mjs && next build
+
+copied the maplibre worker to public/maplibre-gl-worker.js
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 1317ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.4s
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/2) ...
+✓ Generating static pages using 10 workers (2/2) in 72ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /ablation
+├ ƒ /api/ablation
+├ ƒ /api/health
+├ ƒ /api/jobs/rescore
+├ ƒ /api/monitor
+├ ƒ /api/monitor/replay
+├ ƒ /api/outreach/[id]
+├ ƒ /api/outreach/[id]/approve
+├ ƒ /api/outreach/[id]/reject
+├ ƒ /api/pipeline
+├ ƒ /api/pipeline/[id]
+├ ƒ /api/pipeline/export
+├ ƒ /api/qloo/evidence/[id]
+├ ƒ /api/qloo/tags
+├ ƒ /api/runs
+├ ƒ /api/runs/[id]
+├ ƒ /api/runs/[id]/continue
+├ ƒ /api/runs/[id]/events
+├ ƒ /api/runs/[id]/resolve
+├ ƒ /api/settings/scoring
+├ ƒ /approvals
+├ ƒ /mandate/new
+├ ƒ /method
+├ ƒ /monitor
+├ ƒ /pipeline
+├ ƒ /runs/[id]
+├ ƒ /runs/[id]/targets/[targetId]
+├ ƒ /scenarios/[slug]
+└ ƒ /settings
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

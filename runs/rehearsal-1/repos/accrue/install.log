@@ -1,0 +1,44 @@
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +821
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 821, reused 800, downloaded 0, added 22
+Progress: resolved 821, reused 804, downloaded 0, added 145
+Progress: resolved 821, reused 804, downloaded 0, added 282
+Progress: resolved 821, reused 804, downloaded 0, added 410
+Progress: resolved 821, reused 804, downloaded 0, added 486
+Progress: resolved 821, reused 804, downloaded 0, added 489
+Progress: resolved 821, reused 804, downloaded 0, added 491
+Progress: resolved 821, reused 804, downloaded 0, added 553
+Progress: resolved 821, reused 804, downloaded 0, added 743
+Progress: resolved 821, reused 804, downloaded 0, added 816
+Progress: resolved 821, reused 804, downloaded 0, added 818
+Progress: resolved 821, reused 804, downloaded 0, added 820
+Progress: resolved 821, reused 804, downloaded 0, added 821, done
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/sdk/dist/cli.js'
+
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/cli.js'
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.9, bufferutil@4.1.0,              │
+│   esbuild@0.27.7, esbuild@0.28.2, keccak@3.0.4, utf-8-validate@5.0.10.       │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 12.7s using pnpm v10.33.0

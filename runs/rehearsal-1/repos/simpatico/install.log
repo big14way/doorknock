@@ -1,0 +1,22 @@
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +229
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 229, reused 229, downloaded 0, added 227
+Progress: resolved 229, reused 229, downloaded 0, added 228
+Progress: resolved 229, reused 229, downloaded 0, added 229, done
+
+devDependencies:
++ @simpatico/actions 0.1.0 <- packages/actions
++ @simpatico/agents 0.1.0 <- packages/agents
++ @simpatico/core 0.1.0 <- packages/core
++ @simpatico/engine 0.1.0 <- packages/engine
++ @simpatico/qloo 0.1.0 <- packages/qloo
++ @simpatico/store 0.1.0 <- packages/store
++ @types/node 22.20.5
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 5.0.5
+
+Done in 2.5s using pnpm v10.33.0

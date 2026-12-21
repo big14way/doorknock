@@ -1,0 +1,17 @@
+[
+  {
+    "repo": "big14way/afriflow",
+    "pushedAt": "2026-01-20T10:36:46Z",
+    "pullRequestAllowed": true
+  },
+  {
+    "repo": "big14way/accrue",
+    "pushedAt": "2026-10-02T09:39:25Z",
+    "pullRequestAllowed": false
+  },
+  {
+    "repo": "big14way/simpatico",
+    "pushedAt": "2026-10-27T14:44:44Z",
+    "pullRequestAllowed": true
+  }
+]
