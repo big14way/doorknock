@@ -1,0 +1,24 @@
+
+> afriflow@1.0.0 build
+> npm run build:backend && npm run build:frontend
+
+
+> afriflow@1.0.0 build:backend
+> cd backend && npm run build
+
+
+> afriflow-backend@1.0.0 build
+> tsc
+
+src/agents/PaymentAgent.ts(2,20): error TS2307: Cannot find module 'openai' or its corresponding type declarations.
+src/agents/PaymentAgent.ts(3,19): error TS2307: Cannot find module 'zod' or its corresponding type declarations.
+src/index.ts(1,21): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/index.ts(2,18): error TS2307: Cannot find module 'cors' or its corresponding type declarations.
+src/index.ts(3,20): error TS2307: Cannot find module 'helmet' or its corresponding type declarations.
+src/index.ts(4,20): error TS2307: Cannot find module 'morgan' or its corresponding type declarations.
+src/index.ts(6,40): error TS2307: Cannot find module 'socket.io' or its corresponding type declarations.
+src/middleware/auth.ts(1,49): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/middleware/auth.ts(3,35): error TS2307: Cannot find module 'rate-limiter-flexible' or its corresponding type declarations.
+src/routes/api.ts(1,43): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/routes/api.ts(2,19): error TS2307: Cannot find module 'zod' or its corresponding type declarations.
+src/utils/logger.ts(1,21): error TS2307: Cannot find module 'winston' or its corresponding type declarations.

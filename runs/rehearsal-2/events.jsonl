@@ -1,0 +1,47 @@
+{"time":"2026-12-21T19:49:09.768Z","kind":"start","message":"night shift starting","data":{"runId":"rehearsal-2","pullRequests":false}}
+{"time":"2026-12-21T19:49:16.672Z","kind":"preflight","message":"preflight: gh auth ok, tirion ready","data":{"gh":true,"tirion":true}}
+{"time":"2026-12-21T19:49:47.151Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:49:52.179Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:49:54.734Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T19:52:12.680Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:52:17.577Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:52:20.209Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T19:52:20.228Z","kind":"result","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken","cause":"the step could not reach the registry or host it needed","kind":"network","outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":183.549,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T19:52:20.246Z","kind":"paused","message":"big14way/remittance-splitter paused 5 minutes: network","data":{"repo":"big14way/remittance-splitter","reason":"network"}}
+{"time":"2026-12-21T19:57:32.813Z","kind":"step","message":"big14way/afriflow install passed","data":{"repo":"big14way/afriflow","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:57:33.974Z","kind":"step","message":"big14way/afriflow build failed","data":{"repo":"big14way/afriflow","step":"build","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:57:36.295Z","kind":"repo","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken"}}
+{"time":"2026-12-21T19:59:48.093Z","kind":"step","message":"big14way/afriflow install passed","data":{"repo":"big14way/afriflow","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T19:59:49.052Z","kind":"step","message":"big14way/afriflow build failed","data":{"repo":"big14way/afriflow","step":"build","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T19:59:51.410Z","kind":"repo","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken"}}
+{"time":"2026-12-21T19:59:54.320Z","kind":"branch","message":"big14way/afriflow starting doorknock/rehearsal-2","data":null}
+{"time":"2026-12-21T20:06:19.965Z","kind":"tirion","message":"big14way/afriflow tirion finished","data":{"ok":true,"exitCode":0,"reason":null,"seconds":385.626,"inputTokens":1346749,"outputTokens":21171,"costUsd":0.49}}
+{"time":"2026-12-21T20:06:20.034Z","kind":"commit","message":"big14way/afriflow committed on doorknock/rehearsal-2","data":null}
+{"time":"2026-12-21T20:06:30.376Z","kind":"verify","message":"big14way/afriflow step install passed","data":null}
+{"time":"2026-12-21T20:07:20.272Z","kind":"heartbeat","message":"heartbeat: still working on big14way/afriflow","data":null}
+{"time":"2026-12-21T20:08:03.306Z","kind":"verify","message":"big14way/afriflow step build passed","data":null}
+{"time":"2026-12-21T20:08:30.315Z","kind":"verify","message":"big14way/afriflow step test passed","data":null}
+{"time":"2026-12-21T20:08:30.316Z","kind":"verify","message":"big14way/afriflow verification passed","data":null}
+{"time":"2026-12-21T20:08:30.337Z","kind":"patch","message":"big14way/afriflow patch written to runs/rehearsal-2/repos/afriflow/fix.patch","data":null}
+{"time":"2026-12-21T20:08:40.537Z","kind":"result","message":"big14way/afriflow broken","data":{"repo":"big14way/afriflow","status":"broken","cause":"The backend build failed because none of the backend's runtime dependencies (express, cors, helmet, morgan, socket.io, zod, winston, openai, rate-limiter-flexible) were installed in backend/node_modules.","kind":"dependency","outcome":"patch-only","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":"runs/rehearsal-2/repos/afriflow/fix.patch","gate":null,"failedOnce":false,"seconds":680.268,"tirion":{"runs":1,"inputTokens":1346749,"outputTokens":21171,"costUsd":0.49}}}
+{"time":"2026-12-21T20:08:45.261Z","kind":"step","message":"big14way/nimstamp install passed","data":{"repo":"big14way/nimstamp","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:08:50.778Z","kind":"step","message":"big14way/nimstamp build passed","data":{"repo":"big14way/nimstamp","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:08:52.419Z","kind":"step","message":"big14way/nimstamp test passed","data":{"repo":"big14way/nimstamp","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:08:53.035Z","kind":"repo","message":"big14way/nimstamp works","data":{"repo":"big14way/nimstamp","status":"works"}}
+{"time":"2026-12-21T20:08:53.050Z","kind":"result","message":"big14way/nimstamp works","data":{"repo":"big14way/nimstamp","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":12.494,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T20:09:04.858Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:09:09.405Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T20:09:12.052Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T20:11:24.250Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:11:28.527Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T20:11:31.183Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T20:11:31.199Z","kind":"result","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken","cause":"the step could not reach the registry or host it needed","kind":"network","outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":158.134,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T20:11:31.224Z","kind":"paused","message":"big14way/remittance-splitter paused 5 minutes: network","data":{"repo":"big14way/remittance-splitter","reason":"network"}}
+{"time":"2026-12-21T20:16:43.593Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:16:48.147Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T20:16:50.775Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T20:19:03.576Z","kind":"step","message":"big14way/remittance-splitter install passed","data":{"repo":"big14way/remittance-splitter","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-21T20:19:08.171Z","kind":"step","message":"big14way/remittance-splitter test failed","data":{"repo":"big14way/remittance-splitter","step":"test","exitCode":2,"timedOut":false}}
+{"time":"2026-12-21T20:19:10.854Z","kind":"repo","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken"}}
+{"time":"2026-12-21T20:19:10.870Z","kind":"result","message":"big14way/remittance-splitter broken","data":{"repo":"big14way/remittance-splitter","status":"broken","cause":"the step could not reach the registry or host it needed","kind":"network","outcome":"no-repair","reason":null,"pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":159.635,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-21T20:19:10.889Z","kind":"finished","message":"finished: 3 repositories knocked on: 1 still work, 2 stopped working, 0 have nothing to run, 0 could not be checked.","data":null}

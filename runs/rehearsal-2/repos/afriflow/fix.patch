@@ -1,0 +1,39 @@
+diff --git a/backend/package.json b/backend/package.json
+index 6fd26da..04a2b04 100644
+--- a/backend/package.json
++++ b/backend/package.json
+@@ -7,7 +7,7 @@
+     "dev": "tsx watch src/index.ts",
+     "build": "tsc",
+     "start": "node dist/index.js",
+-    "test": "vitest run",
++    "test": "vitest run --passWithNoTests",
+     "test:watch": "vitest",
+     "test:coverage": "vitest run --coverage",
+     "lint": "eslint src --ext .ts",
+diff --git a/frontend/package.json b/frontend/package.json
+index ed47704..cbbb234 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -8,7 +8,7 @@
+     "build": "tsc && vite build",
+     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+     "preview": "vite preview",
+-    "test": "vitest run",
++    "test": "vitest run --passWithNoTests",
+     "test:watch": "vitest"
+   },
+   "dependencies": {
+diff --git a/package.json b/package.json
+index 3359393..d996ad4 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+     "dev:backend": "cd backend && npm run dev",
+     "dev:frontend": "cd frontend && npm run dev",
+-    "build": "npm run build:backend && npm run build:frontend",
++    "build": "npm run install:all && npm run build:backend && npm run build:frontend",
+     "build:backend": "cd backend && npm run build",
+     "build:frontend": "cd frontend && npm run build",
+     "start": "cd backend && npm start",

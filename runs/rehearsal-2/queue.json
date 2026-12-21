@@ -1,0 +1,17 @@
+[
+  {
+    "repo": "big14way/remittance-splitter",
+    "pushedAt": "2025-12-10T07:51:12Z",
+    "pullRequestAllowed": true
+  },
+  {
+    "repo": "big14way/afriflow",
+    "pushedAt": "2026-01-20T10:36:46Z",
+    "pullRequestAllowed": true
+  },
+  {
+    "repo": "big14way/nimstamp",
+    "pushedAt": "2026-09-15T14:22:11Z",
+    "pullRequestAllowed": false
+  }
+]
