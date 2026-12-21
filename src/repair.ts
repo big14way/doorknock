@@ -58,6 +58,8 @@ export type RepairResult = {
   attempts: number;
   tirion: TirionUsage;
   pullRequestUrl?: string;
+  pullRequestNumber?: number;
+  patchPath?: string;
   gate?: GateResult;
   reason?: string;
 };
@@ -267,7 +269,7 @@ const finishWithPullRequest = async (
     pullRequest: pullRequest.number
   });
   note(ctx, "gate", `${ctx.request.check.repo} gate ${gate.status}`);
-  return repairResult(ctx, "pull-request", attempts, { pullRequestUrl: pullRequest.url, gate });
+  return repairResult(ctx, "pull-request", attempts, { pullRequestUrl: pullRequest.url, pullRequestNumber: pullRequest.number, gate });
 };
 
 const pullRequestBody = (ctx: RepairContext, verification: Verification): string =>
@@ -293,20 +295,22 @@ const finishWithPatch = async (ctx: RepairContext, attempts: number): Promise<Re
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, patch);
   note(ctx, "patch", `${ctx.request.check.repo} patch written to ${file}`);
-  return repairResult(ctx, "patch-only", attempts, {});
+  return repairResult(ctx, "patch-only", attempts, { patchPath: file });
 };
 
 const repairResult = (
   ctx: RepairContext,
   outcome: RepairOutcome,
   attempts: number,
-  extra: { reason?: string; pullRequestUrl?: string; gate?: GateResult }
+  extra: { reason?: string; pullRequestUrl?: string; pullRequestNumber?: number; patchPath?: string; gate?: GateResult }
 ): RepairResult => ({
   repo: ctx.request.check.repo,
   outcome,
   attempts,
   tirion: ctx.usage,
   ...(extra.pullRequestUrl === undefined ? {} : { pullRequestUrl: extra.pullRequestUrl }),
+  ...(extra.pullRequestNumber === undefined ? {} : { pullRequestNumber: extra.pullRequestNumber }),
+  ...(extra.patchPath === undefined ? {} : { patchPath: extra.patchPath }),
   ...(extra.gate === undefined ? {} : { gate: extra.gate }),
   ...(extra.reason === undefined ? {} : { reason: extra.reason })
 });

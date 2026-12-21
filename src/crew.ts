@@ -1,0 +1,328 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createOmega, defineWorkflow, inputStep, outputStep, tool, toolStep } from "@future-agi/omega-core";
+import type { AgentWorkflowRunOutput } from "@future-agi/omega-core";
+import type { DoorknockConfig } from "./config.ts";
+import { diagnose, type Ask, type Diagnosis, type DiagnosisKind } from "./diagnose.ts";
+import { openRunLog, type RunLog } from "./log.ts";
+import { repairRepo, type RepairOutcome, type RepairRequest, type RepairResult, type TirionUsage } from "./repair.ts";
+import { checkRepo, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
+import { openState } from "./state.ts";
+import type { Target } from "./targets.ts";
+
+const RETRY_MS = 2 * 60_000;
+const NO_USAGE: TirionUsage = { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 };
+
+/** The Scout's answer: the check that counts, and whether the first check failed. */
+export type ScoutResult = { check: RepoCheck; failedOnce: boolean };
+
+/** The Fixer's outcome as the workflow carries it between steps: every field present. */
+export type RepairDone = {
+  outcome: RepairOutcome;
+  attempts: number;
+  pullRequestUrl: string | null;
+  pullRequestNumber: number | null;
+  patchPath: string | null;
+  gate: string | null;
+  reason: string | null;
+  tirion: TirionUsage;
+};
+
+/** How one repository's crew ended: a repair outcome, or no repair was attempted. */
+export type CrewOutcome = RepairOutcome | "no-repair";
+
+/** One repository's whole night, and everything the morning report needs. */
+export type CrewResult = {
+  repo: string;
+  status: RepoStatus;
+  cause: string | null;
+  kind: DiagnosisKind | null;
+  outcome: CrewOutcome;
+  reason: string | null;
+  pullRequestUrl: string | null;
+  pullRequestNumber: number | null;
+  patchPath: string | null;
+  gate: string | null;
+  failedOnce: boolean;
+  seconds: number;
+  tirion: TirionUsage;
+};
+
+/** Checks one repository; injectable so tests start no clone. */
+export type Check = (request: CheckRepoRequest) => Promise<RepoCheck>;
+
+/** Repairs one repository; injectable so tests run no real Tirion. */
+export type Fix = (request: RepairRequest) => Promise<RepairResult>;
+
+/** Everything one crew run needs. */
+export type CrewRequest = {
+  runId: string;
+  target: Target;
+  config: DoorknockConfig;
+  workDir?: string;
+  stateDir?: string;
+  log?: RunLog;
+  /** Which pass this is; the second and later passes get their own workflow thread. */
+  pass?: number;
+  check?: Check;
+  ask?: Ask;
+  fix?: Fix;
+  sleep?: (ms: number) => Promise<void>;
+};
+
+/** What every step of the crew works with. */
+type CrewDeps = {
+  runId: string;
+  target: Target;
+  config: DoorknockConfig;
+  workDir: string;
+  log: RunLog;
+  check: Check;
+  ask?: Ask;
+  fix: Fix;
+  sleep: (ms: number) => Promise<void>;
+};
+
+/**
+ * One repository's crew: the Scout checks it, the Diagnoser names the break,
+ * the Fixer repairs it through Tirion, and the Reporter writes the result event.
+ * Every step is its own checkpoint, so after a kill the same thread resumes with
+ * the finished steps skipped.
+ */
+const crewWorkflow = defineWorkflow({
+  id: "night-shift-crew",
+  name: "Night Shift crew",
+  description: "One repository through the night shift: scout, diagnoser, fixer, reporter.",
+  steps: [
+    inputStep(),
+    toolStep("scout", "crew_scout", {
+      label: "Scout",
+      arguments: { repo: "{{input.repo}}", runId: "{{input.runId}}", workDir: "{{input.workDir}}" }
+    }),
+    toolStep("diagnoser", "crew_diagnoser", {
+      label: "Diagnoser",
+      arguments: { repo: "{{input.repo}}", scout: "{{nodes.scout.content}}" }
+    }),
+    toolStep("fixer", "crew_fixer", {
+      label: "Fixer",
+      arguments: {
+        runId: "{{input.runId}}",
+        scout: "{{nodes.scout.content}}",
+        diagnosis: "{{nodes.diagnoser.content}}"
+      }
+    }),
+    toolStep("reporter", "crew_reporter", {
+      label: "Reporter",
+      arguments: {
+        repo: "{{input.repo}}",
+        startedAt: "{{input.startedAt}}",
+        scout: "{{nodes.scout.content}}",
+        diagnosis: "{{nodes.diagnoser.content}}",
+        repair: "{{nodes.fixer.content}}"
+      }
+    }),
+    outputStep("final", { inputFrom: "nodes.reporter.content" })
+  ]
+}).workflow;
+
+/**
+ * Run (or, after a crash, resume) one repository's crew. The thread id is
+ * `<runId>/<name>` for the first pass and `<runId>/<name>-<pass>` for the
+ * later passes, so a requeue or a follow-up round starts a fresh workflow
+ * while a killed pass resumes where it stopped.
+ */
+export async function runCrew(request: CrewRequest): Promise<CrewResult> {
+  const log = request.log ?? openRunLog(request.runId);
+  const deps = crewDeps(request, log);
+  const app = createOmega({ tools: crewTools(deps) });
+  const { checkpointer } = openState(request.stateDir);
+  const input = {
+    runId: request.runId,
+    repo: request.target.repo,
+    workDir: deps.workDir,
+    startedAt: Date.now()
+  };
+  const run = await app.runWorkflow(crewWorkflow, input, { threadId: threadOf(request), checkpointer });
+  return crewOutput(request.target.repo, run);
+}
+
+const crewDeps = (request: CrewRequest, log: RunLog): CrewDeps => ({
+  runId: request.runId,
+  target: request.target,
+  config: request.config,
+  workDir: request.workDir ?? ".work",
+  log,
+  check: request.check ?? checkRepo,
+  ask: request.ask,
+  fix: request.fix ?? repairRepo,
+  sleep: request.sleep ?? sleepMs
+});
+
+const threadOf = (request: CrewRequest): string => {
+  const base = `${request.runId}/${repoName(request.target.repo)}`;
+  return request.pass !== undefined && request.pass > 1 ? `${base}-${request.pass}` : base;
+};
+
+const crewOutput = (repo: string, run: AgentWorkflowRunOutput): CrewResult => {
+  if (run.status !== "succeeded" || typeof run.output !== "object" || run.output === null) {
+    throw new Error(`the crew workflow for ${repo} ended ${run.status}`);
+  }
+  return run.output as CrewResult;
+};
+
+/** Scout: a failure counts as broken only when it happens twice. */
+const scoutStep = async (
+  deps: CrewDeps,
+  input: { repo: string; runId: string; workDir: string }
+): Promise<ScoutResult> => {
+  const first = await checkOnce(deps, input);
+  if (first.status !== "broken") return { check: first, failedOnce: false };
+  await deps.sleep(RETRY_MS);
+  const second = await checkOnce(deps, input);
+  if (second.status === "broken") return { check: second, failedOnce: false };
+  deps.log.event("scout", `${input.repo} failed once, passed on the second try`);
+  return { check: second, failedOnce: true };
+};
+
+const checkOnce = (
+  deps: CrewDeps,
+  input: { repo: string; runId: string; workDir: string }
+): Promise<RepoCheck> =>
+  deps.check({ repo: input.repo, runId: input.runId, workDir: input.workDir, log: deps.log });
+
+/** Diagnoser: names the break, or null when the repository is not broken. */
+const diagnoseStep = async (
+  deps: CrewDeps,
+  input: { repo: string; scout: ScoutResult }
+): Promise<Diagnosis | null> => {
+  const failing = failingStep(input.scout.check);
+  if (failing === null) return null;
+  const facts = projectFacts(input.scout.check.projectDir);
+  return diagnose({
+    repo: input.repo,
+    command: failing.command,
+    exitCode: failing.exitCode,
+    tail: failing.tail,
+    scripts: facts.scripts,
+    dependencies: facts.dependencies,
+    model: deps.config.model
+  }, deps.ask);
+};
+
+/** The step that broke the check: the last one that did not pass, null when nothing is broken. */
+const failingStep = (check: RepoCheck): StepReport | null => {
+  if (check.status !== "broken") return null;
+  return check.steps.findLast((step) => !step.ok) ?? null;
+};
+
+/** package.json as the Diagnoser needs it: script names and dependency names. */
+const projectFacts = (projectDir: string | null): { scripts: string[]; dependencies: string[] } => {
+  if (projectDir === null) return { scripts: [], dependencies: [] };
+  let pkg: { scripts?: Record<string, string>; dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
+  try {
+    pkg = JSON.parse(readFileSync(join(projectDir, "package.json"), "utf8"));
+  } catch {
+    return { scripts: [], dependencies: [] };
+  }
+  return {
+    scripts: Object.keys(pkg.scripts ?? {}),
+    dependencies: [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})]
+  };
+};
+
+/** Fixer: the only step that edits the checked repository, through Tirion. */
+const fixStep = async (
+  deps: CrewDeps,
+  input: { runId: string; scout: ScoutResult; diagnosis: Diagnosis | null }
+): Promise<RepairDone | null> => {
+  if (input.diagnosis === null || !input.diagnosis.repairable) return null;
+  const repair = await deps.fix({
+    check: input.scout.check,
+    diagnosis: input.diagnosis,
+    target: deps.target,
+    config: deps.config,
+    runId: input.runId,
+    log: deps.log
+  });
+  return repairDone(repair);
+};
+
+const repairDone = (repair: RepairResult): RepairDone => ({
+  outcome: repair.outcome,
+  attempts: repair.attempts,
+  pullRequestUrl: repair.pullRequestUrl ?? null,
+  pullRequestNumber: repair.pullRequestNumber ?? null,
+  patchPath: repair.patchPath ?? null,
+  gate: repair.gate?.status ?? null,
+  reason: repair.reason ?? null,
+  tirion: repair.tirion
+});
+
+/** Reporter: one "result" event with everything the morning report needs. */
+type CrewReportInput = {
+  repo: string;
+  startedAt: number;
+  scout: ScoutResult;
+  diagnosis: Diagnosis | null;
+  repair: RepairDone | null;
+};
+
+const reportStep = async (deps: CrewDeps, input: CrewReportInput): Promise<CrewResult> => {
+  const result = crewResult(input);
+  deps.log.event("result", `${result.repo} ${result.status}`, result);
+  return result;
+};
+
+const crewResult = (input: CrewReportInput): CrewResult => ({
+  repo: input.repo,
+  status: input.scout.check.status,
+  cause: input.diagnosis?.cause ?? null,
+  kind: input.diagnosis?.kind ?? null,
+  outcome: input.repair === null ? "no-repair" : input.repair.outcome,
+  reason: input.repair?.reason ?? null,
+  pullRequestUrl: input.repair?.pullRequestUrl ?? null,
+  pullRequestNumber: input.repair?.pullRequestNumber ?? null,
+  patchPath: input.repair?.patchPath ?? null,
+  gate: input.repair?.gate ?? null,
+  failedOnce: input.scout.failedOnce,
+  seconds: (Date.now() - input.startedAt) / 1_000,
+  tirion: input.repair?.tirion ?? NO_USAGE
+});
+
+const OBJECT_SCHEMA = { type: "object" };
+const OBJECT_OR_NULL_SCHEMA = { anyOf: [{ type: "object" }, { type: "null" }] };
+
+const crewTools = (deps: CrewDeps) => [
+  tool({
+    name: "crew_scout",
+    description: "Check one repository from a fresh clone; a failure counts as broken only when it happens twice.",
+    inputSchema: { repo: "string", runId: "string", workDir: "string" },
+    execute: (input: { repo: string; runId: string; workDir: string }) => scoutStep(deps, input)
+  }),
+  tool({
+    name: "crew_diagnoser",
+    description: "Diagnose the failing step of a broken repository; null when it is not broken.",
+    inputSchema: { repo: "string", scout: OBJECT_SCHEMA },
+    execute: (input: { repo: string; scout: ScoutResult }) => diagnoseStep(deps, input)
+  }),
+  tool({
+    name: "crew_fixer",
+    description: "Repair a repairable repository through Tirion; null when there is nothing to repair.",
+    inputSchema: { runId: "string", scout: OBJECT_SCHEMA, diagnosis: OBJECT_OR_NULL_SCHEMA },
+    execute: (input: { runId: string; scout: ScoutResult; diagnosis: Diagnosis | null }) => fixStep(deps, input)
+  }),
+  tool({
+    name: "crew_reporter",
+    description: "Write the repository's result event to the run log.",
+    inputSchema: {
+      repo: "string",
+      startedAt: "number",
+      scout: OBJECT_SCHEMA,
+      diagnosis: OBJECT_OR_NULL_SCHEMA,
+      repair: OBJECT_OR_NULL_SCHEMA
+    },
+    execute: (input: CrewReportInput) => reportStep(deps, input)
+  })
+];
+
+const sleepMs = (ms: number): Promise<void> => new Promise((resolve) => { setTimeout(resolve, ms); });

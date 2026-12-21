@@ -1,0 +1,321 @@
+import assert from "node:assert/strict";
+import { spawn, type ChildProcess } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+import type { DoorknockConfig } from "../src/config.ts";
+import { runCrew, type Check, type CrewResult, type Fix } from "../src/crew.ts";
+import type { Ask, Diagnosis } from "../src/diagnose.ts";
+import type { RunLog } from "../src/log.ts";
+import type { RepairResult } from "../src/repair.ts";
+import type { RepoCheck, StepReport } from "../src/scout.ts";
+import type { Target } from "../src/targets.ts";
+
+const PR_URL = "https://github.com/owner/name/pull/12";
+const TARGET: Target = { repo: "owner/name", pushedAt: "2024-01-01T00:00:00Z", pullRequestAllowed: true };
+
+const CONFIG: DoorknockConfig = {
+  owner: "big14way",
+  model: "accounts/fireworks/models/glm-5p3",
+  skip: [],
+  pullRequestsOnlyIfPushedBefore: "2026-09-01",
+  alsoAllowPullRequests: [],
+  neverPullRequest: [],
+  maxRepairAttempts: 2
+};
+
+const DIAGNOSIS: Diagnosis = {
+  cause: "the test expects a value the code no longer returns",
+  kind: "code",
+  repairable: true,
+  brief: "update the expected value in src/calc.test.ts"
+};
+
+const report = (name: string, ok: boolean): StepReport => ({
+  name,
+  command: "npm",
+  ok,
+  exitCode: ok ? 0 : 1,
+  seconds: 1.2,
+  timedOut: false,
+  tail: ok ? "3 passing" : "AssertionError: expected 3 to equal 4"
+});
+
+const worksCheck = (): RepoCheck => ({
+  repo: TARGET.repo,
+  projectDir: null,
+  manager: null,
+  status: "works",
+  steps: [report("install", true), report("test", true)]
+});
+
+const brokenCheck = (): RepoCheck => ({
+  repo: TARGET.repo,
+  projectDir: null,
+  manager: "npm",
+  status: "broken",
+  steps: [report("install", true), report("test", false)]
+});
+
+const repaired = (): RepairResult => ({
+  repo: TARGET.repo,
+  outcome: "pull-request",
+  attempts: 1,
+  tirion: { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 },
+  pullRequestUrl: PR_URL,
+  pullRequestNumber: 12,
+  gate: { ok: true, status: "PASSED", detail: "every condition met" }
+});
+
+/** A scout that answers from a script, repeating the last answer; counts its calls. */
+const scriptedCheck = (checks: RepoCheck[]): { check: Check; calls: () => number } => {
+  let calls = 0;
+  let next = 0;
+  const check: Check = async () => {
+    calls += 1;
+    const answer = checks[Math.min(next, checks.length - 1)];
+    next += 1;
+    return answer;
+  };
+  return { check, calls: (): number => calls };
+};
+
+/** A sleep that records the waits instead of waiting. */
+const recordingSleep = (): { sleep: (ms: number) => Promise<void>; waits: number[] } => {
+  const waits: number[] = [];
+  return { sleep: async (ms: number): Promise<void> => { waits.push(ms); }, waits };
+};
+
+/** A run log that records its events in memory. */
+const recordingLog = (): { log: RunLog; events: { kind: string; message: string; data: unknown }[] } => {
+  const events: { kind: string; message: string; data: unknown }[] = [];
+  const log: RunLog = {
+    event: (kind: string, message: string, data: unknown = null): void => {
+      events.push({ kind, message, data });
+    }
+  };
+  return { log, events };
+};
+
+/** Run the crew with OMEGA_HOME kept inside `dir`. */
+const crewIn = async <T>(dir: string, body: () => Promise<T>): Promise<T> => {
+  const prior = process.env.OMEGA_HOME;
+  process.env.OMEGA_HOME = dir;
+  try {
+    return await body();
+  } finally {
+    if (prior === undefined) delete process.env.OMEGA_HOME;
+    else process.env.OMEGA_HOME = prior;
+  }
+};
+
+test("a repository that works is checked once, and no other step does anything", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const check = scriptedCheck([worksCheck()]);
+    const ask: Ask = async (): Promise<string> => { throw new Error("the diagnoser must not be asked"); };
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run"); };
+    const { log, events } = recordingLog();
+    const { sleep, waits } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-works",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: check.check,
+      ask,
+      fix,
+      sleep: sleep
+    }));
+
+    assert.equal(result.status, "works");
+    assert.equal(result.outcome, "no-repair");
+    assert.equal(result.cause, null);
+    assert.equal(result.pullRequestUrl, null);
+    assert.deepEqual(result.tirion, { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 });
+    assert.equal(check.calls(), 1, "the repository is checked once");
+    assert.deepEqual(waits, [], "no retry wait happens");
+    assert.ok(result.seconds >= 0, "the seconds are a number");
+    const results = events.filter((item) => item.kind === "result");
+    assert.equal(results.length, 1, "exactly one result event");
+    assert.equal((results[0].data as CrewResult).repo, TARGET.repo);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a repository broken twice is diagnosed and repaired, and the result carries the whole night", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const check = scriptedCheck([brokenCheck(), brokenCheck()]);
+    const ask: Ask = async (): Promise<string> => JSON.stringify(DIAGNOSIS);
+    const fix: Fix = async (): Promise<RepairResult> => repaired();
+    const { log, events } = recordingLog();
+    const { sleep, waits } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-broken",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: check.check,
+      ask,
+      fix,
+      sleep
+    }));
+
+    assert.equal(result.status, "broken");
+    assert.equal(result.cause, DIAGNOSIS.cause);
+    assert.equal(result.kind, "code");
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.pullRequestUrl, PR_URL);
+    assert.equal(result.pullRequestNumber, 12);
+    assert.equal(result.gate, "PASSED");
+    assert.equal(result.failedOnce, false);
+    assert.deepEqual(result.tirion, { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 });
+    assert.equal(check.calls(), 2, "a failure is checked twice");
+    assert.deepEqual(waits, [120_000], "the scout waits two minutes between the checks");
+    assert.ok(events.some((item) => item.kind === "result"), "the result event is written");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a failure that happens once and passes on the second try is not broken", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const check = scriptedCheck([brokenCheck(), worksCheck()]);
+    const ask: Ask = async (): Promise<string> => { throw new Error("the diagnoser must not be asked"); };
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run"); };
+    const { log, events } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-flaky",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: check.check,
+      ask,
+      fix,
+      sleep
+    }));
+
+    assert.equal(result.status, "works");
+    assert.equal(result.failedOnce, true);
+    assert.equal(result.outcome, "no-repair");
+    assert.ok(
+      events.some((item) => item.kind === "scout" && item.message === "owner/name failed once, passed on the second try"),
+      "the near miss is logged"
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a break the diagnosis says is not repairable is left alone", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const check = scriptedCheck([brokenCheck(), brokenCheck()]);
+    const ask: Ask = async (): Promise<string> =>
+      JSON.stringify({ ...DIAGNOSIS, cause: "the build needs an API key", kind: "secret-needed", repairable: false });
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-secret",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: check.check,
+      ask,
+      fix,
+      sleep
+    }));
+
+    assert.equal(result.status, "broken");
+    assert.equal(result.cause, "the build needs an API key");
+    assert.equal(result.kind, "secret-needed");
+    assert.equal(result.outcome, "no-repair");
+    assert.equal(result.pullRequestUrl, null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("killing the crew during the fixer and restarting does not repeat the finished steps", { timeout: 120_000 }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-resume-"));
+  const child = fileURLToPath(new URL("./crew-child.ts", import.meta.url));
+  try {
+    const first = startCrewChild(child, dir, "crew-crash");
+    const firstExit = exitOf(first);
+    assert.equal(
+      await waitForEvent(dir, "crew-crash", (event) => event.kind === "child", 30_000),
+      true,
+      "the fixer never started, so there was nothing to kill"
+    );
+    first.kill("SIGKILL");
+    assert.deepEqual(await firstExit, { code: null, signal: "SIGKILL" });
+
+    const second = startCrewChild(child, dir, "crew-crash");
+    assert.deepEqual(await exitOf(second), { code: 0, signal: null }, "the restarted crew finished");
+
+    assert.equal(lines(dir, "checks.txt"), 2, "the scout ran once: two checks, both broken");
+    assert.equal(lines(dir, "diagnoses.txt"), 1, "the diagnoser did not run again");
+    assert.equal(lines(dir, "fixes.txt"), 2, "the fixer was in flight when killed, so it ran again");
+    const result = readEvents(dir, "crew-crash").find((event) => event.kind === "result");
+    assert.ok(result, "the reporter wrote the result event");
+    assert.equal((result?.data as CrewResult).outcome, "not-repaired");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+const startCrewChild = (script: string, dir: string, runId: string): ChildProcess =>
+  spawn(process.execPath, [
+    script, runId, "owner/name",
+    join(dir, "runs"), join(dir, "state"), join(dir, "calls"), join(dir, "omega-home")
+  ], { cwd: dir, stdio: "ignore" });
+
+const exitOf = (child: ChildProcess): Promise<{ code: number | null; signal: string | null }> =>
+  new Promise((resolve) => {
+    child.once("exit", (code, signal) => resolve({ code, signal }));
+  });
+
+type ChildEvent = { kind: string; message: string; data: unknown };
+
+const readEvents = (dir: string, runId: string): ChildEvent[] => {
+  try {
+    return readFileSync(join(dir, "runs", runId, "events.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .filter((line) => line !== "")
+      .map((line) => JSON.parse(line) as ChildEvent);
+  } catch {
+    return [];
+  }
+};
+
+const waitForEvent = async (
+  dir: string,
+  runId: string,
+  matches: (event: ChildEvent) => boolean,
+  timeoutMs: number
+): Promise<boolean> => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (readEvents(dir, runId).some(matches)) return true;
+    await new Promise((resolve) => { setTimeout(resolve, 25); });
+  }
+  return false;
+};
+
+const lines = (dir: string, file: string): number =>
+  existsSync(join(dir, "calls", file)) ? readFileSync(join(dir, "calls", file), "utf8").split("\n").filter(Boolean).length : 0;

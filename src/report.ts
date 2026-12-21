@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { CrewResult } from "./crew.ts";
 
 /** One parsed line of runs/<runId>/events.jsonl, as written by openRunLog. */
 export type RunEvent = {
@@ -9,83 +10,101 @@ export type RunEvent = {
   data?: unknown;
 };
 
-/** A finished fix: kind "fix", with `{ repo, rule, url }` in data. */
-type FixData = { repo: string; rule: string; url: string };
-
-/** A pull request waiting for approval: kind "approval", with `{ repo, url }`. */
-type PullRequestData = { repo: string; url: string };
-
-/** A skipped item: kind "skipped", with `{ repo, reason }` in data. */
-type SkippedData = { repo: string; reason: string };
-
 /** One Tirion run's usage: kind "tirion", with the numbers from runTirion. */
 type UsageData = { inputTokens: number; outputTokens: number; costUsd: number };
 
 const BAD_KINDS = ["error", "restart", "paused"];
 
 /**
- * Render the morning report from one run's events: the greeting first, then
- * Done, Went wrong, Needs you and The bill, in that order.
+ * Render the morning report from one run's events: the count line first, then
+ * Repaired, Stopped working, Went wrong tonight and The bill, in that order.
+ * A repository checked more than once counts once, by its latest result.
  */
 export function morningReport(events: RunEvent[]): string {
+  const results = latestResults(events);
   return [
-    greeting(events),
-    section("Done", doneLines(events)),
-    section("Went wrong", wentWrongLines(events)),
-    section("Needs you", needsYouLines(events)),
-    section("The bill", billLines(events))
+    countLine(results),
+    section("Repaired", repairedLines(results)),
+    section("Stopped working, needs you", stoppedLines(results)),
+    section("Went wrong tonight", wentWrongLines(events, results)),
+    section("The bill", billLines(events, results))
   ].join("\n\n") + "\n";
 }
 
-const section = (title: string, lines: string[]): string =>
-  [`## ${title}`, "", lines.length === 0 ? "Nothing." : lines.join("\n")].join("\n");
+/** The opening count line: how many repositories, by how each one ended. */
+export const countLine = (results: CrewResult[]): string =>
+  `${results.length} repositories knocked on: `
+  + `${countOf(results, "works")} still work, `
+  + `${countOf(results, "broken")} stopped working, `
+  + `${countOf(results, "nothing-to-run")} have nothing to run, `
+  + `${countOf(results, "tool-missing")} could not be checked.`;
 
-const greeting = (events: RunEvent[]): string => {
-  const first = events[0]?.time;
-  const last = events.at(-1)?.time;
-  if (first === undefined || last === undefined) return "The night shift recorded no events.";
-  const hours = (Date.parse(last) - Date.parse(first)) / 3_600_000;
-  return `Night shift ran from ${hhmm(first)} to ${hhmm(last)}, ${hours.toFixed(1)} hours in total.`;
+const countOf = (results: CrewResult[], status: CrewResult["status"]): number =>
+  results.filter((result) => result.status === status).length;
+
+/** One result per repository: the latest wins. */
+export const latestResults = (events: RunEvent[]): CrewResult[] => {
+  const byRepo = new Map<string, CrewResult>();
+  for (const event of events) {
+    if (event.kind !== "result") continue;
+    const result = asResult(event.data);
+    if (result !== null) byRepo.set(result.repo, result);
+  }
+  return [...byRepo.values()];
 };
 
-const doneLines = (events: RunEvent[]): string[] =>
-  events
-    .filter((event) => event.kind === "fix")
-    .map((event) => {
-      const fix = asFix(event.data);
-      return `- ${fix.repo}: fixed ${fix.rule} — [pull request](${fix.url})`;
-    });
+/** The result data of an event, or null when the event carries none. */
+export const asResult = (value: unknown): CrewResult | null =>
+  typeof value === "object" && value !== null && "repo" in value && "status" in value
+    ? (value as CrewResult)
+    : null;
 
-const wentWrongLines = (events: RunEvent[]): string[] =>
-  events
+/** A repair finished with a pull request or a patch. */
+export const isRepaired = (result: CrewResult): boolean =>
+  result.outcome === "pull-request" || result.outcome === "patch-only";
+
+const repairedLines = (results: CrewResult[]): string[] =>
+  results
+    .filter(isRepaired)
+    .map((result) => `- ${result.repo}: ${result.cause ?? "an unknown failure"} — ${changeOf(result)}${gateOf(result)}`);
+
+const changeOf = (result: CrewResult): string =>
+  result.pullRequestUrl !== null
+    ? `[pull request](${result.pullRequestUrl})`
+    : `patch \`${result.patchPath ?? "not written"}\``;
+
+const gateOf = (result: CrewResult): string =>
+  result.gate === null ? "" : ` · gate ${result.gate}`;
+
+const stoppedLines = (results: CrewResult[]): string[] =>
+  results
+    .filter((result) => result.status === "broken" && !isRepaired(result))
+    .map((result) => `- ${result.repo}: ${result.cause ?? "could not be diagnosed"} — ${whyNotRepaired(result)}`);
+
+const whyNotRepaired = (result: CrewResult): string =>
+  result.outcome === "not-repaired"
+    ? `the repair did not finish (${result.reason ?? "no reason recorded"})`
+    : "the diagnosis said it was not repairable overnight";
+
+const wentWrongLines = (events: RunEvent[], results: CrewResult[]): string[] => [
+  ...events
     .filter((event) => BAD_KINDS.includes(event.kind))
-    .map((event) => `- ${hhmmss(event.time)} — ${event.message}`);
-
-const needsYouLines = (events: RunEvent[]): string[] => [
-  ...events
-    .filter((event) => event.kind === "approval")
-    .map((event) => {
-      const pr = asPullRequest(event.data);
-      return `- ${pr.repo} has a pull request waiting for approval: [pull request](${pr.url})`;
-    }),
-  ...events
-    .filter((event) => event.kind === "skipped")
-    .map((event) => {
-      const skipped = asSkipped(event.data);
-      return `- ${skipped.repo} was skipped: ${skipped.reason}`;
-    })
+    .map((event) => `- ${hhmmss(event.time)} — ${event.message}`),
+  ...results
+    .filter((result) => result.failedOnce)
+    .map((result) => `- ${result.repo} failed once and passed on the second try`)
 ];
 
-const billLines = (events: RunEvent[]): string[] => {
+const billLines = (events: RunEvent[], results: CrewResult[]): string[] => {
   const usage = events.filter((event) => event.kind === "tirion").map((event) => asUsage(event.data));
-  const fixes = doneLines(events).length;
+  const repairs = results.filter(isRepaired).length;
   const cost = sum(usage.map((run) => run.costUsd));
   return [
     `- Tirion runs: ${usage.length}`,
     `- Input tokens: ${sum(usage.map((run) => run.inputTokens))}`,
     `- Output tokens: ${sum(usage.map((run) => run.outputTokens))}`,
     `- Cost: $${cost.toFixed(2)}`,
-    `- Cost per finished fix: ${fixes === 0 ? "no fixes finished" : `$${(cost / fixes).toFixed(2)}`}`
+    `- Cost per repair: ${repairs === 0 ? "no repairs finished" : `$${(cost / repairs).toFixed(2)}`}`
   ];
 };
 
@@ -95,18 +114,20 @@ export function writeMorningReport(runId: string, dir = "runs"): void {
   writeFileSync(join(dir, runId, "morning-report.md"), morningReport(events));
 }
 
-const readEvents = (file: string): RunEvent[] =>
-  readFileSync(file, "utf8")
+/** One parsed event per line; a missing file is a run with no events yet. */
+export function readEvents(file: string): RunEvent[] {
+  if (!existsSync(file)) return [];
+  return readFileSync(file, "utf8")
     .split(/\r?\n/)
     .filter((line) => line !== "")
     .map((line) => JSON.parse(line) as RunEvent);
+}
 
-const asFix = (value: unknown): FixData => value as FixData;
-const asPullRequest = (value: unknown): PullRequestData => value as PullRequestData;
-const asSkipped = (value: unknown): SkippedData => value as SkippedData;
+const section = (title: string, lines: string[]): string =>
+  [`## ${title}`, "", lines.length === 0 ? "Nothing." : lines.join("\n")].join("\n");
+
 const asUsage = (value: unknown): UsageData => value as UsageData;
 
-const hhmm = (iso: string): string => iso.slice(11, 16);
 const hhmmss = (iso: string): string => iso.slice(11, 19);
 
 const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0);
