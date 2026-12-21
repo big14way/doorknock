@@ -1,0 +1,26 @@
+Doorknock repairs a repository and verifies the repair from a second fresh clone. This task adds the last check: SonarQube must accept the change before a pull request exists. The mechanics below were tried by hand on big14way/afriflow and work; build exactly this. Read only src/gate.ts, src/sonar.ts, src/repair.ts, src/report.ts, src/config.ts, src/night.ts and their tests. Plan briefly, build, run the tests.
+
+Part A. `sonarGate` in src/gate.ts (helpers may go in src/sonar.ts). Config gets an optional "sonarOrganization" (set "big14way" in doorknock.config.json). When it or the environment variable SONAR_TOKEN is missing, the gate answers status "not-configured" as noGate does now. Otherwise, for a repair on branch B of repository owner/name, cloned at cloneRoot, with base commit baseSha on default branch D:
+  1. Project key: `<organization>_<name>`. If `GET api/projects/search?organization=<org>&projects=<key>` finds nothing, `POST api/projects/create` with organization, project, name, visibility=public.
+  2. Baseline: if `GET api/project_analyses/search?project=<key>&ps=1` has no analysis, scan the base first: `git worktree add --detach <tmp> <baseSha>` inside the clone, scan that folder (no pull request options), then `git worktree remove --force <tmp>`.
+  3. Scan the repair in cloneRoot with the pull request options: `-Dsonar.pullrequest.key=<runId> -Dsonar.pullrequest.branch=<B> -Dsonar.pullrequest.base=<D>`.
+  A scan is the locked dev dependency's binary `node_modules/.bin/sonar-scanner-npm` (resolved from Doorknock's own folder, not the clone) run with cwd = the folder to scan and the arguments `-Dsonar.organization=<org> -Dsonar.projectKey=<key> -Dsonar.host.url=<SONAR_HOST_URL or https://sonarcloud.io> -Dsonar.sources=. -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/**,**/.next/**,**/coverage/**`. The token travels only in the child's environment (SONAR_TOKEN), never in the arguments or in any log. Timeout 10 minutes. The scanner's output ends with a line containing `api/ce/task?id=<id>`.
+  4. Wait for the server: poll `GET api/ce/task?id=<id>` every 5 seconds, at most 4 minutes, until task.status is SUCCESS (FAILED or CANCELED means the gate is unavailable).
+  5. Verdict: `GET api/qualitygates/project_status?projectKey=<key>&pullRequest=<runId>`; projectStatus.status "OK" passes. On "ERROR" collect the failing conditions (metricKey, actualValue, errorThreshold) and up to 10 issues from `GET api/issues/search?componentKeys=<key>&pullRequest=<runId>&resolved=false&ps=10` (rule, file, line, message).
+  GateResult becomes: ok, status ("passed" | "failed" | "unavailable" | "not-configured"), detail (one plain sentence), url (`<host>/dashboard?id=<key>&pullRequest=<runId>`), conditions, issues. Anything that goes wrong (scanner missing, timeout, HTTP error) is "unavailable" with the reason, never an exception. All HTTP and process calls injectable; tests use fakes only.
+
+Part B. src/repair.ts order of work after a verified repair, in both modes (pull requests allowed or patch only):
+  - write the patch file (always; make sure the file ends with a newline: the patch saved by the last rehearsal was cut off at its last line and `git apply` refused it; add a test),
+  - run the gate,
+  - gate "failed": one more Tirion run with the conditions and issues as the brief ("SonarQube refused this change: ..."), commit, verify again from a fresh clone, write the patch again, run the gate again (pull request key `<runId>-2`). Still failing: outcome "refused", no branch pushed, no pull request.
+  - gate "unavailable": outcome "patch-only" with the reason "SonarQube could not be reached, so no pull request was opened".
+  - gate "passed" or "not-configured": push the branch and open the pull request when pull requests are allowed for this repository (not a draft any more; the body ends with the gate line and its link), else outcome "patch-only".
+  The fix must go through Tirion; the gate never edits files.
+
+Part C. Morning report (src/report.ts): each "Repaired" bullet ends with "SonarQube: passed (<link>)" or "SonarQube: not configured"; refused repairs get their own section "Refused by SonarQube" with the failing conditions; the count line gains ", <k> repaired, <r> refused by SonarQube".
+
+Part D. Two bugs from the first long run:
+  - On a fresh clone the night crashed in its first seconds: `statfs '.work'` ENOENT. Create the work folder before the first disk check.
+  - Add src/watch.ts and the package.json scripts "night" (`node src/night.ts`) and "watch" (`node src/watch.ts`): watch starts `node src/night.ts` with the same arguments and, when it exits with an error or is killed, logs a "watchdog" event ("the night process ended (<signal or code>); starting it again in 30 seconds") and starts it again, at most 20 times. A clean exit ends the watch. Test it with a fake child.
+
+Rules: no secrets in any file or log, do not read any .env file, no README, keep functions short and cognitive complexity low (SonarQube checks this repository too), install nothing, do not touch runs/. Finish with `npm test` and `npm run typecheck`, fix what fails, then commit with the message "Gate every repair on SonarQube and add the watchdog" (no trailers). End your reply with the test summary line and the commit id.
