@@ -1,0 +1,28 @@
+Doorknock checks each repository on a list from a fresh clone and repairs the ones that stopped working. src/scout.ts already checks one repository. This task adds: the list of repositories, the diagnosis of a failure, and the repair. Read the existing src/ files first and follow their style. Plan first, then build, then run the tests until they pass.
+
+1. doorknock.config.json at the repository root, and src/config.ts to load and validate it:
+   { "owner": "big14way", "model": "accounts/fireworks/models/glm-5p3", "skip": [], "pullRequestsOnlyIfPushedBefore": "2026-09-01", "alsoAllowPullRequests": ["simpatico"], "neverPullRequest": [], "maxRepairAttempts": 2 }
+   A missing or malformed field is an error that names the field.
+
+2. src/targets.ts: `listTargets(config, run?)` lists the owner's repositories with `gh repo list <owner> --limit 300 --json name,pushedAt,isFork,isArchived,visibility,primaryLanguage`, keeps public, non-fork, non-archived ones that are not in `skip` and not this repository itself, oldest push first, and returns `{ repo: "owner/name", pushedAt, pullRequestAllowed }`. pullRequestAllowed is true when the push date is before `pullRequestsOnlyIfPushedBefore` or the name is in `alsoAllowPullRequests`, and always false when the name is in `neverPullRequest`. Injectable runner.
+
+3. src/diagnose.ts: the Diagnoser, an Omega agent (runAgent from @future-agi/omega-core, model string "fireworks-ai:" + config.model, no tools). Input: the repository name, the failing step's command, its exit code, the 60-line tail, and the scripts and dependency names from package.json. It must answer with one JSON object and nothing else:
+   { "cause": "<one plain sentence>", "kind": "code" | "dependency" | "lockfile" | "environment" | "secret-needed" | "network" | "checker", "repairable": true | false, "brief": "<what to change, for a coding agent, or empty>" }
+   Rules for the agent, written into its instructions: "network" when the output shows the registry or host could not be reached; "secret-needed" or "environment" when the step needs a key, a database, a wallet or a service that a stranger would not have, and those are not repairable; "checker" when the commands chosen were wrong for this repository; never propose deleting or skipping tests, lowering a check, or adding secrets.
+   `diagnose(input, ask?)` parses the answer strictly (tolerate a ```json fence), and returns `{ cause: "could not diagnose", kind: "checker", repairable: false, brief: "" }` when the answer is not valid. `ask` is injectable so tests call no model.
+   Before any diagnosis, a cheap rule runs first: if the tail matches ENOTFOUND, ETIMEDOUT, ECONNRESET, EAI_AGAIN, "network", "socket hang up" or "fetch failed", return kind "network" without calling the model.
+
+4. src/gate.ts: `type Gate = (input: { repo, dir, branch, pullRequest?: number }) => Promise<{ ok: boolean, status: string, detail: string }>` and `noGate`, which returns ok true with status "not-configured". (The SonarQube gate comes in a later task.)
+
+5. src/repair.ts: `repairRepo({ check, diagnosis, target, config, runId, log, runTirion?, checkAgain?, git?, gate? })` for a broken, repairable repository whose clone was kept:
+   a. start branch `doorknock/<runId>` in the clone;
+   b. run Tirion in the clone with a prompt built from the failing command, the tail and the diagnosis brief, which says: make the smallest change that makes install, build and test pass from a fresh clone; do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit;
+   c. if no file changed, the attempt failed;
+   d. commit on the branch, then verify from scratch: clone the local branch into a second fresh folder and run the same planned steps there (reuse the step runner from src/scout.ts); every step must pass;
+   e. if verification fails and attempts remain, give Tirion the new failing tail and try again;
+   f. when verified: if target.pullRequestAllowed, push the branch, open a draft pull request whose body says what broke, the cause, what changed (file list), the proof (each command and "passed" with seconds) and that it was made by Doorknock's overnight run; then call the gate, and report its result. If pull requests are not allowed for this repository, write the change to runs/<runId>/repos/<name>/fix.patch instead and push nothing.
+   Returns `{ repo, outcome: "pull-request" | "patch-only" | "not-repaired", attempts, pullRequestUrl?, gate?, tirion: { runs, inputTokens, outputTokens, costUsd }, reason? }`. Tirion results with reason "limit" are returned as outcome "not-repaired" with reason "limit" so the caller can wait and retry. Log every sub-step with the run log. Always delete node_modules and the verification folder at the end.
+
+6. Tests under test/ for config, targets (filters, order, the three pull-request rules), diagnose (strict parsing, fenced JSON, invalid answer, the network rule skipping the model), and repair (verified on first attempt opens a draft pull request; second attempt after a failed verification; no changed files; pull requests not allowed writes a patch and pushes nothing; limit reason passed through; the gate result is recorded), all with fakes: no real process, model or network.
+
+Rules: no secrets in any file, do not read any .env file, no README yet, keep functions short and names plain (SonarQube will check this code), use only packages already in node_modules and install nothing. Finish with `npm test` and `npm run typecheck`, fix what fails, then commit with the message "Add the target list, the diagnosis and the repair" (no trailers). End your reply with the test summary line and the commit id.
