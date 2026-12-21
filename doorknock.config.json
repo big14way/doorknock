@@ -7,6 +7,6 @@
   "neverPullRequest": [],
   "maxRepairAttempts": 2,
   "tirionProviderProfile": "fireworks",
-  "maxTirionInputTokensPerNight": 12000000,
+  "maxTirionInputTokensPerNight": 6000000,
   "sonarOrganization": "big14way"
 }
