@@ -63,10 +63,15 @@ test("a tail that shows the network is unreachable is diagnosed without the mode
     "getaddrinfo ENOTFOUND registry.npmjs.org",
     "request timed out: ETIMEDOUT",
     "read ECONNRESET",
+    "connect ECONNREFUSED 127.0.0.1:443",
     "getaddrinfo EAI_AGAIN registry.npmjs.org",
-    "network error while fetching",
+    "connect ENETUNREACH 10.0.0.1:443",
+    "network timeout while fetching",
+    "network is unreachable",
+    "request to https://registry.npmjs.org/typescript failed, reason: connect ECONNREFUSED",
     "socket hang up",
-    "fetch failed"
+    "fetch failed",
+    "getaddrinfo registry.npmjs.org"
   ];
   for (const tail of tails) {
     const { ask, prompts } = fakeAsk(ANSWER);
@@ -75,6 +80,24 @@ test("a tail that shows the network is unreachable is diagnosed without the mode
     assert.equal(diagnosis.repairable, false, tail);
     assert.deepEqual(prompts, [], "the model is never asked");
   }
+});
+
+test("a Hardhat stack line that mentions hardhat-network is not a connection failure", async () => {
+  const tail = [
+    "1) src/chain.test.ts",
+    "     Error: VM Exception while processing transaction",
+    "     at HardhatNode.runTx (node_modules/hardhat/src/internal/hardhat-network/provider/provider.ts:18:5)"
+  ].join("\n");
+  const { ask, prompts } = fakeAsk(ANSWER);
+  assert.deepEqual(await diagnose({ ...INPUT, tail }, ask), JSON.parse(ANSWER));
+  assert.equal(prompts.length, 1, "the model is asked");
+});
+
+test("the bare word network alone is not a connection failure", async () => {
+  const { ask, prompts } = fakeAsk(ANSWER);
+  const diagnosis = await diagnose({ ...INPUT, tail: "network error while fetching" }, ask);
+  assert.equal(prompts.length, 1, "the model is asked");
+  assert.equal(diagnosis.kind, "code", "the model's answer is used");
 });
 
 test("the prompt carries the repository, the command, the exit code, the tail and package.json", async () => {

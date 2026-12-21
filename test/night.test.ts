@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { DoorknockConfig } from "../src/config.ts";
 import type { CrewRequest, CrewResult } from "../src/crew.ts";
-import { runNight, type ListTargets, type NightOptions, type PrState, type RunCrew } from "../src/night.ts";
+import { parseArgs, runNight, type ListTargets, type NightOptions, type PrState, type RunCrew } from "../src/night.ts";
 import { readEvents } from "../src/report.ts";
 import type { Target } from "../src/targets.ts";
 
@@ -498,6 +499,114 @@ test("without --no-pull-requests the start event records pull requests as allowe
     const events = readEvents(join(dir, "runs", "night-pr", "events.jsonl"));
     const start = events.find((event) => event.kind === "start");
     assert.equal((start?.data as { pullRequests?: boolean }).pullRequests, true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a --run value that is not one plain name is refused with the usage message", () => {
+  assert.equal(parseArgs(["--run", "../x"]), null);
+  assert.equal(parseArgs(["--run", "a/b"]), null);
+  assert.equal(parseArgs(["--run", ""]), null);
+  assert.notEqual(parseArgs(["--run", "night-1"]), null);
+  const child = spawnSync(process.execPath, ["src/night.ts", "--run", "../x"], { encoding: "utf8" });
+  assert.equal(child.status, 1, "the night refuses to start");
+  assert.match(child.stderr, /usage: node src\/night\.ts --run <runId>/, "the usage message is shown");
+});
+
+test("the Tirion budget stops repairs but not checks, and the reason reaches the results and the report", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const spent = (inputTokens: number) => ({ runs: 1, inputTokens, outputTokens: 10, costUsd: 0.01 });
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a", {
+        status: "broken",
+        cause: "the tests fail on the newest Node",
+        kind: "code",
+        outcome: "patch-only",
+        patchPath: "runs/night-budget/patches/a.patch",
+        tirion: spent(150)
+      })],
+      "owner/b": [result("owner/b", {
+        status: "broken",
+        cause: "a dependency stopped installing",
+        kind: "dependency",
+        outcome: "no-repair"
+      })]
+    });
+
+    await runNight(nightOptions(dir, "night-budget", {
+      config: { ...CONFIG, maxTirionInputTokensPerNight: 100 },
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+
+    assert.deepEqual(crew.calls, ["owner/a", "owner/b"], "checks go on after the budget");
+    assert.deepEqual(
+      crew.requests.map((request) => request.checkOnly === true),
+      [false, true],
+      "the repository after the budget is only checked"
+    );
+    assert.equal(crew.requests[1].checkOnlyReason, "the night's Tirion budget was used up");
+    const events = readEvents(join(dir, "runs", "night-budget", "events.jsonl"));
+    const budget = events.filter((event) => event.kind === "budget");
+    assert.equal(budget.length, 1, "one budget event is logged");
+    assert.match(
+      budget[0].message,
+      /the night's Tirion budget is used up: 150 of 100 input tokens; checks go on, repairs stop/
+    );
+    const report = readFileSync(join(dir, "runs", "night-budget", "morning-report.md"), "utf8");
+    assert.ok(
+      report.includes("- owner/b: a dependency stopped installing — not repaired: the night's Tirion budget was used up")
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("without a Tirion budget there is no limit", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const spent = (inputTokens: number) => ({ runs: 1, inputTokens, outputTokens: 10, costUsd: 0.01 });
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a", {
+        status: "broken",
+        cause: "the tests fail on the newest Node",
+        kind: "code",
+        outcome: "not-repaired",
+        reason: "no attempt produced a verified repair",
+        tirion: spent(150)
+      })],
+      "owner/b": [result("owner/b", {
+        status: "broken",
+        cause: "a dependency stopped installing",
+        kind: "dependency",
+        outcome: "not-repaired",
+        reason: "no attempt produced a verified repair",
+        tirion: spent(150)
+      })]
+    });
+
+    await runNight(nightOptions(dir, "night-nolimit", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+
+    assert.ok(crew.requests.every((request) => request.checkOnly !== true), "every repair still runs");
+    assert.equal(
+      readEvents(join(dir, "runs", "night-nolimit", "events.jsonl"))
+        .filter((event) => event.kind === "budget").length,
+      0,
+      "no budget event is logged"
+    );
+    const report = readFileSync(join(dir, "runs", "night-nolimit", "morning-report.md"), "utf8");
+    assert.ok(!report.includes("the night's Tirion budget"), "no budget reason appears");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

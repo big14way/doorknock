@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -73,5 +73,17 @@ test("redactPaths replaces HOME with ~ only at a folder boundary", () => {
   } finally {
     if (prior === undefined) delete process.env.HOME;
     else process.env.HOME = prior;
+  }
+});
+
+test("a run id that is not one plain name is refused, and no folder is created", () => {
+  const dir = mkdtempSync(join(tmpdir(), "night-shift-log-"));
+  try {
+    for (const runId of ["../x", "a/b", "", ".hidden", "x/../y", "/abs"]) {
+      assert.throws(() => openRunLog(runId, dir), /run id/, runId);
+    }
+    assert.equal(readdirSync(dir).length, 0, "no run folder is written for a refused id");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

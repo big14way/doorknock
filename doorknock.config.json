@@ -6,5 +6,6 @@
   "alsoAllowPullRequests": [],
   "neverPullRequest": [],
   "maxRepairAttempts": 2,
-  "tirionProviderProfile": "fireworks"
+  "tirionProviderProfile": "fireworks",
+  "maxTirionInputTokensPerNight": 12000000
 }

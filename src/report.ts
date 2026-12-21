@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CrewResult } from "./crew.ts";
+import { BUDGET_USED_UP, type CrewResult } from "./crew.ts";
 
 /** One parsed line of runs/<runId>/events.jsonl, as written by openRunLog. */
 export type RunEvent = {
@@ -51,10 +51,12 @@ const countOf = (results: CrewResult[], status: CrewResult["status"]): number =>
 /**
  * One result per repository: the latest wins. A later re-check that repaired
  * nothing keeps the earlier repair's fields, and a repository checked after
- * Tirion turned out not to be set up is marked with that reason.
+ * Tirion turned out not to be set up, or after the night's Tirion budget was used
+ * up, is marked with that reason.
  */
 export const latestResults = (events: RunEvent[]): CrewResult[] => {
   const setupAt = events.findIndex(isSetupFailure);
+  const budgetAt = events.findIndex(isBudgetEvent);
   const latest = new Map<string, CrewResult>();
   const repaired = new Map<string, CrewResult>();
   const lastAt = new Map<string, number>();
@@ -66,7 +68,12 @@ export const latestResults = (events: RunEvent[]): CrewResult[] => {
     lastAt.set(result.repo, at);
   });
   return [...latest.entries()].map(([repo, result]) =>
-    keptResult(result, repaired.get(repo) ?? null, setupAt >= 0 && (lastAt.get(repo) ?? -1) > setupAt));
+    keptResult(
+      result,
+      repaired.get(repo) ?? null,
+      setupAt >= 0 && (lastAt.get(repo) ?? -1) > setupAt,
+      budgetAt >= 0 && (lastAt.get(repo) ?? -1) > budgetAt
+    ));
 };
 
 /** The result data of an event, or null when the event carries none. */
@@ -79,11 +86,20 @@ export const asResult = (value: unknown): CrewResult | null =>
 const isSetupFailure = (event: RunEvent): boolean =>
   event.kind === "error" && (event.data as { tirionSetup?: unknown } | null | undefined)?.tirionSetup === true;
 
-/** What a re-checked repository keeps: its earlier repair, or the setup reason. */
-const keptResult = (result: CrewResult, repair: CrewResult | null, afterSetup: boolean): CrewResult => {
+/** The night's record that the Tirion budget was used up. */
+const isBudgetEvent = (event: RunEvent): boolean => event.kind === "budget";
+
+/** What a re-checked repository keeps: its earlier repair, the setup reason, or the budget reason. */
+const keptResult = (
+  result: CrewResult,
+  repair: CrewResult | null,
+  afterSetup: boolean,
+  afterBudget: boolean
+): CrewResult => {
   if (result.outcome !== "no-repair") return result;
   if (repair !== null) return { ...result, ...repairFieldsOf(repair) };
-  return afterSetup ? { ...result, reason: "setup" } : result;
+  if (afterSetup) return { ...result, reason: "setup" };
+  return afterBudget ? { ...result, reason: BUDGET_USED_UP } : result;
 };
 
 const repairFieldsOf = (repair: CrewResult): Partial<CrewResult> => ({
@@ -120,6 +136,7 @@ const stoppedLines = (results: CrewResult[]): string[] =>
 
 const whyNotRepaired = (result: CrewResult): string => {
   if (result.reason === "setup") return "not repaired: Tirion was not set up";
+  if (result.reason === BUDGET_USED_UP) return `not repaired: ${BUDGET_USED_UP}`;
   if (result.outcome === "not-repaired") {
     return `the repair did not finish (${result.reason ?? "no reason recorded"})`;
   }

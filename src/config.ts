@@ -11,6 +11,8 @@ export type DoorknockConfig = {
   maxRepairAttempts: number;
   /** Which provider profile Tirion runs under; optional, no default. */
   tirionProviderProfile?: string;
+  /** The night's Tirion input-token budget; optional, no limit. */
+  maxTirionInputTokensPerNight?: number;
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -40,7 +42,8 @@ export function parseConfig(raw: string, file = "doorknock.config.json"): Doorkn
     alsoAllowPullRequests: requiredTexts(object, "alsoAllowPullRequests", file),
     neverPullRequest: requiredTexts(object, "neverPullRequest", file),
     maxRepairAttempts: requiredAttempts(object, "maxRepairAttempts", file),
-    ...optionalTextField(object, "tirionProviderProfile", file)
+    ...optionalTextField(object, "tirionProviderProfile", file),
+    ...optionalTokenField(object, "maxTirionInputTokensPerNight", file)
   };
 }
 
@@ -87,6 +90,18 @@ const optionalTextField = (
   if (value === undefined) return {};
   if (typeof value !== "string" || value === "") throw malformedError(field, file);
   return { tirionProviderProfile: value };
+};
+
+/** An optional positive whole-number field as a spread: absent adds nothing, present but malformed is an error. */
+const optionalTokenField = (
+  object: Record<string, unknown>,
+  field: string,
+  file: string
+): { maxTirionInputTokensPerNight?: number } => {
+  const value = object[field];
+  if (value === undefined) return {};
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1) throw malformedError(field, file);
+  return { maxTirionInputTokensPerNight: value };
 };
 
 const requiredAttempts = (object: Record<string, unknown>, field: string, file: string): number => {

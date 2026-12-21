@@ -13,6 +13,9 @@ import type { Target } from "./targets.ts";
 const RETRY_MS = 2 * 60_000;
 const NO_USAGE: TirionUsage = { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 };
 
+/** The recorded reason when a repository is only checked because the night's Tirion budget was used up. */
+export const BUDGET_USED_UP = "the night's Tirion budget was used up";
+
 /** The Scout's answer: the check that counts, and whether the first check failed. */
 export type ScoutResult = { check: RepoCheck; failedOnce: boolean };
 
@@ -70,6 +73,8 @@ export type CrewRequest = {
   sleep?: (ms: number) => Promise<void>;
   /** Re-check only: the Fixer returns null, so a repository is repaired at most once a night. */
   checkOnly?: boolean;
+  /** Why no repair is attempted when the crew only checks; recorded in the result. */
+  checkOnlyReason?: string;
   /** Every repair ends as a saved patch, whatever the config or target says. */
   noPullRequests?: boolean;
 };
@@ -86,6 +91,8 @@ type CrewDeps = {
   fix: Fix;
   sleep: (ms: number) => Promise<void>;
   checkOnly: boolean;
+  /** Why no repair runs, when the crew only checks. */
+  checkOnlyReason: string | null;
   noPullRequests: boolean;
 };
 
@@ -166,6 +173,7 @@ const crewDeps = (request: CrewRequest, log: RunLog): CrewDeps => ({
   fix: request.fix ?? repairRepo,
   sleep: request.sleep ?? sleepMs,
   checkOnly: request.checkOnly === true,
+  checkOnlyReason: request.checkOnlyReason ?? null,
   noPullRequests: request.noPullRequests === true
 });
 
@@ -280,18 +288,18 @@ type CrewReportInput = {
 };
 
 const reportStep = async (deps: CrewDeps, input: CrewReportInput): Promise<CrewResult> => {
-  const result = crewResult(input);
+  const result = crewResult(input, deps.checkOnlyReason);
   deps.log.event("result", `${result.repo} ${result.status}`, result);
   return result;
 };
 
-const crewResult = (input: CrewReportInput): CrewResult => ({
+const crewResult = (input: CrewReportInput, noRepairReason: string | null): CrewResult => ({
   repo: input.repo,
   status: input.scout.check.status,
   cause: input.diagnosis?.cause ?? null,
   kind: input.diagnosis?.kind ?? null,
   outcome: input.repair === null ? "no-repair" : input.repair.outcome,
-  reason: input.repair?.reason ?? null,
+  reason: input.repair?.reason ?? noRepairReason,
   pullRequestUrl: input.repair?.pullRequestUrl ?? null,
   pullRequestNumber: input.repair?.pullRequestNumber ?? null,
   patchPath: input.repair?.patchPath ?? null,

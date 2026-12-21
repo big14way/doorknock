@@ -77,3 +77,17 @@ test("a failed request throws without leaking the token", async () => {
     /SonarQube request to \/api\/issues\/search failed with HTTP 403/
   );
 });
+
+test("a host URL with trailing slashes keeps only its base", async () => {
+  const prior = process.env.SONAR_HOST_URL;
+  process.env.SONAR_HOST_URL = "https://sonar.example.test///";
+  try {
+    const fetchImpl: SonarFetch = async (url, init) => {
+      assert.match(url, /^https:\/\/sonar\.example\.test\/api\//, "the slashes are trimmed");
+      return page({ total: 0, issues: [] })(url, init);
+    };
+    assert.deepEqual(await openSonar(fetchImpl).openIssues({ projectKey: "nightshift" }), []);
+  } finally {
+    process.env.SONAR_HOST_URL = prior;
+  }
+});

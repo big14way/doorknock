@@ -33,7 +33,8 @@ export type TirionResult = {
   costUsd: number | null;
 };
 
-const TOKENS_PATTERN = /(\d[\d,]*) input and ([\d,]+) output tokens/;
+const INPUT_AND = " input and ";
+const OUTPUT_TOKENS = " output tokens";
 const COST_PATTERN = /\$([0-9]+(?:\.[0-9]+)?)/;
 const LIMIT_PATTERN = /rate limit|429|usage limit|paused/i;
 const SETUP_PATTERN = /no provider is configured/i;
@@ -128,14 +129,39 @@ export const summaryLine = (output: string): string | null =>
 
 const parseUsage = (output: string): Pick<TirionResult, "inputTokens" | "outputTokens" | "costUsd"> => {
   const line = summaryLine(output);
-  const tokens = line === null ? null : TOKENS_PATTERN.exec(line);
   const cost = line === null ? null : COST_PATTERN.exec(line);
   return {
-    inputTokens: tokens === null ? null : toNumber(tokens[1]),
-    outputTokens: tokens === null ? null : toNumber(tokens[2]),
+    ...tokensOf(line),
     costUsd: cost === null ? null : toNumber(cost[1])
   };
 };
+
+const NO_TOKENS = { inputTokens: null, outputTokens: null };
+
+/** The token counts of the summary line, read as plain text: no backtracking. */
+const tokensOf = (line: string | null): { inputTokens: number | null; outputTokens: number | null } => {
+  if (line === null) return NO_TOKENS;
+  const at = line.indexOf(INPUT_AND);
+  const end = at < 0 ? -1 : line.indexOf(OUTPUT_TOKENS, at + INPUT_AND.length);
+  if (end < 0) return NO_TOKENS;
+  const inputTokens = numberEndingAt(line, at);
+  const outputTokens = numberText(line.slice(at + INPUT_AND.length, end));
+  return inputTokens === null || outputTokens === null ? NO_TOKENS : { inputTokens, outputTokens };
+};
+
+/** The comma-separated number that ends at `end`, or null when there is none. */
+const numberEndingAt = (text: string, end: number): number | null => {
+  let start = end;
+  while (start > 0 && isDigitOrComma(text.charAt(start - 1))) start -= 1;
+  return numberText(text.slice(start, end));
+};
+
+/** One comma-separated number as a number: null unless it starts with a digit and holds nothing else. */
+const numberText = (text: string): number | null =>
+  text.length > 0 && isDigit(text.charAt(0)) && [...text].every(isDigitOrComma) ? toNumber(text) : null;
+
+const isDigit = (ch: string): boolean => ch >= "0" && ch <= "9";
+const isDigitOrComma = (ch: string): boolean => isDigit(ch) || ch === ",";
 
 const toNumber = (text: string): number | null => {
   const value = Number(text.replaceAll(",", ""));

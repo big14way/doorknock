@@ -36,7 +36,7 @@ const KINDS: readonly DiagnosisKind[] = [
   "code", "dependency", "lockfile", "environment", "secret-needed", "network", "checker"
 ];
 const ANSWER_KEYS = ["brief", "cause", "kind", "repairable"].join();
-const NETWORK_PATTERN = /ENOTFOUND|ETIMEDOUT|ECONNRESET|EAI_AGAIN|network|socket hang up|fetch failed/i;
+const NETWORK_PATTERN = /ENOTFOUND|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENETUNREACH|getaddrinfo|socket hang up|fetch failed|network timeout|network is unreachable|request to \S+ failed/i;
 const UNDIAGNOSED: Diagnosis = { cause: "could not diagnose", kind: "checker", repairable: false, brief: "" };
 
 const DIAGNOSER_INSTRUCTIONS = [
@@ -105,17 +105,21 @@ const parseJsonAnswer = (answer: string): unknown => {
   }
 };
 
-/** Tolerate one ```json fence around the object, and nothing else. */
+/** Tolerate one ```json fence around the object, and nothing else: plain text, no backtracking. */
 const unfenced = (answer: string): string => {
   const text = answer.trim();
-  const fence = /^```(?:json)?\s*([\s\S]*?)\s*```$/.exec(text);
-  return fence === null ? text : fence[1];
+  if (!text.startsWith("```") || !text.endsWith("```")) return text;
+  return withoutLanguageTag(text.slice(3, -3)).trim();
 };
+
+/** The fence body without its "json" language tag. */
+const withoutLanguageTag = (inside: string): string =>
+  inside.startsWith("json") ? inside.slice(4) : inside;
 
 const isDiagnosis = (value: unknown): value is Diagnosis => {
   if (typeof value !== "object" || value === null) return false;
   const record = value as Record<string, unknown>;
-  if (Object.keys(record).sort().join() !== ANSWER_KEYS) return false;
+  if (Object.keys(record).sort((a, b) => a.localeCompare(b)).join() !== ANSWER_KEYS) return false;
   return typeof record.cause === "string"
     && typeof record.brief === "string"
     && typeof record.repairable === "boolean"

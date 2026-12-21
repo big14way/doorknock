@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig, type DoorknockConfig } from "./config.ts";
-import { runCrew, type CrewRequest, type CrewResult } from "./crew.ts";
+import { BUDGET_USED_UP, runCrew, type CrewRequest, type CrewResult } from "./crew.ts";
 import { pullRequestState, runCommand, workFolder, type PullRequestState } from "./github.ts";
-import { openRunLog, type RunLog } from "./log.ts";
+import { isRunId, openRunLog, type RunLog } from "./log.ts";
 import { asResult, countLine, isRepaired, latestResults, readEvents, writeMorningReport, type RunEvent } from "./report.ts";
 import { repoName } from "./scout.ts";
 import { runTirion } from "./tirion.ts";
@@ -213,7 +213,8 @@ const workQueue = async (night: Night, pending: Target[], done: Set<string>): Pr
     if (target === undefined) break;
     if (done.has(target.repo)) continue;
     if (stoppedForLowDisk(night)) return;
-    const result = await runOne(night, target, night.repairsOff);
+    const spent = budgetSpent(night);
+    const result = await runOne(night, target, night.repairsOff || spent, spent ? BUDGET_USED_UP : undefined);
     if (result === null) continue;
     if (isSetupFailure(result)) turnRepairsOff(night, result.repo);
     await requeue(night, target, result, pending);
@@ -223,6 +224,33 @@ const workQueue = async (night: Night, pending: Target[], done: Set<string>): Pr
 /** A repair that met an unset-up Tirion: not a failed attempt, but a stop to repairing. */
 const isSetupFailure = (result: CrewResult): boolean =>
   result.outcome === "not-repaired" && result.reason === "setup";
+
+/**
+ * True when the night's Tirion budget is used up, so every later repository is
+ * only checked. The one "budget" event is logged the first time the run's
+ * "result" events reach the budget; a restart reads it back from the events.
+ */
+const budgetSpent = (night: Night): boolean => {
+  const budget = night.options.config.maxTirionInputTokensPerNight;
+  if (budget === undefined) return false;
+  const events = eventsOf(night);
+  if (events.some(isBudgetEvent)) return true;
+  const used = inputTokensOf(latestResults(events));
+  if (used < budget) return false;
+  night.log.event(
+    "budget",
+    `the night's Tirion budget is used up: ${used} of ${budget} input tokens; checks go on, repairs stop`,
+    { used, budget }
+  );
+  return true;
+};
+
+/** True for the night's one event that says the Tirion budget was used up. */
+const isBudgetEvent = (event: RunEvent): boolean => event.kind === "budget";
+
+/** The Tirion input tokens the run's results carry so far: the bill's input-token line. */
+const inputTokensOf = (results: CrewResult[]): number =>
+  results.reduce((total, result) => total + (result.tirion?.inputTokens ?? 0), 0);
 
 /** Below 2 GB free in the work folder the night stops, still writing its report. */
 const stoppedForLowDisk = (night: Night): boolean => {
@@ -268,7 +296,12 @@ const isPausedFor = (event: RunEvent, repo: string, reason: string): boolean => 
 };
 
 /** Run one crew pass with a heartbeat, then refresh the morning report. */
-const runOne = async (night: Night, target: Target, checkOnly: boolean): Promise<CrewResult | null> => {
+const runOne = async (
+  night: Night,
+  target: Target,
+  checkOnly: boolean,
+  checkOnlyReason?: string
+): Promise<CrewResult | null> => {
   const request: CrewRequest = {
     runId: night.options.runId,
     target,
@@ -277,6 +310,7 @@ const runOne = async (night: Night, target: Target, checkOnly: boolean): Promise
     pass: resultCount(night, target.repo) + 1,
     sleep: night.sleep,
     checkOnly,
+    ...(checkOnlyReason === undefined ? {} : { checkOnlyReason }),
     noPullRequests: night.options.noPullRequests === true
   };
   try {
@@ -426,11 +460,11 @@ const sleepMs = (ms: number): Promise<void> => new Promise((resolve) => { setTim
 const errorText = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 /** The command-line arguments. */
-type NightArgs = { runId: string; minHours?: number; only?: string[]; limit?: number; noPullRequests?: boolean };
+export type NightArgs = { runId: string; minHours?: number; only?: string[]; limit?: number; noPullRequests?: boolean };
 
 const FLAGS = ["--run", "--min-hours", "--only", "--limit"];
 
-const parseArgs = (argv: string[]): NightArgs | null => {
+export const parseArgs = (argv: string[]): NightArgs | null => {
   const args: NightArgs = { runId: "" };
   for (let at = 0; at < argv.length;) {
     if (argv[at] === "--no-pull-requests") {
@@ -447,6 +481,7 @@ const parseArgs = (argv: string[]): NightArgs | null => {
 
 const setArg = (args: NightArgs, flag: string, value: string): boolean => {
   if (flag === "--run") {
+    if (!isRunId(value)) return false;
     args.runId = value;
     return true;
   }

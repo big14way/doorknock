@@ -84,8 +84,15 @@ const authHeaders = (): Record<string, string> => {
 };
 
 const sonarUrl = (path: string, params: Record<string, string>): string => {
-  const host = (process.env.SONAR_HOST_URL ?? DEFAULT_HOST).replace(/\/+$/, "");
+  const host = withoutTrailingSlashes(process.env.SONAR_HOST_URL ?? DEFAULT_HOST);
   return `${host}${path}?${new URLSearchParams(params)}`;
+};
+
+/** The host as a URL base: "https://host///" keeps only "https://host". */
+const withoutTrailingSlashes = (host: string): string => {
+  let end = host.length;
+  while (end > 0 && host.charAt(end - 1) === "/") end -= 1;
+  return host.substring(0, end);
 };
 
 const targetParams = (target: SonarTarget): Record<string, string> => ({

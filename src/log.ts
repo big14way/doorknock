@@ -1,5 +1,5 @@
 import { appendFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve, sep } from "node:path";
 
 /** One run's log: a JSON line per event, plus a human-readable line. */
 export type RunLog = {
@@ -11,8 +11,13 @@ export type RunLog = {
  * append opens the file in append mode, so events written before a restart are
  * never overwritten. Nothing written here ever contains the home folder.
  */
+const RUN_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+
+/** True for a run id that is one plain name: a slash or a leading dot could escape the runs folder. */
+export const isRunId = (runId: string): boolean => RUN_ID_PATTERN.test(runId);
+
 export function openRunLog(runId: string, dir = "runs"): RunLog {
-  const runDir = join(dir, runId);
+  const runDir = runDirOf(runId, dir);
   mkdirSync(runDir, { recursive: true });
   return {
     event: (kind: string, message: string, data: unknown = null) => {
@@ -22,6 +27,23 @@ export function openRunLog(runId: string, dir = "runs"): RunLog {
     }
   };
 }
+
+/**
+ * The run's folder for a validated run id: the id is one plain name (no slash,
+ * no leading dot, at most 64 characters), and the resolved folder stays inside
+ * the runs folder, so a command-line id can never point the log somewhere else.
+ */
+const runDirOf = (runId: string, dir: string): string => {
+  if (!isRunId(runId)) {
+    throw new Error(`run id "${runId}" is not one plain name of letters, digits, ".", "_" and "-"`);
+  }
+  const runsDir = resolve(dir);
+  const runDir = join(runsDir, runId);
+  if (!runDir.startsWith(`${runsDir}${sep}`)) {
+    throw new Error(`run id "${runId}" would leave the runs folder`);
+  }
+  return runDir;
+};
 
 /**
  * The one place every run-artifact writer funnels text through: the value of

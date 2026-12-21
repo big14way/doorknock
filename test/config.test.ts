@@ -84,6 +84,21 @@ test("tirionProviderProfile is optional, with no default, but present it must be
   assert.throws(() => parseConfig(rawWith("tirionProviderProfile", 5)), /"tirionProviderProfile"/);
 });
 
+test("maxTirionInputTokensPerNight is optional, but present it must be a positive whole number", () => {
+  assert.equal(parseConfig(VALID).maxTirionInputTokensPerNight, undefined, "absent means no limit");
+  assert.equal(
+    parseConfig(rawWith("maxTirionInputTokensPerNight", 12_000_000)).maxTirionInputTokensPerNight,
+    12_000_000
+  );
+  for (const bad of [0, -1, 1.5, "12000000"]) {
+    assert.throws(
+      () => parseConfig(rawWith("maxTirionInputTokensPerNight", bad)),
+      /"maxTirionInputTokensPerNight"/,
+      String(bad)
+    );
+  }
+});
+
 test("text that is not one JSON object is an error", () => {
   assert.throws(() => parseConfig("not json"), /not valid JSON/);
   assert.throws(() => parseConfig("[]"), /one JSON object/);
