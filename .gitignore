@@ -1,0 +1,4 @@
+node_modules
+.env
+.state
+runs/*/tmp

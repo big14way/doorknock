@@ -1,0 +1,21 @@
+{
+  "name": "nightshift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Overnight agent crew for the WeMakeDevs Night Shift hackathon",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

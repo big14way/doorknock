@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { runTirion, summaryLine, type TirionSpawner } from "../src/tirion.ts";
+
+const LAST_LINE =
+  "tirion: completed in 8s · 1 tool call · 1 file · accounts/fireworks/models/glm · " +
+  "18,939 input and 56 output tokens · $0.02 · session sess_x";
+
+type SpawnRequest = { command: string; args: string[]; cwd: string; timeoutMs: number };
+
+const seen: SpawnRequest[] = [];
+
+const fakeSpawner =
+  (result: { exitCode: number | null; output: string; timedOut?: boolean }): TirionSpawner =>
+  async (request) => {
+    seen.push(request);
+    return { exitCode: result.exitCode, output: result.output, timedOut: result.timedOut ?? false };
+  };
+
+test("parses tokens, cost and success from the last tirion line", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "accounts/fireworks/models/glm",
+    timeoutMs: 5_000,
+    exec: fakeSpawner({ exitCode: 0, output: `working...\n${LAST_LINE}\n` })
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.exitCode, 0);
+  assert.equal(result.inputTokens, 18_939);
+  assert.equal(result.outputTokens, 56);
+  assert.equal(result.costUsd, 0.02);
+  assert.ok(result.seconds >= 0);
+  assert.equal(seen[0].command, "tirion", "the binary defaults to tirion");
+  assert.equal(seen[0].cwd, "/tmp/checkout");
+  assert.equal(seen[0].timeoutMs, 5_000);
+  assert.deepEqual(seen[0].args, [
+    "--prompt", "fix the failing test",
+    "--build-base-model", "accounts/fireworks/models/glm",
+    "--prompt-permission-mode", "auto-approve-ask",
+    "--no-resume-picker"
+  ]);
+});
+
+test("a timeout is reported as not ok", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 10,
+    exec: fakeSpawner({ exitCode: null, output: "stuck halfway", timedOut: true })
+  });
+
+  assert.equal(result.ok, false);
+  assert.equal(result.exitCode, null);
+  assert.equal(result.inputTokens, null);
+  assert.equal(result.outputTokens, null);
+  assert.equal(result.costUsd, null);
+});
+
+test("the binary path comes from TIRION_BIN", async () => {
+  process.env.TIRION_BIN = "/custom/path/tirion";
+  try {
+    await runTirion({
+      cwd: "/tmp/checkout",
+      prompt: "p",
+      model: "glm",
+      timeoutMs: 1_000,
+      exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+    });
+    assert.equal(seen.at(-1)?.command, "/custom/path/tirion");
+  } finally {
+    delete process.env.TIRION_BIN;
+  }
+});
+
+test("the summary line is the last tirion line, and usage falls back to null without one", async () => {
+  assert.equal(summaryLine(`noise\n${LAST_LINE}`), LAST_LINE);
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "p",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: 1, output: "tirion: failed without a summary" })
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.inputTokens, null);
+  assert.equal(result.costUsd, null);
+});

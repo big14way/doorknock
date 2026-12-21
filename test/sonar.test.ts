@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { openSonar, type SonarFetch, type SonarIssue } from "../src/sonar.ts";
+
+process.env.SONAR_TOKEN = "test-token";
+process.env.SONAR_HOST_URL = "https://sonar.example.test";
+
+type Request = { url: string; headers: Record<string, string> };
+
+const issue = (key: string): SonarIssue => ({
+  key,
+  rule: "typescript:S123",
+  severity: "MAJOR",
+  status: "OPEN",
+  component: `nightshift:src/${key}.ts`,
+  message: `issue ${key}`
+});
+
+const page = (body: unknown, status = 200): SonarFetch => async () => ({
+  ok: status < 400,
+  status,
+  json: async () => body
+});
+
+test("openIssues sends the bearer token and pages through every issue", async () => {
+  const requests: Request[] = [];
+  const bodies = [
+    { total: 3, issues: [issue("a"), issue("b")] },
+    { total: 3, issues: [issue("c")] }
+  ];
+  const fetchImpl: SonarFetch = async (url, init) => {
+    requests.push({ url, headers: init.headers });
+    const pageNumber = Number(new URL(url).searchParams.get("p"));
+    return page(bodies[pageNumber - 1])(url, init);
+  };
+
+  const issues = await openSonar(fetchImpl).openIssues({ projectKey: "nightshift", branch: "main" });
+
+  assert.equal(issues.length, 3);
+  assert.deepEqual(issues.map((item) => item.key), ["a", "b", "c"]);
+  assert.equal(requests.length, 2, "two pages were fetched");
+  for (const request of requests) {
+    assert.equal(request.headers.Authorization, "Bearer test-token");
+    assert.match(request.url, /^https:\/\/sonar\.example\.test\/api\/issues\/search\?/);
+    assert.match(request.url, /componentKeys=nightshift/);
+    assert.match(request.url, /statuses=OPEN%2CCONFIRMED/);
+    assert.match(request.url, /branch=main/);
+  }
+  assert.match(requests[0].url, /p=1/);
+  assert.match(requests[1].url, /p=2/);
+});
+
+test("qualityGate maps the project status and its conditions", async () => {
+  const fetchImpl: SonarFetch = page({
+    projectStatus: {
+      status: "ERROR",
+      conditions: [
+        { status: "ERROR", metricKey: "coverage", actualValue: "12.5", comparator: "LT" },
+        { status: "OK", metricKey: "new_security_rating" }
+      ]
+    }
+  });
+
+  const gate = await openSonar(fetchImpl).qualityGate({ projectKey: "nightshift", pullRequest: "42" });
+
+  assert.equal(gate.status, "ERROR");
+  assert.deepEqual(gate.conditions, [
+    { status: "ERROR", metricKey: "coverage", actualValue: "12.5", comparator: "LT" },
+    { status: "OK", metricKey: "new_security_rating" }
+  ]);
+});
+
+test("a failed request throws without leaking the token", async () => {
+  const fetchImpl: SonarFetch = page({ message: "forbidden" }, 403);
+  await assert.rejects(
+    openSonar(fetchImpl).openIssues({ projectKey: "nightshift" }),
+    /SonarQube request to \/api\/issues\/search failed with HTTP 403/
+  );
+});
