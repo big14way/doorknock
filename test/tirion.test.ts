@@ -75,6 +75,58 @@ test("the binary path comes from TIRION_BIN", async () => {
   }
 });
 
+test("the reason is null when the run succeeds", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+  });
+  assert.equal(result.reason, null);
+});
+
+test("the reason is timeout when the run was killed", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 10,
+    exec: fakeSpawner({ exitCode: null, output: "stuck halfway", timedOut: true })
+  });
+  assert.equal(result.reason, "timeout");
+});
+
+test("the reason is limit when the output says the provider paused or rate-limited", async () => {
+  const outputs = [
+    "error: rate limit exceeded, retry later",
+    "HTTP 429 too many requests",
+    "usage limit reached for today",
+    "the run was paused by the provider"
+  ];
+  for (const output of outputs) {
+    const result = await runTirion({
+      cwd: "/tmp/checkout",
+      prompt: "fix the failing test",
+      model: "glm",
+      timeoutMs: 1_000,
+      exec: fakeSpawner({ exitCode: 1, output })
+    });
+    assert.equal(result.reason, "limit", output);
+  }
+});
+
+test("the reason is failed for any other non-zero exit", async () => {
+  const result = await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "fix the failing test",
+    model: "glm",
+    timeoutMs: 1_000,
+    exec: fakeSpawner({ exitCode: 2, output: "the tool crashed" })
+  });
+  assert.equal(result.reason, "failed");
+});
+
 test("the summary line is the last tirion line, and usage falls back to null without one", async () => {
   assert.equal(summaryLine(`noise\n${LAST_LINE}`), LAST_LINE);
   const result = await runTirion({

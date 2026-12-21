@@ -15,10 +15,14 @@ export type TirionSpawner = (request: {
   timeoutMs: number;
 }) => Promise<TirionSpawnResult>;
 
+/** Why a run went badly: killed by the timeout, stopped by a provider limit, or failed. */
+export type TirionReason = "timeout" | "limit" | "failed";
+
 /** What `runTirion` reports about one headless Tirion run. */
 export type TirionResult = {
   ok: boolean;
   exitCode: number | null;
+  reason: TirionReason | null;
   output: string;
   seconds: number;
   inputTokens: number | null;
@@ -28,6 +32,18 @@ export type TirionResult = {
 
 const TOKENS_PATTERN = /(\d[\d,]*) input and ([\d,]+) output tokens/;
 const COST_PATTERN = /\$([0-9]+(?:\.[0-9]+)?)/;
+const LIMIT_PATTERN = /rate limit|429|usage limit|paused/i;
+
+/** Why the run ended the way it did: null when it succeeded. */
+const reasonOf = (result: {
+  exitCode: number | null;
+  output: string;
+  timedOut: boolean;
+}): TirionReason | null => {
+  if (result.timedOut) return "timeout";
+  if (result.exitCode === 0) return null;
+  return LIMIT_PATTERN.test(result.output) ? "limit" : "failed";
+};
 
 /** Spawn the Tirion CLI, collect its output and kill it on timeout. */
 export const spawnTirion: TirionSpawner = ({ command, args, cwd, timeoutMs }) =>
@@ -74,6 +90,7 @@ export async function runTirion(request: {
   return {
     ok: !result.timedOut && result.exitCode === 0,
     exitCode: result.exitCode,
+    reason: reasonOf(result),
     output: result.output,
     seconds: (Date.now() - startedAt) / 1000,
     ...parseUsage(result.output)
