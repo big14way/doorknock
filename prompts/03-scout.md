@@ -1,0 +1,17 @@
+This repository is now called Doorknock. The chore it does overnight: for each repository on a list, clone it fresh, and install, build and test it the way a stranger would, to find the ones that quietly stopped working. This task adds the part that checks one repository. Read the existing src/ files first and follow their style. Plan first, then build, then run the tests until they pass.
+
+1. src/detect.ts
+   - `findProjects(dir)`: returns the folders to check. If `dir/package.json` exists, return [dir]. Otherwise return up to three first-level subfolders that have a package.json (prefer the names frontend, web, app, client in that order, then alphabetical). Return [] when there are none.
+   - `detectManager(projectDir)`: returns "pnpm", "yarn", "bun" or "npm". Rules, in order: the "packageManager" field of package.json; then the lock file present (pnpm-lock.yaml, yarn.lock, bun.lockb or bun.lock, package-lock.json); then "pnpm" if any dependency version starts with "workspace:"; else "npm".
+   - `planSteps(projectDir)`: returns the commands to run, each `{ name, command, args, timeoutMs }`: install first (`npm ci` when package-lock.json exists, otherwise `npm install`; `pnpm install --frozen-lockfile` with a lock file, otherwise `pnpm install`; `yarn install --frozen-lockfile`; `bun install`), then `build` and `test` only when package.json has those scripts. Timeouts: install 8 minutes, build 5, test 5. Add `--no-audit --no-fund` to npm installs.
+
+2. src/scout.ts
+   - `checkRepo({ repo, runId, workDir, run?, log? })`: clones `owner/name` fresh (use cloneFresh from src/github.ts) into `<workDir>/<name>`, finds the projects, and for the first project runs the planned steps in order, stopping at the first that fails. Returns `{ repo, projectDir, manager, status, steps }` where each step is `{ name, command, ok, exitCode, seconds, timedOut, tail }` (tail = last 60 lines of combined output) and status is "works" (every step passed), "broken" (a step failed), "nothing-to-run" (no package.json, or only an install step exists and it passed) or "tool-missing" (the manager's command is not installed; do not count that as broken).
+   - The commands of the checked repository must never see this project's secrets: run them with an environment that has only PATH, HOME, LANG, TMPDIR and CI=1.
+   - Write each step's full output to runs/<runId>/repos/<name>/<step>.log.
+   - After the check, delete node_modules inside the clone. Delete the whole clone unless status is "broken" (a broken clone is kept for the repair step).
+   - The command runner is injectable so tests start no real process.
+
+3. Tests under test/: detect (root project; subfolder preference; each manager rule including packageManager and "workspace:"; steps only for scripts that exist; npm ci vs npm install) using temporary folders, and scout (works, broken at build with later steps not run, nothing-to-run, tool-missing, timeout marked, environment passed to commands has no FIREWORKS_API_KEY or SONAR_TOKEN even when they are set in process.env) using a fake runner and a fake clone.
+
+Rules: no secrets in any file, do not read any .env file, no README yet, keep functions short and names plain (SonarQube will check this code), use only packages already in node_modules and install nothing. Finish with `npm test` and `npm run typecheck`, fix what fails, then commit with the message "Add the fresh-clone check for one repository" (no trailers). End your reply with the test summary line and the commit id.

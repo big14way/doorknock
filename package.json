@@ -1,9 +1,9 @@
 {
-  "name": "nightshift",
+  "name": "doorknock",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Overnight agent crew for the WeMakeDevs Night Shift hackathon",
+  "description": "Overnight agents that check whether your repos still install, build and pass their tests from a fresh clone, and repair the ones that do not",
   "engines": {
     "node": ">=22.18"
   },
