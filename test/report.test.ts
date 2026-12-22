@@ -147,6 +147,63 @@ test("Went wrong lists every pause, restart and error with its time, and the rep
   assert.ok(report.includes("- owner/flaky failed once and passed on the second try"));
 });
 
+test("Went wrong lists every stop, disk and watchdog event too", () => {
+  const events = [
+    ...NIGHT.slice(0, -1),
+    event("2026-01-02T06:40:00.000Z", "disk", "low disk (3.0 GB free): cleared this run's package caches"),
+    event("2026-01-02T06:45:00.000Z", "watchdog", "the watchdog restarted a stuck crew"),
+    event("2026-01-02T06:50:00.000Z", "stopped", "stopped: low disk (1.5 GB free)", { freeBytes: 1_610_612_736, done: 9, total: 118 }),
+    event("2026-01-02T07:00:00.000Z", "finished", "finished: 9 repositories knocked on")
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.startsWith("9 repositories knocked on:"), "the run finished later, so the count line opens the report");
+  assert.ok(report.includes("- 06:40:00 — low disk (3.0 GB free): cleared this run's package caches"));
+  assert.ok(report.includes("- 06:45:00 — the watchdog restarted a stuck crew"));
+  assert.ok(report.includes("- 06:50:00 — stopped: low disk (1.5 GB free)"));
+});
+
+/** A run that stopped on low disk before its queue was finished. */
+const STOPPED_EARLY: RunEvent[] = [
+  event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+  event("2026-01-01T22:30:00.000Z", "result", "owner/a works", result("owner/a")),
+  event("2026-01-01T23:00:00.000Z", "result", "owner/full tool-missing",
+    result("owner/full", { status: "tool-missing", reason: "this machine's disk was full" })),
+  event("2026-01-01T23:05:00.000Z", "disk", "low disk (1.5 GB free): cleared this run's package caches"),
+  event("2026-01-01T23:10:00.000Z", "stopped", "stopped: low disk (1.5 GB free)", { freeBytes: 1_610_612_736, done: 2, total: 118 })
+];
+
+test("a run that stopped before the queue was finished opens with the stopped-early line", () => {
+  const report = morningReport(STOPPED_EARLY);
+
+  assert.ok(report.startsWith(
+    "Stopped early (low disk (1.5 GB free)) after 2 of 118 repositories: "
+    + "2 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, 1 could not be checked."
+  ));
+});
+
+test("a stopped event without counts falls back to the results it has", () => {
+  const events = [
+    ...STOPPED_EARLY.slice(0, -1),
+    event("2026-01-01T23:10:00.000Z", "stopped", "stopped: low disk (1.5 GB free)")
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.startsWith("Stopped early (low disk (1.5 GB free)) after 2 of 2 repositories:"));
+});
+
+test("a run that stopped and later finished opens with the plain count line", () => {
+  const events = [
+    ...STOPPED_EARLY,
+    event("2026-01-02T02:00:00.000Z", "restart", "picking up at b (2 of 118 done)"),
+    event("2026-01-02T05:00:00.000Z", "result", "owner/b works", result("owner/b")),
+    event("2026-01-02T06:00:00.000Z", "finished", "finished: 3 repositories knocked on")
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.startsWith("3 repositories knocked on: 2 still work"));
+});
+
 test("The bill counts the runs, tokens, cost and cost per repair, from the results", () => {
   const report = morningReport(NIGHT);
 

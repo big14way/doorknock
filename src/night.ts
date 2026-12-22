@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig, type DoorknockConfig } from "./config.ts";
-import { BUDGET_USED_UP, runCrew, type CrewRequest, type CrewResult } from "./crew.ts";
+import { BUDGET_USED_UP, runCrew, uncheckedResult, type CrewRequest, type CrewResult } from "./crew.ts";
 import { pullRequestState, runCommand, workFolder, type PullRequestState } from "./github.ts";
 import { isRunId, openRunLog, type RunLog } from "./log.ts";
 import { asResult, countLine, isRepaired, latestResults, readEvents, writeMorningReport, type RunEvent } from "./report.ts";
@@ -18,6 +18,7 @@ const HEARTBEAT_MS = 10 * 60_000;
 const MAX_REQUEUES = 2;
 const PAUSE_MS: Record<string, number> = { network: 5 * 60_000, limit: 20 * 60_000 };
 const PREFLIGHT_MS = 2 * 60_000;
+const CLEAR_CACHE_BYTES = 4 * 1024 ** 3;
 const LOW_DISK_BYTES = 2 * 1024 ** 3;
 const READY_PROMPT = "Reply with the single word ready.";
 
@@ -58,6 +59,8 @@ export type NightOptions = {
   preflight?: Preflight;
   /** Reads the work folder's free space in bytes; injectable so tests touch no filesystem. */
   diskFree?: DiskFree;
+  /** Deletes the run's package caches under the work folder; injectable so tests touch no filesystem. */
+  clearCache?: () => void;
 };
 
 /** Everything one running night holds after its options are filled in. */
@@ -129,7 +132,8 @@ const tirionReady = async (config: DoorknockConfig): Promise<boolean> => {
       prompt: READY_PROMPT,
       model: config.model,
       timeoutMs: PREFLIGHT_MS,
-      providerProfile: config.tirionProviderProfile
+      providerProfile: config.tirionProviderProfile,
+      workDir: workFolder()
     });
     return answer.ok;
   } finally {
@@ -208,11 +212,12 @@ const logStart = (night: Night, queue: Target[], done: Set<string>): void => {
  * is skipped, and the night stops taking new repositories when the disk runs low.
  */
 const workQueue = async (night: Night, pending: Target[], done: Set<string>): Promise<void> => {
+  const total = pending.length;
   while (pending.length > 0) {
     const target = pending.shift();
     if (target === undefined) break;
     if (done.has(target.repo)) continue;
-    if (stoppedForLowDisk(night)) return;
+    if (stoppedForLowDisk(night, total)) return;
     const spent = budgetSpent(night);
     const result = await runOne(night, target, night.repairsOff || spent, spent ? BUDGET_USED_UP : undefined);
     if (result === null) continue;
@@ -252,14 +257,44 @@ const isBudgetEvent = (event: RunEvent): boolean => event.kind === "budget";
 const inputTokensOf = (results: CrewResult[]): number =>
   results.reduce((total, result) => total + (result.tirion?.inputTokens ?? 0), 0);
 
-/** Below 2 GB free in the work folder the night stops, still writing its report. */
-const stoppedForLowDisk = (night: Night): boolean => {
-  const free = (night.options.diskFree ?? diskFreeBytes)(workFolder());
-  if (free >= LOW_DISK_BYTES) return false;
-  night.stoppedEarly = true;
-  night.log.event("stopped", `stopped: low disk (${(free / 1024 ** 3).toFixed(1)} GB free)`, { freeBytes: free });
+/**
+ * Under 4 GB free in the work folder the run's package caches are deleted and
+ * the free space read again; only below 2 GB after that does the night stop,
+ * still writing its report.
+ */
+const stoppedForLowDisk = (night: Night, total: number): boolean => {
+  const free = freeBytes(night);
+  if (free >= CLEAR_CACHE_BYTES) return false;
+  clearRunCaches(night, free);
+  const after = freeBytes(night);
+  if (after >= LOW_DISK_BYTES) return false;
+  stopForLowDisk(night, after, total);
   return true;
 };
+
+const freeBytes = (night: Night): number => (night.options.diskFree ?? diskFreeBytes)(workFolder());
+
+/** Delete the run's package caches under the work folder, and say so in one "disk" event. */
+const clearRunCaches = (night: Night, free: number): void => {
+  (night.options.clearCache ?? clearWorkCaches)();
+  night.log.event("disk", `low disk (${gbOf(free)} GB free): cleared this run's package caches`, { freeBytes: free });
+};
+
+const clearWorkCaches = (): void => {
+  rmSync(join(workFolder(), ".cache"), { recursive: true, force: true });
+};
+
+/** Below 2 GB free even after clearing: the night stops, still writing its report. */
+const stopForLowDisk = (night: Night, free: number, total: number): void => {
+  night.stoppedEarly = true;
+  night.log.event("stopped", `stopped: low disk (${gbOf(free)} GB free)`, {
+    freeBytes: free,
+    done: resultsOf(night).length,
+    total
+  });
+};
+
+const gbOf = (bytes: number): string => (bytes / 1024 ** 3).toFixed(1);
 
 /** The work folder's free space, as fs.statfsSync reports it. */
 const diskFreeBytes: DiskFree = (dir): number => {
@@ -318,9 +353,20 @@ const runOne = async (
     writeMorningReport(night.options.runId, night.runsDir);
     return result;
   } catch (error) {
-    night.log.event("error", `${target.repo}: ${errorText(error)}`, { repo: target.repo });
-    return null;
+    return crewFailed(night, target.repo, errorText(error));
   }
+};
+
+/**
+ * A crew workflow that did not complete: the reason is logged, and the
+ * repository still gets a result line, counted under "could not be checked".
+ */
+const crewFailed = (night: Night, repo: string, reason: string): CrewResult => {
+  night.log.event("error", `${repo}: ${reason}`, { repo });
+  const result = uncheckedResult(repo, reason);
+  night.log.event("result", `${repo} ${result.status}`, result);
+  writeMorningReport(night.options.runId, night.runsDir);
+  return result;
 };
 
 /** A heartbeat line every ten minutes while the crew works. */

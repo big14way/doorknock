@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { cacheEnv } from "../src/childenv.ts";
 import { runTirion, summaryLine, type TirionSpawner } from "../src/tirion.ts";
 
 const LAST_LINE =
@@ -167,6 +168,24 @@ test("a configured provider profile reaches the child as TIRION_BUILD_PROVIDER_P
   const env = seen.at(-1)?.env;
   assert.equal(env?.TIRION_BUILD_PROVIDER_PROFILE, "fireworks");
   assert.equal(env?.PATH, process.env.PATH, "the rest of the environment is inherited");
+});
+
+test("a workDir points every package cache at the work folder, over the inherited environment", async () => {
+  const work = "/tmp/doorknock-night-work";
+  await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "p",
+    model: "glm",
+    timeoutMs: 1_000,
+    workDir: work,
+    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+  });
+  const env = seen.at(-1)?.env;
+  assert.ok(env, "the environment is passed on explicitly");
+  for (const [key, value] of Object.entries(cacheEnv(work))) {
+    assert.equal(env[key], value, key);
+  }
+  assert.equal(env.PATH, process.env.PATH, "the rest of the environment is inherited");
 });
 
 test("without a provider profile the environment is inherited unchanged", async () => {

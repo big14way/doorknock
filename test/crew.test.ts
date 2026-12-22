@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -309,6 +309,98 @@ test("a noPullRequests crew passes the mode on to the fixer", async () => {
 
     assert.equal(result.outcome, "pull-request");
     assert.deepEqual(seen, [true], "the fixer is told that no pull request may open");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a broken repository that gets no repair leaves no clone behind", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const work = join(dir, "work");
+    mkdirSync(join(work, "name"), { recursive: true });
+    const ask: Ask = async (): Promise<string> =>
+      JSON.stringify({ ...DIAGNOSIS, cause: "the build needs an API key", kind: "secret-needed", repairable: false });
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-kept",
+      target: TARGET,
+      config: CONFIG,
+      workDir: work,
+      stateDir: join(dir, "state"),
+      log,
+      check: scriptedCheck([brokenCheck(), brokenCheck()]).check,
+      ask,
+      fix,
+      sleep
+    }));
+
+    assert.equal(result.status, "broken");
+    assert.equal(result.outcome, "no-repair");
+    assert.equal(existsSync(join(work, "name")), false, "the crew deletes the repository's folder when it is finished");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a step that failed on a full disk is neither diagnosed nor repaired, and says why", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const full = (): RepoCheck => ({
+      repo: TARGET.repo,
+      projectDir: null,
+      manager: "npm",
+      status: "tool-missing",
+      steps: [report("install", false)],
+      diskFull: true
+    });
+    const ask: Ask = async (): Promise<string> => { throw new Error("the diagnoser must not be asked"); };
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-disk",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: scriptedCheck([full()]).check,
+      ask,
+      fix,
+      sleep
+    }));
+
+    assert.equal(result.status, "tool-missing");
+    assert.equal(result.cause, null);
+    assert.equal(result.reason, "this machine's disk was full");
+    assert.equal(result.outcome, "no-repair");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a crew workflow that does not complete names the failing step and its error", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const check: Check = async (): Promise<RepoCheck> => { throw new Error("the clone command failed"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    await assert.rejects(crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-failed",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check,
+      ask: async (): Promise<string> => JSON.stringify(DIAGNOSIS),
+      fix: async (): Promise<RepairResult> => repaired(),
+      sleep
+    })), /the crew workflow for owner\/name ended failed at step scout/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

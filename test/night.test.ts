@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -96,6 +96,7 @@ const nightOptions = (dir: string, runId: string, over: Partial<NightOptions>): 
   runsDir: join(dir, "runs"),
   preflight: async (): Promise<{ gh: boolean; tirion: boolean }> => ({ gh: true, tirion: true }),
   diskFree: (): number => 500 * 1024 ** 3,
+  clearCache: (): void => {},
   ...over
 });
 
@@ -108,7 +109,7 @@ test("the queue is saved once and reused on a restart, and finished repositories
     const crew = fakeCrew({
       "owner/a": [result("owner/a")],
       "owner/b": [result("owner/b")],
-      "owner/c": ["error", result("owner/c", { status: "broken", cause: "the tests fail", kind: "code", outcome: "not-repaired", reason: "no attempt produced a verified repair" })]
+      "owner/c": ["error"]
     });
 
     await runNight(nightOptions(dir, "night-1", {
@@ -129,13 +130,22 @@ test("the queue is saved once and reused on a restart, and finished repositories
       now: clock.now
     }));
     assert.deepEqual(list.calls, ["listed"], "the saved queue is reused, not fetched again");
-    assert.deepEqual(crew.calls, ["owner/a", "owner/b", "owner/c", "owner/c"], "only the unfinished repository is tried again");
+    assert.deepEqual(crew.calls, ["owner/a", "owner/b", "owner/c"], "a crew that could not complete still counts as finished");
 
     const events = readEvents(join(dir, "runs", "night-1", "events.jsonl"));
     const restart = events.filter((event) => event.kind === "restart");
     assert.equal(restart.length, 1, "the restart is logged");
-    assert.match(restart[0].message, /picking up at c \(2 of 3 done\)/);
+    assert.match(restart[0].message, /picking up at nothing left \(3 of 3 done\)/);
     assert.ok(events.some((event) => event.kind === "finished"), "the night logs its totals");
+    const failed = events
+      .filter((event) => event.kind === "result")
+      .find((event) => (event.data as CrewResult).repo === "owner/c");
+    assert.ok(failed, "the failed crew still gets a result line");
+    assert.equal((failed?.data as CrewResult).status, "tool-missing");
+    assert.equal((failed?.data as CrewResult).reason, "the crew workflow failed");
+    const report = readFileSync(join(dir, "runs", "night-1", "morning-report.md"), "utf8");
+    assert.ok(report.includes("1 could not be checked"), "the count line counts the failure");
+    assert.ok(report.includes("owner/c: the crew workflow failed"), "the reason is in the report");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -397,8 +407,9 @@ test("a restart picks up a repository whose latest result was requeued as still 
       kind: "network",
       outcome: "no-repair"
     });
+    const reads = [500 * 1024 ** 3, 500 * 1024 ** 3, 1 * 1024 ** 3, 1 * 1024 ** 3];
     const first = fakeCrew({
-      "owner/a": [network(), "error"],
+      "owner/a": [network()],
       "owner/b": [result("owner/b")]
     });
 
@@ -406,9 +417,14 @@ test("a restart picks up a repository whose latest result was requeued as still 
       list: fakeList([target("a"), target("b")]).list,
       crew: first.crew,
       sleep: clock.sleep,
-      now: clock.now
+      now: clock.now,
+      diskFree: (): number => reads.shift() ?? 500 * 1024 ** 3
     }));
-    assert.deepEqual(first.calls, ["owner/a", "owner/b", "owner/a"], "the requeued repository was tried again and failed");
+    assert.deepEqual(
+      first.calls,
+      ["owner/a", "owner/b"],
+      "the network failure is requeued, and the night stops on low disk before the retry"
+    );
 
     const second = fakeCrew({ "owner/a": [result("owner/a")] });
     await runNight(nightOptions(dir, "night-requeue", {
@@ -423,6 +439,75 @@ test("a restart picks up a repository whose latest result was requeued as still 
       events.some((event) => event.kind === "restart" && /picking up at a \(1 of 2 done\)/.test(event.message))
     );
   } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("under 4 GB free the run clears its package caches and goes on; below 2 GB after clearing it stops", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const reads = [3 * 1024 ** 3, 3 * 1024 ** 3, 1.5 * 1024 ** 3, 1.5 * 1024 ** 3];
+    let cleared = 0;
+    const crew = fakeCrew({ "owner/a": [result("owner/a")], "owner/b": [result("owner/b")] });
+
+    await runNight(nightOptions(dir, "night-clear", {
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      diskFree: (): number => reads.shift() ?? 500 * 1024 ** 3,
+      clearCache: (): void => { cleared += 1; }
+    }));
+
+    assert.deepEqual(crew.calls, ["owner/a"], "the night goes on after clearing once, then stops before b");
+    assert.equal(cleared, 2, "the caches are cleared at each low-disk check");
+    const events = readEvents(join(dir, "runs", "night-clear", "events.jsonl"));
+    assert.deepEqual(events.filter((event) => event.kind === "disk").map((event) => event.message), [
+      "low disk (3.0 GB free): cleared this run's package caches",
+      "low disk (1.5 GB free): cleared this run's package caches"
+    ]);
+    const stopped = events.find((event) => event.kind === "stopped");
+    assert.ok(stopped, "the stop is logged");
+    assert.equal(stopped.message, "stopped: low disk (1.5 GB free)");
+    assert.deepEqual(stopped.data, { freeBytes: 1.5 * 1024 ** 3, done: 1, total: 2 });
+    const report = readFileSync(join(dir, "runs", "night-clear", "morning-report.md"), "utf8");
+    assert.ok(report.startsWith(
+      "Stopped early (low disk (1.5 GB free)) after 1 of 2 repositories: "
+      + "1 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, 0 could not be checked."
+    ), "the report opens with the stopped-early line");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the run's package caches under the work folder are really deleted", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  const prior = process.env.NIGHTSHIFT_WORK;
+  process.env.NIGHTSHIFT_WORK = join(dir, "work");
+  try {
+    mkdirSync(join(dir, "work", ".cache", "npm"), { recursive: true });
+    writeFileSync(join(dir, "work", ".cache", "npm", "pack.tgz"), "");
+    const clock = fakeClock();
+    const crew = fakeCrew({ "owner/a": [result("owner/a")] });
+
+    await runNight(nightOptions(dir, "night-cache", {
+      list: fakeList([target("a")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      diskFree: (): number => 3 * 1024 ** 3,
+      clearCache: undefined
+    }));
+
+    assert.equal(existsSync(join(dir, "work", ".cache")), false, "the .cache folder is gone");
+    assert.ok(
+      readEvents(join(dir, "runs", "night-cache", "events.jsonl")).some((event) => event.kind === "disk"),
+      "clearing is logged as a disk event"
+    );
+  } finally {
+    if (prior === undefined) delete process.env.NIGHTSHIFT_WORK;
+    else process.env.NIGHTSHIFT_WORK = prior;
     rmSync(dir, { recursive: true, force: true });
   }
 });

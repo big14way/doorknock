@@ -37,6 +37,10 @@ const KINDS: readonly DiagnosisKind[] = [
 ];
 const ANSWER_KEYS = ["brief", "cause", "kind", "repairable"].join();
 const NETWORK_PATTERN = /ENOTFOUND|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENETUNREACH|getaddrinfo|socket hang up|fetch failed|network timeout|network is unreachable|request to \S+ failed/i;
+const LOCKFILE_NPM = "can only install packages when your package.json and package-lock.json";
+const LOCKFILE_PNPM = "ERR_PNPM_OUTDATED_LOCKFILE";
+const LOCKFILE_YARN = "YN0028";
+const DETAIL_MARKS = ["Missing:", "Invalid:"];
 const UNDIAGNOSED: Diagnosis = { cause: "could not diagnose", kind: "checker", repairable: false, brief: "" };
 
 const DIAGNOSER_INSTRUCTIONS = [
@@ -51,15 +55,20 @@ const DIAGNOSER_INSTRUCTIONS = [
 ].join("\n");
 
 /**
- * Diagnose one failing step. A cheap network rule runs first and answers
- * without the model; otherwise the Diagnoser is asked, and its answer is
- * parsed strictly, tolerating a ```json fence.
+ * Diagnose one failing step. Cheap rules run first and answer without the
+ * model — the network, then an out-of-sync lockfile; otherwise the Diagnoser
+ * is asked, and its answer is parsed strictly, tolerating a ```json fence.
  */
 export async function diagnose(input: DiagnoseInput, ask?: Ask): Promise<Diagnosis> {
-  if (NETWORK_PATTERN.test(input.tail)) return networkDiagnosis();
+  const cheap = cheapDiagnosis(input.tail);
+  if (cheap !== null) return cheap;
   const answer = await (ask ?? askDiagnoser(input.model))(diagnosePrompt(input));
   return parseDiagnosis(answer);
 }
+
+/** The rules that answer without the model: the network first, then an out-of-sync lockfile. */
+const cheapDiagnosis = (tail: string): Diagnosis | null =>
+  NETWORK_PATTERN.test(tail) ? networkDiagnosis() : lockfileDiagnosis(tail);
 
 const networkDiagnosis = (): Diagnosis => ({
   cause: "the step could not reach the registry or host it needed",
@@ -67,6 +76,40 @@ const networkDiagnosis = (): Diagnosis => ({
   repairable: false,
   brief: ""
 });
+
+/** A lockfile that no longer matches package.json, which a frozen install refuses to touch. */
+const lockfileDiagnosis = (tail: string): Diagnosis | null => {
+  if (tail.includes(LOCKFILE_YARN)) return yarnLockfileDiagnosis();
+  if (tail.includes(LOCKFILE_PNPM)) return pnpmLockfileDiagnosis();
+  return tail.includes(LOCKFILE_NPM) ? npmLockfileDiagnosis(tail) : null;
+};
+
+const npmLockfileDiagnosis = (tail: string): Diagnosis => ({
+  cause: `package-lock.json is out of sync with package.json (${lockfileDetail(tail)}), so \`npm ci\` refuses to install.`,
+  kind: "lockfile",
+  repairable: true,
+  brief: "run `npm install` once to regenerate package-lock.json so it matches package.json"
+});
+
+const pnpmLockfileDiagnosis = (): Diagnosis => ({
+  cause: "pnpm-lock.yaml is out of sync with package.json, so pnpm's frozen install refuses to run.",
+  kind: "lockfile",
+  repairable: true,
+  brief: "run `pnpm install` once without --frozen-lockfile to regenerate pnpm-lock.yaml"
+});
+
+const yarnLockfileDiagnosis = (): Diagnosis => ({
+  cause: "yarn.lock is out of sync with package.json, so Yarn refuses to install because the lockfile would have been modified by this install, which is explicitly forbidden.",
+  kind: "lockfile",
+  repairable: true,
+  brief: "run `yarn install` once to regenerate yarn.lock"
+});
+
+/** The first "Missing:" or "Invalid:" line of the tail, trimmed to 120 characters. */
+const lockfileDetail = (tail: string): string => {
+  const line = tail.split(/\r?\n/).find((line) => DETAIL_MARKS.some((mark) => line.includes(mark)));
+  return (line ?? "no Missing or Invalid line").trim().slice(0, 120);
+};
 
 /** The Diagnoser: an Omega agent with no tools, on the configured model. */
 const diagnoser = (model: string): DefineAgentOptions => ({

@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { cacheEnv } from "../src/childenv.ts";
 import { checkRepo, type RepoCheck, type StepOutcome, type StepRequest, type StepRunner } from "../src/scout.ts";
 
 const ok = (output = "done\n"): StepOutcome => ({ exitCode: 0, timedOut: false, missing: false, output });
@@ -159,6 +160,24 @@ test("checkRepo marks a step that ran past its timeout", async () => {
   }
 });
 
+test("a step that failed on a full disk could not be checked, and keeps no clone", async () => {
+  const outputs = ["npm error code ENOSPC\nnpm error no space left on device\n", "fs: no space left on device, close some files\n"];
+  for (const output of outputs) {
+    const { check, work, runId } = await runCheck({
+      pkg: { scripts: { build: "tsc" } },
+      script: { install: failed(output) }
+    });
+    try {
+      assert.equal(check.status, "tool-missing", output);
+      assert.equal(check.diskFull, true, output);
+      assert.deepEqual(check.steps.map((step) => step.name), ["install"], output);
+      assert.equal(existsSync(join(work, "name")), false, "nothing to diagnose or repair, so no clone is kept");
+    } finally {
+      cleanUp(work, runId);
+    }
+  }
+});
+
 test("a saved step log never contains the home folder", async () => {
   const home = mkdtempSync(join(tmpdir(), "doorknock-scout-home-"));
   const prior = process.env.HOME;
@@ -180,13 +199,13 @@ test("a saved step log never contains the home folder", async () => {
   }
 });
 
-test("commands run with only PATH, HOME, LANG, TMPDIR and CI=1, never this project's secrets", async () => {
+test("commands run with only PATH, HOME, LANG, TMPDIR, CI=1 and the work folder's caches, never this project's secrets", async () => {
   process.env.FIREWORKS_API_KEY = "not-for-the-guest";
   process.env.SONAR_TOKEN = "also-not-for-the-guest";
   try {
     const { seen, work, runId } = await runCheck({ pkg: {}, script: { install: ok() } });
     try {
-      const expected: Record<string, string> = { CI: "1" };
+      const expected: Record<string, string> = { CI: "1", ...cacheEnv(work) };
       for (const key of ["PATH", "HOME", "LANG", "TMPDIR"]) {
         if (process.env[key] !== undefined) expected[key] = process.env[key] as string;
       }

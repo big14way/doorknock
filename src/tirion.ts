@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { cacheEnv } from "./childenv.ts";
 
 /** What a spawned Tirion process reports back. */
 export type TirionSpawnResult = {
@@ -81,11 +82,29 @@ export const spawnTirion: TirionSpawner = ({ command, args, cwd, timeoutMs, env 
     child.once("exit", () => finish(child.exitCode, true));
   });
 
-/** The environment for a Tirion child: inherited, plus the provider profile when one is set. */
-const tirionEnv = (providerProfile: string | undefined): Record<string, string> | undefined =>
-  providerProfile === undefined
-    ? undefined
-    : { ...process.env, TIRION_BUILD_PROVIDER_PROFILE: providerProfile };
+/** The environment for a Tirion child: inherited, plus the provider profile and the work folder's caches. */
+const tirionEnv = (
+  providerProfile: string | undefined,
+  workDir: string | undefined
+): Record<string, string> | undefined => {
+  const extra = { ...cacheEnvOf(workDir), ...profileEnv(providerProfile) };
+  return Object.keys(extra).length === 0 ? undefined : { ...inheritedEnv(), ...extra };
+};
+
+/** The inherited environment, without its undefined values, as one plain string record. */
+const inheritedEnv = (): Record<string, string> => {
+  const env: Record<string, string> = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    if (value !== undefined) env[key] = value;
+  }
+  return env;
+};
+
+const cacheEnvOf = (workDir: string | undefined): Record<string, string> =>
+  workDir === undefined ? {} : cacheEnv(workDir);
+
+const profileEnv = (providerProfile: string | undefined): Record<string, string> =>
+  providerProfile === undefined ? {} : { TIRION_BUILD_PROVIDER_PROFILE: providerProfile };
 
 /** Run the Tirion CLI headlessly in `cwd` and summarize the outcome. */
 export async function runTirion(request: {
@@ -95,6 +114,8 @@ export async function runTirion(request: {
   timeoutMs: number;
   /** Passed to the child as TIRION_BUILD_PROVIDER_PROFILE; the rest of the environment is inherited. */
   providerProfile?: string;
+  /** The work folder whose .cache holds this run's package caches for the child. */
+  workDir?: string;
   exec?: TirionSpawner;
 }): Promise<TirionResult> {
   const exec = request.exec ?? spawnTirion;
@@ -104,7 +125,7 @@ export async function runTirion(request: {
     args: tirionArgs(request.prompt, request.model),
     cwd: request.cwd,
     timeoutMs: request.timeoutMs,
-    env: tirionEnv(request.providerProfile)
+    env: tirionEnv(request.providerProfile, request.workDir)
   });
   return {
     ok: !result.timedOut && result.exitCode === 0,

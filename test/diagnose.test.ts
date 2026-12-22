@@ -82,6 +82,70 @@ test("a tail that shows the network is unreachable is diagnosed without the mode
   }
 });
 
+test("an npm ci lockfile mismatch is diagnosed without the model, with the first Missing or Invalid line", async () => {
+  const cases: [string, string][] = [
+    [
+      [
+        "npm error code EUSAGE",
+        "npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.",
+        "npm error Missing: left-pad@1.3.0 from lock file"
+      ].join("\n"),
+      "package-lock.json is out of sync with package.json (npm error Missing: left-pad@1.3.0 from lock file), so `npm ci` refuses to install."
+    ],
+    [
+      [
+        "npm error code EUSAGE",
+        "npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync.",
+        "npm error Invalid: lock file's @types/chai@5.2.3 does not satisfy @types/chai@4.3.20",
+        "npm error Usage:",
+        "npm error npm ci"
+      ].join("\n"),
+      "package-lock.json is out of sync with package.json (npm error Invalid: lock file's @types/chai@5.2.3 does not satisfy @types/chai@4.3.20), so `npm ci` refuses to install."
+    ]
+  ];
+  for (const [tail, cause] of cases) {
+    const { ask, prompts } = fakeAsk(ANSWER);
+    const diagnosis = await diagnose({ ...INPUT, tail }, ask);
+    assert.equal(diagnosis.kind, "lockfile", tail);
+    assert.equal(diagnosis.cause, cause, tail);
+    assert.equal(diagnosis.repairable, true, tail);
+    assert.deepEqual(prompts, [], "the model is never asked");
+  }
+});
+
+test("the npm lockfile detail is trimmed to 120 characters", async () => {
+  const missing = `npm error Missing: ${"left-pad@".repeat(20)} from lock file`;
+  const tail = "`npm ci` can only install packages when your package.json and package-lock.json are in sync\n" + missing;
+  const { ask } = fakeAsk(ANSWER);
+  const diagnosis = await diagnose({ ...INPUT, tail }, ask);
+
+  assert.equal(
+    diagnosis.cause,
+    `package-lock.json is out of sync with package.json (${missing.trim().slice(0, 120)}), so \`npm ci\` refuses to install.`
+  );
+});
+
+test("pnpm's and Yarn's frozen-lockfile refusals are diagnosed without the model too", async () => {
+  const cases: [string, string][] = [
+    [
+      "ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with \"frozen-lockfile\" because pnpm-lock.yaml is not in sync with package.json",
+      "pnpm-lock.yaml is out of sync with package.json, so pnpm's frozen install refuses to run."
+    ],
+    [
+      "YN0028: The lockfile would have been modified by this install, which is explicitly forbidden",
+      "yarn.lock is out of sync with package.json, so Yarn refuses to install because the lockfile would have been modified by this install, which is explicitly forbidden."
+    ]
+  ];
+  for (const [tail, cause] of cases) {
+    const { ask, prompts } = fakeAsk(ANSWER);
+    const diagnosis = await diagnose({ ...INPUT, tail }, ask);
+    assert.equal(diagnosis.kind, "lockfile", tail);
+    assert.equal(diagnosis.cause, cause, tail);
+    assert.equal(diagnosis.repairable, true, tail);
+    assert.deepEqual(prompts, [], "the model is never asked");
+  }
+});
+
 test("a Hardhat stack line that mentions hardhat-network is not a connection failure", async () => {
   const tail = [
     "1) src/chain.test.ts",

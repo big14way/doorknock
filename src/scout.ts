@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { cacheEnv } from "./childenv.ts";
 import { detectManager, findProjects, planSteps, type PackageManager, type PlannedStep } from "./detect.ts";
 import { cloneFresh } from "./github.ts";
 import { redactPaths, type RunLog } from "./log.ts";
@@ -44,6 +45,8 @@ export type RepoCheck = {
   manager: PackageManager | null;
   status: RepoStatus;
   steps: StepReport[];
+  /** True when a step failed because this machine's disk was full: the repository itself was never checked. */
+  diskFull?: true;
 };
 
 /** Everything checkRepo needs for one repository. */
@@ -58,6 +61,10 @@ export type CheckRepoRequest = {
 
 const TAIL_LINES = 60;
 const PASS_THROUGH_KEYS = ["PATH", "HOME", "LANG", "TMPDIR"];
+const DISK_FULL_MARKS = ["ENOSPC", "no space left on device"];
+
+/** The recorded reason when a step failed only because this machine's disk was full. */
+export const DISK_FULL_REASON = "this machine's disk was full";
 
 /**
  * Check one repository: clone it fresh into `<workDir>/<name>`, run the planned
@@ -93,6 +100,7 @@ type CheckContext = {
   repo: string;
   runId: string;
   name: string;
+  workDir: string;
   projectDir: string;
   run: StepRunner;
   log?: RunLog;
@@ -102,6 +110,7 @@ const checkContext = (request: CheckRepoRequest, name: string, projectDir: strin
   repo: request.repo,
   runId: request.runId,
   name,
+  workDir: request.workDir,
   projectDir,
   run: request.run ?? runStep,
   log: request.log
@@ -110,6 +119,7 @@ const checkContext = (request: CheckRepoRequest, name: string, projectDir: strin
 const checkProject = async (ctx: CheckContext): Promise<RepoCheck> => {
   const steps: StepReport[] = [];
   let status: RepoStatus = "works";
+  let diskFull = false;
   for (const step of planSteps(ctx.projectDir)) {
     const { outcome, report } = await runStepOnce(ctx, step);
     if (outcome.missing) {
@@ -117,14 +127,25 @@ const checkProject = async (ctx: CheckContext): Promise<RepoCheck> => {
       break;
     }
     steps.push(report);
-    if (!report.ok) {
-      status = "broken";
-      break;
-    }
+    if (report.ok) continue;
+    diskFull = isDiskFull(outcome.output);
+    status = diskFull ? "tool-missing" : "broken";
+    break;
   }
   if (status === "works" && steps.length === 1) status = "nothing-to-run";
-  return { repo: ctx.repo, projectDir: ctx.projectDir, manager: detectManager(ctx.projectDir), status, steps };
+  return {
+    repo: ctx.repo,
+    projectDir: ctx.projectDir,
+    manager: detectManager(ctx.projectDir),
+    status,
+    steps,
+    ...(diskFull ? { diskFull: true } : {})
+  };
 };
+
+/** True when a step's output says the machine's disk was full: that says nothing about the repository. */
+const isDiskFull = (output: string): boolean =>
+  DISK_FULL_MARKS.some((mark) => output.includes(mark));
 
 const runStepOnce = async (
   ctx: CheckContext,
@@ -148,12 +169,13 @@ const runStepOnce = async (
   };
 };
 
+/** A step runs with the safe environment plus this run's package caches inside the work folder. */
 const stepRequest = (ctx: CheckContext, step: PlannedStep): StepRequest => ({
   command: step.command,
   args: step.args,
   cwd: ctx.projectDir,
   timeoutMs: step.timeoutMs,
-  env: safeEnv()
+  env: { ...safeEnv(), ...cacheEnv(ctx.workDir) }
 });
 
 /** Each step's full output lands in runs/<runId>/repos/<name>/<step>.log, without the home folder. */

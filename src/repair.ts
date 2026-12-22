@@ -1,5 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { cacheEnv } from "./childenv.ts";
 import { findProjects, planSteps, type PlannedStep } from "./detect.ts";
 import { changedFiles, openPullRequest, runCommand, startBranch, type CommandRunner } from "./github.ts";
 import type { DoorknockConfig } from "./config.ts";
@@ -21,6 +22,7 @@ export type TirionRunner = (request: {
   model: string;
   timeoutMs: number;
   providerProfile?: string;
+  workDir?: string;
 }) => Promise<TirionResult>;
 
 /** Verifies a branch from scratch; injectable so tests clone nothing. */
@@ -74,6 +76,7 @@ type RepairContext = {
   git: CommandRunner;
   projectDir: string;
   cloneRoot: string;
+  workDir: string;
   baseSha: string;
   branch: string;
   name: string;
@@ -105,15 +108,17 @@ const openRepair = async (request: RepairRequest): Promise<RepairContext> => {
   const cloneRoot = await git({ command: "git", args: ["rev-parse", "--show-toplevel"], cwd: projectDir });
   const baseSha = await git({ command: "git", args: ["rev-parse", "HEAD"], cwd: cloneRoot });
   const name = repoName(request.check.repo);
+  const workDir = dirname(cloneRoot);
   const ctx: RepairContext = {
     request,
     git,
     projectDir,
     cloneRoot,
+    workDir,
     baseSha,
     branch: `doorknock/${request.runId}`,
     name,
-    verifyDir: join(dirname(cloneRoot), `${name}-verify`),
+    verifyDir: join(workDir, `${name}-verify`),
     broke: failingStep(request.check),
     files: [],
     usage: { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 }
@@ -169,7 +174,8 @@ const runTirionAttempt = async (
     prompt: repairPrompt(ctx, failing, hint),
     model: ctx.request.config.model,
     timeoutMs: TIRION_MS,
-    providerProfile: ctx.request.config.tirionProviderProfile
+    providerProfile: ctx.request.config.tirionProviderProfile,
+    workDir: ctx.workDir
   });
   ctx.usage = addUsage(ctx.usage, result);
   note(ctx, "tirion", `${ctx.request.check.repo} tirion ${result.ok ? "finished" : "failed"}`, tirionEventData(result));
@@ -229,7 +235,7 @@ const verifyFromScratch = (ctx: RepairContext): CheckAgain =>
 const runPlannedSteps = async (ctx: RepairContext, projectDir: string): Promise<Verification> => {
   const steps: StepReport[] = [];
   for (const step of planSteps(projectDir)) {
-    const report = await runPlannedStep(projectDir, step);
+    const report = await runPlannedStep(projectDir, step, ctx.workDir);
     steps.push(report);
     note(ctx, "verify", `${ctx.request.check.repo} step ${step.name} ${report.ok ? "passed" : "failed"}`);
     if (!report.ok) return { ok: false, failedTail: report.tail, steps };
@@ -237,14 +243,15 @@ const runPlannedSteps = async (ctx: RepairContext, projectDir: string): Promise<
   return { ok: true, failedTail: "", steps };
 };
 
-const runPlannedStep = async (projectDir: string, step: PlannedStep): Promise<StepReport> => {
+/** A verification step runs with the safe environment plus this run's package caches inside the work folder. */
+const runPlannedStep = async (projectDir: string, step: PlannedStep, workDir: string): Promise<StepReport> => {
   const startedAt = Date.now();
   const outcome = await runStep({
     command: step.command,
     args: step.args,
     cwd: projectDir,
     timeoutMs: step.timeoutMs,
-    env: safeEnv()
+    env: { ...safeEnv(), ...cacheEnv(workDir) }
   });
   return {
     name: step.name,

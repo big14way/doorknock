@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createOmega, defineWorkflow, inputStep, outputStep, tool, toolStep } from "@future-agi/omega-core";
 import type { AgentWorkflowRunOutput } from "@future-agi/omega-core";
@@ -6,7 +6,7 @@ import type { DoorknockConfig } from "./config.ts";
 import { diagnose, type Ask, type Diagnosis, type DiagnosisKind } from "./diagnose.ts";
 import { openRunLog, type RunLog } from "./log.ts";
 import { repairRepo, type RepairOutcome, type RepairRequest, type RepairResult, type TirionUsage } from "./repair.ts";
-import { checkRepo, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
+import { checkRepo, DISK_FULL_REASON, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
 import { openState, toolJournal } from "./state.ts";
 import type { Target } from "./targets.ts";
 
@@ -158,9 +158,18 @@ export async function runCrew(request: CrewRequest): Promise<CrewResult> {
     workDir: deps.workDir,
     startedAt: Date.now()
   };
-  const run = await app.runWorkflow(crewWorkflow, input, { threadId: threadOf(request), checkpointer });
-  return crewOutput(request.target.repo, run);
+  try {
+    const run = await app.runWorkflow(crewWorkflow, input, { threadId: threadOf(request), checkpointer });
+    return crewOutput(request.target.repo, run);
+  } finally {
+    removeRepoFolder(deps.workDir, request.target.repo);
+  }
 }
+
+/** Once the crew has finished with a repository, whatever the outcome, its folder in the work space is gone. */
+const removeRepoFolder = (workDir: string, repo: string): void => {
+  rmSync(join(workDir, repoName(repo)), { recursive: true, force: true });
+};
 
 const crewDeps = (request: CrewRequest, log: RunLog): CrewDeps => ({
   runId: request.runId,
@@ -184,9 +193,17 @@ const threadOf = (request: CrewRequest): string => {
 
 const crewOutput = (repo: string, run: AgentWorkflowRunOutput): CrewResult => {
   if (run.status !== "succeeded" || typeof run.output !== "object" || run.output === null) {
-    throw new Error(`the crew workflow for ${repo} ended ${run.status}`);
+    throw new Error(crewFailure(repo, run));
   }
   return run.output as CrewResult;
+};
+
+/** Why a crew workflow did not complete: its status, the failing step, and that step's error message. */
+const crewFailure = (repo: string, run: AgentWorkflowRunOutput): string => {
+  const failed = run.steps.findLast((step) => step.status === "failed");
+  const where = failed === undefined ? "" : ` at step ${failed.nodeId}`;
+  const why = failed?.error ?? run.statusReason ?? "no step reported an error";
+  return `the crew workflow for ${repo} ended ${run.status}${where}: ${why}`;
 };
 
 /** Scout: a failure counts as broken only when it happens twice. */
@@ -299,7 +316,7 @@ const crewResult = (input: CrewReportInput, noRepairReason: string | null): Crew
   cause: input.diagnosis?.cause ?? null,
   kind: input.diagnosis?.kind ?? null,
   outcome: input.repair === null ? "no-repair" : input.repair.outcome,
-  reason: input.repair?.reason ?? noRepairReason,
+  reason: input.repair?.reason ?? diskFullReason(input.scout.check) ?? noRepairReason,
   pullRequestUrl: input.repair?.pullRequestUrl ?? null,
   pullRequestNumber: input.repair?.pullRequestNumber ?? null,
   patchPath: input.repair?.patchPath ?? null,
@@ -307,6 +324,27 @@ const crewResult = (input: CrewReportInput, noRepairReason: string | null): Crew
   failedOnce: input.scout.failedOnce,
   seconds: (Date.now() - input.startedAt) / 1_000,
   tirion: input.repair?.tirion ?? NO_USAGE
+});
+
+/** The recorded reason when the check never happened because this machine's disk was full. */
+const diskFullReason = (check: RepoCheck): string | null =>
+  check.diskFull === true ? DISK_FULL_REASON : null;
+
+/** The result written when the crew workflow itself did not complete: the repository could not be checked. */
+export const uncheckedResult = (repo: string, reason: string): CrewResult => ({
+  repo,
+  status: "tool-missing",
+  cause: null,
+  kind: null,
+  outcome: "no-repair",
+  reason,
+  pullRequestUrl: null,
+  pullRequestNumber: null,
+  patchPath: null,
+  gate: null,
+  failedOnce: false,
+  seconds: 0,
+  tirion: NO_USAGE
 });
 
 const OBJECT_SCHEMA = { type: "object" };

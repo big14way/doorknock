@@ -13,19 +13,21 @@ export type RunEvent = {
 /** One repair's Tirion usage, as the "result" events' `tirion` field carries it. */
 type UsageData = { runs: number; inputTokens: number; outputTokens: number; costUsd: number };
 
-const BAD_KINDS = ["error", "restart", "paused"];
+const BAD_KINDS = ["error", "restart", "paused", "stopped", "disk", "watchdog"];
 
 /**
- * Render the morning report from one run's events: the count line first, then
- * Repaired, Stopped working, Went wrong tonight and The bill, in that order.
- * A repository checked more than once counts once, by its latest result. An
- * event the report does not understand is skipped, never thrown on.
+ * Render the morning report from one run's events: the count line first — or,
+ * when the run stopped before the queue was finished, the stopped-early line
+ * with the counts after it — then Repaired, Stopped working, Went wrong tonight
+ * and The bill, in that order. A repository checked more than once counts once,
+ * by its latest result. An event the report does not understand is skipped,
+ * never thrown on.
  */
 export function morningReport(rawEvents: RunEvent[]): string {
   const events = rawEvents.filter(isReadable);
   const results = latestResults(events);
   return [
-    countLine(results),
+    openingLine(events, results),
     section("Repaired", repairedLines(results)),
     section("Stopped working, needs you", stoppedLines(results)),
     section("Went wrong tonight", wentWrongLines(events, results)),
@@ -36,6 +38,33 @@ export function morningReport(rawEvents: RunEvent[]): string {
 /** A well-formed event: strings where strings belong; anything else is skipped. */
 const isReadable = (event: RunEvent): boolean =>
   typeof event.time === "string" && typeof event.kind === "string" && typeof event.message === "string";
+
+/**
+ * The report's first line: the usual counts, or — when the run stopped before
+ * the queue was finished — why it stopped early, with the counts after it.
+ */
+const openingLine = (events: RunEvent[], results: CrewResult[]): string => {
+  const stopped = stoppedEarlyOf(events);
+  return stopped === null ? countLine(results) : stoppedEarlyLine(stopped, results);
+};
+
+/** The "stopped" event of a run that never went on to finish its queue, or null. */
+const stoppedEarlyOf = (events: RunEvent[]): RunEvent | null => {
+  const at = events.findLastIndex((event) => event.kind === "stopped");
+  if (at < 0) return null;
+  return events.slice(at).some((event) => event.kind === "finished") ? null : events[at];
+};
+
+const stoppedEarlyLine = (event: RunEvent, results: CrewResult[]): string => {
+  const counts = event.data as { done?: unknown; total?: unknown } | null | undefined;
+  const done = isNumber(counts?.done) ? counts.done : results.length;
+  const total = isNumber(counts?.total) ? counts.total : results.length;
+  return `Stopped early (${stoppedReason(event.message)}) after ${done} of ${total} repositories: ${countLine(results)}`;
+};
+
+/** "low disk (1.5 GB free)" out of "stopped: low disk (1.5 GB free)". */
+const stoppedReason = (message: string): string =>
+  message.startsWith("stopped: ") ? message.slice("stopped: ".length) : message.replace(/^stopped /, "");
 
 /** The opening count line: how many repositories, by how each one ended. */
 export const countLine = (results: CrewResult[]): string =>
