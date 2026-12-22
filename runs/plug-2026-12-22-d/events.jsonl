@@ -1,0 +1,28 @@
+{"time":"2026-12-22T20:14:59.351Z","kind":"start","message":"night shift starting","data":{"runId":"plug-2026-12-22-d","pullRequests":true,"checksOnly":true}}
+{"time":"2026-12-22T20:14:59.370Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T20:15:10.191Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:15:10.331Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T20:15:10.353Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T20:15:31.576Z","kind":"watchdog","message":"the night process ended (signal SIGKILL); starting it again in 30 seconds","data":null}
+{"time":"2026-12-22T20:16:02.831Z","kind":"restart","message":"picking up at reactpractice2 (0 of 3 done)","data":{"repo":"big14way/reactpractice2","done":0,"total":3}}
+{"time":"2026-12-22T20:16:02.854Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T20:16:06.071Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:16:06.225Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T20:16:06.248Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T20:18:12.017Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:18:12.146Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T20:18:12.167Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T20:18:12.185Z","kind":"result","message":"big14way/reactpractice2 broken, not repaired","data":{"repo":"big14way/reactpractice2","status":"broken","cause":"not diagnosed (checks only)","kind":"checker","outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":192.81,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T20:18:21.568Z","kind":"watchdog","message":"the night process ended (signal SIGKILL); starting it again in 30 seconds","data":null}
+{"time":"2026-12-22T20:18:52.884Z","kind":"restart","message":"picking up at bigjar (1 of 3 done)","data":{"repo":"big14way/bigjar","done":1,"total":3}}
+{"time":"2026-12-22T20:18:52.903Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T20:19:44.879Z","kind":"step","message":"big14way/bigjar install passed","data":{"repo":"big14way/bigjar","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:20:12.722Z","kind":"step","message":"big14way/bigjar build passed","data":{"repo":"big14way/bigjar","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:20:23.118Z","kind":"repo","message":"big14way/bigjar works","data":{"repo":"big14way/bigjar","status":"works"}}
+{"time":"2026-12-22T20:20:23.141Z","kind":"result","message":"big14way/bigjar works","data":{"repo":"big14way/bigjar","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":130.631,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T20:21:00.010Z","kind":"step","message":"big14way/deltaedu install passed","data":{"repo":"big14way/deltaedu","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:21:19.738Z","kind":"step","message":"big14way/deltaedu build passed","data":{"repo":"big14way/deltaedu","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:21:24.989Z","kind":"step","message":"big14way/deltaedu test passed","data":{"repo":"big14way/deltaedu","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T20:21:28.262Z","kind":"repo","message":"big14way/deltaedu works","data":{"repo":"big14way/deltaedu","status":"works"}}
+{"time":"2026-12-22T20:21:28.280Z","kind":"result","message":"big14way/deltaedu works","data":{"repo":"big14way/deltaedu","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":64.871,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T20:21:28.530Z","kind":"finished","message":"finished: 3 repositories knocked on: 2 still work, 1 stopped working, 0 have nothing to run, 0 could not be checked, 0 repaired, 0 refused by SonarQube.","data":null}

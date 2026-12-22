@@ -59,14 +59,14 @@ install failed (1 s)
 big14way/flareshield: stopped working at install: package-lock.json is out of sync with package.json (npm error Invalid: lock file's @types/chai@5.2.3 does not satisfy @types/chai@4.3.20), so `npm ci` refuses to install.
 ```
 
-Any public repository works: `npm run check -- <owner>/<repo>`.
+Any public repository can be checked this way: `npm run check -- <owner>/<repo>`. A repository that uses pnpm, Yarn or Bun needs that tool on the machine; without it the answer is "could not be checked", not "broken".
 
 ### Pull the plug yourself
 
 A checks-only night needs no GitHub login, no Tirion and no model key. It is the same Omega workflow, checkpoints and journal as a full night, without the repairs. Start it under the watchdog:
 
 ```sh
-npm run watch -- --run plug-test --checks-only --only reactpractice2,nimstamp,dex_solustionspeedrun --min-hours 0
+npm run watch -- --run plug-test --checks-only --only reactpractice2,bigjar,deltaedu --min-hours 0
 ```
 
 In a second terminal, kill the night process whenever you like, as often as you like:
@@ -76,7 +76,7 @@ pkill -9 -f "src/night.ts --run plug-test"
 tail -f runs/plug-test/night-shift.log
 ```
 
-After each kill the log shows a `watchdog` line, then about 30 seconds later `restart: picking up at <repo> (<n> of 3 done)`. Finished repositories are not checked again. A check that was cut off half-way starts again from its own fresh clone, because a half-finished install proves nothing; in a full night the same holds for a repair, while the check and the diagnosis before it are not repeated. The whole thing takes about ten minutes. My own run of exactly this, with an empty environment and two kills, is in [`runs/plug-2026-12-22-c`](runs/plug-2026-12-22-c/night-shift.log) (kills in [`operator.log`](runs/plug-2026-12-22-c/operator.log)).
+After each kill the log shows a `watchdog` line, then about 30 seconds later `restart: picking up at <repo> (<n> of 3 done)`. Finished repositories are not checked again. A check that was cut off half-way starts again from its own fresh clone, because a half-finished install proves nothing; in a full night the same holds for a repair, while the check and the diagnosis before it are not repeated. The three repositories need only npm, so Node and git are enough; expect `reactpractice2` broken (it is checked twice, two minutes apart) and the other two working. The whole thing takes six to ten minutes. My own run of exactly this, with an empty environment, only node, npm and git on the PATH, and two kills, is in [`runs/plug-2026-12-22-d`](runs/plug-2026-12-22-d/night-shift.log) (kills in [`operator.log`](runs/plug-2026-12-22-d/operator.log)). An earlier one with other repositories is [`runs/plug-2026-12-22-c`](runs/plug-2026-12-22-c/night-shift.log).
 
 To run a full night yourself you also need the GitHub CLI signed in, Tirion installed with a model provider, and optionally a SonarQube Cloud token:
 
@@ -102,7 +102,7 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 | A pull request opened by Doorknock after both checks | GitHub | https://github.com/big14way/flareshield/pull/1 from [`runs/repairs-2026-12-22`](runs/repairs-2026-12-22/night-shift.log) (a 29-minute run on three repositories the second night had no budget left for): lines `verification passed`, `gate passed`, `pushed`, `pull-request`. [SonarQube's verdict](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_flareshield&pullRequest=repairs-2026-12-22). The earlier one: https://github.com/big14way/raise3personal/pull/1 in the second night's log |
 | Repairs that fail the fresh-clone check are thrown away | Same Mac | Same run: `Localoracle` (lock file fixed, build then failed in the second clone) and `AB` (tests still failed, twice) end `broken, not repaired`; their `verify-*.log` files are in the run folder |
 | Restart after `kill -9` without repeating finished work | Same Mac | [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log) with the kills in [`operator.log`](runs/plug-2026-12-22-b/operator.log): killed 25 seconds into Tirion's repair, the watchdog restarts the night and it goes straight back to the repair (no second install or build check, no second diagnosis); killed again between repositories, it picks up at the next one (`1 of 3 done`) |
-| The same restart with no keys, no GitHub login and no Tirion | Same Mac, environment emptied with `env -i` | [`runs/plug-2026-12-22-c`](runs/plug-2026-12-22-c/night-shift.log): a checks-only night over three repositories, killed during the first repository's check and again after its result; `restart: picking up at reactpractice2 (0 of 3 done)`, then `restart: picking up at nimstamp (1 of 3 done)`, and the night finishes |
+| The same restart with no keys, no GitHub login and no Tirion | Same Mac, environment emptied with `env -i`, only node, npm and git on the PATH | [`runs/plug-2026-12-22-d`](runs/plug-2026-12-22-d/night-shift.log): a checks-only night over three repositories, killed during the first repository's check and again after its result; `restart: picking up at reactpractice2 (0 of 3 done)`, then `restart: picking up at bigjar (1 of 3 done)`, and the night finishes in six and a half minutes. Its report also shows task 15's wording at work |
 | Quality gate passing on this repository's main branch | SonarQube Cloud automatic analysis | https://sonarcloud.io/project/overview?id=big14way_doorknock, 0 open issues |
 | SonarQube issues found and fixed | This repository | The first analysis found 8 open issues; commit [`356543b`](https://github.com/big14way/doorknock/commit/356543b) (Tirion, task 07) fixed seven of them and an earlier commit the eighth. Later tasks carry the rule "keep cognitive complexity low" in their prompts |
 
@@ -118,10 +118,13 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 - Checks run on the author's Mac with a minimal environment and private caches, not in a container. A repository that needs a different operating system or Node version can be called broken when it is not.
 - JavaScript and TypeScript projects (npm, pnpm, Yarn, Bun) get a full check. Other stacks are checked only when a `package.json` script drives them.
 - Repairs are not deterministic: Tirion fixed `reactpractice2` in the first night and in a plug test, and failed on the same repository in the second night. About one attempt in four ends in a kept repair.
-- Both nights ran out of their repair budget early (4 and 6 million input tokens), so most broken repositories were diagnosed but not attempted. The disk on this Mac is nearly full, and the second night had to clear its package cache 24 times.
+- Both nights ran out of their repair budget early (4 and 6 million input tokens), so most broken repositories were diagnosed but not attempted. Once the budget is gone the report gives "the night's Tirion budget was used up" as the reason for every later broken repository, including at least seven in the second night (kinds secret-needed, checker and network) that would never have been sent to Tirion. The log's result lines carry the kind; the report's reason is too coarse there.
+- The first night's first pass over all 118 repositories took about three and a half hours. The rest of its 7 hours 12 minutes are re-check rounds of the broken ones, every 30 minutes, until the minimum hours are up. The second night's first pass, with repairs and a nearly full disk, took the whole 6 hours.
+- The morning reports are kept as the nights wrote them, so the second night's report still lists `raise3personal` under "Repaired" with no warning. The warning is here.
+- `flareshield`'s kept repair came out of a Tirion run that exited with an error (the log line reads `tirion failed`: a network fetch it wanted was denied). Doorknock judges the change, not the exit code: what Tirion had left on the branch was committed, passed the second fresh clone and SonarQube, and became the pull request. The disk on this Mac is nearly full, and the second night had to clear its package cache 24 times.
 - The first attempt at a long run ([`runs/census-2026-12-21`](runs/census-2026-12-21/morning-report.md)) stopped after 44 of 118 repositories because the disk filled. The first night's last re-check round hit a full disk and then a network drop, so its final count line reads "18 stopped working, 20 could not be checked" where its first pass had found 38 broken, and its `reactpractice` patch contains build output next to the real fix. The first pull-the-plug test ([`runs/plug-2026-12-22`](runs/plug-2026-12-22/night-shift.log)) got only one of its two kills in and was stopped by hand. All logs are kept as they happened; the fixes are Tirion tasks 09 to 11.
 - The gate's "send the findings back to Tirion" round has not happened in a real night yet, because no verified repair has been refused by SonarQube. It is covered by tests and by the hand check above.
-- In the recorded checks-only night the report line for a broken repository ends "the diagnosis said it was not repairable overnight", and the second night's report lists 24 separate low-disk lines. Both are fixed in task 15 ("checks only: no repair was attempted", and one folded line); the recorded reports are left as they were written.
+- In the first recorded checks-only night (`plug-2026-12-22-c`) the report line for a broken repository ends "the diagnosis said it was not repairable overnight", and the second night's report lists 24 separate low-disk lines. Both are fixed in task 15 ("checks only: no repair was attempted", and one folded line); the recorded reports are left as they were written.
 - Coverage is not measured by SonarQube here (automatic analysis does not take coverage reports).
 - A repair that needs a secret, a paid service or a product decision is reported, not attempted.
 

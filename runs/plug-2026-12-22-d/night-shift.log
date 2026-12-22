@@ -1,0 +1,28 @@
+2026-12-22T20:14:59Z  start  night shift starting
+2026-12-22T20:14:59Z  preflight  preflight: git ok, checks only (no repairs, no model)
+2026-12-22T20:15:10Z  step  big14way/reactpractice2 install passed
+2026-12-22T20:15:10Z  step  big14way/reactpractice2 build failed
+2026-12-22T20:15:10Z  repo  big14way/reactpractice2 broken
+2026-12-22T20:15:31Z  watchdog  the night process ended (signal SIGKILL); starting it again in 30 seconds
+2026-12-22T20:16:02Z  restart  picking up at reactpractice2 (0 of 3 done)
+2026-12-22T20:16:02Z  preflight  preflight: git ok, checks only (no repairs, no model)
+2026-12-22T20:16:06Z  step  big14way/reactpractice2 install passed
+2026-12-22T20:16:06Z  step  big14way/reactpractice2 build failed
+2026-12-22T20:16:06Z  repo  big14way/reactpractice2 broken
+2026-12-22T20:18:12Z  step  big14way/reactpractice2 install passed
+2026-12-22T20:18:12Z  step  big14way/reactpractice2 build failed
+2026-12-22T20:18:12Z  repo  big14way/reactpractice2 broken
+2026-12-22T20:18:12Z  result  big14way/reactpractice2 broken, not repaired
+2026-12-22T20:18:21Z  watchdog  the night process ended (signal SIGKILL); starting it again in 30 seconds
+2026-12-22T20:18:52Z  restart  picking up at bigjar (1 of 3 done)
+2026-12-22T20:18:52Z  preflight  preflight: git ok, checks only (no repairs, no model)
+2026-12-22T20:19:44Z  step  big14way/bigjar install passed
+2026-12-22T20:20:12Z  step  big14way/bigjar build passed
+2026-12-22T20:20:23Z  repo  big14way/bigjar works
+2026-12-22T20:20:23Z  result  big14way/bigjar works
+2026-12-22T20:21:00Z  step  big14way/deltaedu install passed
+2026-12-22T20:21:19Z  step  big14way/deltaedu build passed
+2026-12-22T20:21:24Z  step  big14way/deltaedu test passed
+2026-12-22T20:21:28Z  repo  big14way/deltaedu works
+2026-12-22T20:21:28Z  result  big14way/deltaedu works
+2026-12-22T20:21:28Z  finished  finished: 3 repositories knocked on: 2 still work, 1 stopped working, 0 have nothing to run, 0 could not be checked, 0 repaired, 0 refused by SonarQube.
