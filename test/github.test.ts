@@ -90,11 +90,19 @@ test("startBranch creates and switches to the branch", async () => {
 });
 
 test("changedFiles lists the changed files, new names for renames", async () => {
-  const { run } = fakeRunner(["M  src/a.ts\nR  src/old.ts -> src/new.ts\n?? dev.log"]);
+  const { run, seen } = fakeRunner(["M  src/a.ts\0R  src/new.ts\0src/old.ts\0?? dev.log\0"]);
   assert.deepEqual(await changedFiles({ dir: ".work/name" }, run), ["src/a.ts", "src/new.ts", "dev.log"]);
+  assert.deepEqual(seen, [
+    { command: "git", args: ["status", "--porcelain", "-z"], cwd: ".work/name" }
+  ], "the NUL-separated format keeps every record's leading status space");
 
   const empty = fakeRunner([""]);
   assert.deepEqual(await changedFiles({ dir: ".work/name" }, empty.run), []);
+});
+
+test("changedFiles keeps the first file's whole path when it is modified but not staged", async () => {
+  const { run } = fakeRunner(["M src/lib/pinta.ts\0?? dev.log\0"]);
+  assert.deepEqual(await changedFiles({ dir: ".work/name" }, run), ["src/lib/pinta.ts", "dev.log"]);
 });
 
 test("commitAndPush adds, commits, pushes and returns the commit id", async () => {

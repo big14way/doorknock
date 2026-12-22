@@ -188,6 +188,24 @@ test("Stopped working lists each broken repository with the cause and why it was
   ));
 });
 
+test("a repository whose attempts all failed verification reads as a fresh-clone check failure", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/verify broken", result("owner/verify", {
+      status: "broken",
+      cause: "the tests fail on the newest Node",
+      kind: "code",
+      outcome: "not-repaired",
+      reason: "the repair did not pass the fresh-clone check (test failed)"
+    }))
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.includes(
+    "- owner/verify: the tests fail on the newest Node — the repair did not pass the fresh-clone check (test failed)"
+  ), "the fresh-clone failure is its own why, not wrapped in 'the repair did not finish'");
+});
+
 test("Went wrong lists every pause, restart and error with its time, and the repositories that failed once", () => {
   const report = morningReport(NIGHT);
 

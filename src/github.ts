@@ -67,19 +67,45 @@ export async function startBranch(
   await run({ command: "git", args: ["checkout", "-B", request.branch], cwd: request.dir });
 }
 
-/** The files changed in the working tree of `dir`. */
+/** The files changed in the working tree of `dir`, new names for renames. */
 export async function changedFiles(
   request: { dir: string },
   run: CommandRunner = runCommand
 ): Promise<string[]> {
-  const status = await run({ command: "git", args: ["status", "--porcelain"], cwd: request.dir });
-  return status === "" ? [] : status.split(/\r?\n/).map(fileName);
+  const status = await run({ command: "git", args: ["status", "--porcelain", "-z"], cwd: request.dir });
+  return filesOf(status);
 }
 
-const fileName = (line: string): string => {
-  const path = line.slice(3);
-  return path.split(" -> ").at(-1) ?? path;
+/** The changed files: each record's path, with a rename's old path skipped. */
+const filesOf = (status: string): string[] => {
+  const files: string[] = [];
+  let oldPathNext = false;
+  for (const record of recordsOf(status)) {
+    if (oldPathNext) {
+      oldPathNext = false;
+      continue;
+    }
+    files.push(pathOf(record));
+    oldPathNext = isRenamed(record);
+  }
+  return files;
 };
+
+/** The NUL-separated records of `git status --porcelain -z`, empty ones dropped. */
+const recordsOf = (status: string): string[] => status.split("\0").filter((record) => record !== "");
+
+/** True for a record whose status letters show a rename: the record after it is the old path. */
+const isRenamed = (record: string): boolean =>
+  record.charAt(0) === "R" || record.charAt(1) === "R";
+
+/**
+ * The path in one porcelain record. A record reads "XY PATH", but the command
+ * runner trims the output, so a first record whose index status is a space can
+ * lose that space and arrive as "Y PATH": the path starts after the space that
+ * follows the status letters, whichever of the two wrote them.
+ */
+const pathOf = (record: string): string =>
+  record.charAt(2) === " " ? record.slice(3) : record.slice(2);
 
 /**
  * Commit every change in `dir` and push `branch`; returns the commit id. The

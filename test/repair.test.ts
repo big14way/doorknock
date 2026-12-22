@@ -64,6 +64,19 @@ const okVerification = (): Verification => ({
   ]
 });
 
+/** A verification that stopped at the test step. */
+const failedVerification = (): Verification => ({
+  ok: false,
+  failedTail: "SyntaxError: Cannot use 'await' outside a function",
+  steps: [],
+  failed: {
+    name: "test",
+    exitCode: 1,
+    head: "node:internal/modules/cjs/loader:1145",
+    tail: "SyntaxError: Cannot use 'await' outside a function"
+  }
+});
+
 const fakeTirion = (results: TirionResult[]): {
   run: TirionRunner;
   prompts: string[];
@@ -155,9 +168,10 @@ const gitResponses = (work: string, id: string): [RegExp, string][] => [
   [/^git rev-parse HEAD$/, "abc123"],
   [/^git branch --show-current$/, "main"],
   [new RegExp(`^git checkout -B doorknock/${id}$`), ""],
-  [/^git status --porcelain$/, "M  src/a.ts"],
+  [/^git status --porcelain -z$/, "M  src/a.ts\0"],
   [/^git add --all$/, ""],
   [/^git diff --name-only --diff-filter=A abc123 HEAD$/, ""],
+  [/^git diff --name-only abc123 HEAD$/, ""],
   [/^git commit -m /, "[doorknock-run 1a2b3c4]"],
   [new RegExp(`^git push -u origin doorknock/${id}$`), ""],
   [/^gh pr list/, "[]"],
@@ -364,13 +378,96 @@ test("a failed verification gets a second attempt with the new failing tail", as
   }
 });
 
+test("a failed verification leaves its step output in a verify log, and the reason names the step", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [failedVerification(), failedVerification()]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "not-repaired");
+    assert.equal(result.attempts, 2);
+    assert.equal(result.reason, "the repair did not pass the fresh-clone check (test failed)");
+
+    for (const attempt of [1, 2]) {
+      const log = readFileSync(join("runs", id, "repos", "name", `verify-${attempt}.log`), "utf8");
+      assert.ok(log.includes("node:internal/modules/cjs/loader:1145"), `attempt ${attempt}: the head`);
+      assert.ok(log.includes("SyntaxError: Cannot use 'await' outside a function"), `attempt ${attempt}: the tail`);
+    }
+    const failed = kit.logged.events.filter((event) => event.kind === "verify");
+    assert.deepEqual(failed.map((event) => event.data), [
+      { step: "test", exitCode: 1 },
+      { step: "test", exitCode: 1 }
+    ], "each failed verification's event carries the step and its exit code");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a change that edits package manager settings fails the attempt, and the next brief asks to undo it", async () => {
+  const id = runId();
+  const settings = ["infra/.yarnrc.yml", ""];
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification()],
+    gitOverrides: [[/^git diff --name-only abc123 HEAD$/, (): string => settings.shift() ?? ""]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2, "the first attempt is rejected, the second verifies");
+    assert.ok(
+      kit.tirion.prompts[0].includes("Do not add or change package manager settings files."),
+      "the prompt forbids touching package manager settings"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes("the change edited package manager settings (infra/.yarnrc.yml)"),
+      "the next brief says what was edited, at any depth"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes("Undo that change"),
+      "the next brief asks Tirion to undo it"
+    );
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the clean second attempt is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a follow-up round that edits package manager settings is refused", async () => {
+  const id = runId();
+  const settings = ["", ".pnpmfile.cjs"];
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification()],
+    gateResults: [refusedGate(), refusedGate()],
+    gitOverrides: [[/^git diff --name-only abc123 HEAD$/, (): string => settings.shift() ?? ""]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "refused");
+    assert.equal(result.reason, "the change edited package manager settings (.pnpmfile.cjs)");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
 test("an attempt that changes no file fails, and nothing is committed or pushed", async () => {
   const id = runId();
   const kit = repairKit({
     runId: id,
     tirionResults: [okTirion(), okTirion()],
     verifications: [],
-    gitOverrides: [[/^git status --porcelain$/, ""]]
+    gitOverrides: [[/^git status --porcelain -z$/, ""]]
   });
   try {
     const result = await repairRepo(kit.request);

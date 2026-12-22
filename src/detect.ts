@@ -30,6 +30,8 @@ const MANAGERS: readonly string[] = ["pnpm", "yarn", "bun", "npm"];
 const INSTALL_MS = 8 * 60_000;
 const BUILD_MS = 5 * 60_000;
 const TEST_MS = 5 * 60_000;
+const YARN_V1_LOCK = "# yarn lockfile v1";
+const CLASSIC_YARN = ["--yes", "yarn@1.22.22"];
 
 /**
  * The folders to check in `dir`: the folder itself when it holds the
@@ -98,26 +100,46 @@ const managerFromDeps = (pkg: PackageJson | null): PackageManager | null => {
  */
 export function planSteps(projectDir: string): PlannedStep[] {
   const manager = detectManager(projectDir);
-  const steps: PlannedStep[] = [installStep(manager, projectDir)];
+  const classicYarn = manager === "yarn" && usesClassicYarn(projectDir);
+  const steps: PlannedStep[] = [installStep(manager, projectDir, classicYarn)];
   const scripts = readPackageJson(projectDir)?.scripts ?? {};
-  if (scripts.build !== undefined) steps.push(scriptStep(manager, "build", BUILD_MS));
-  if (scripts.test !== undefined) steps.push(scriptStep(manager, "test", TEST_MS));
+  if (scripts.build !== undefined) steps.push(scriptStep(manager, "build", BUILD_MS, classicYarn));
+  if (scripts.test !== undefined) steps.push(scriptStep(manager, "test", TEST_MS, classicYarn));
   return steps;
 }
 
-const installStep = (manager: PackageManager, projectDir: string): PlannedStep => ({
-  name: "install",
-  command: manager,
-  args: installArgs(manager, projectDir),
-  timeoutMs: INSTALL_MS
-});
+const installStep = (manager: PackageManager, projectDir: string, classicYarn: boolean): PlannedStep =>
+  classicYarn
+    ? npxYarnStep("install", ["install", "--frozen-lockfile"], INSTALL_MS)
+    : { name: "install", command: manager, args: installArgs(manager, projectDir), timeoutMs: INSTALL_MS };
 
-const scriptStep = (manager: PackageManager, name: string, timeoutMs: number): PlannedStep => ({
+const scriptStep = (manager: PackageManager, name: string, timeoutMs: number, classicYarn: boolean): PlannedStep =>
+  classicYarn
+    ? npxYarnStep(name, ["run", name], timeoutMs)
+    : { name, command: manager, args: ["run", name], timeoutMs };
+
+/** One classic-Yarn step: `npx --yes yarn@1.22.22 <args>`. */
+const npxYarnStep = (name: string, args: string[], timeoutMs: number): PlannedStep => ({
   name,
-  command: manager,
-  args: ["run", name],
+  command: "npx",
+  args: [...CLASSIC_YARN, ...args],
   timeoutMs
 });
+
+/**
+ * True for a project whose yarn.lock is version 1 and whose package.json does
+ * not pin a package manager. This machine's `yarn` is Yarn 4, which refuses a
+ * version 1 lock file (YN0028), so every step for such a project runs classic
+ * Yarn through npx instead.
+ */
+const usesClassicYarn = (projectDir: string): boolean =>
+  readPackageJson(projectDir)?.packageManager === undefined
+  && existsSync(join(projectDir, "yarn.lock"))
+  && lockStartsWithV1(projectDir);
+
+/** True when the project's yarn.lock opens with the version 1 comment. */
+const lockStartsWithV1 = (projectDir: string): boolean =>
+  readFileSync(join(projectDir, "yarn.lock"), "utf8").startsWith(YARN_V1_LOCK);
 
 const installArgs = (manager: PackageManager, projectDir: string): string[] => {
   switch (manager) {

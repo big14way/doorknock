@@ -5,6 +5,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { detectManager, findProjects, planSteps } from "../src/detect.ts";
 
+/** A yarn.lock whose content we choose, written into `dir`. */
+const withYarnLock = (dir: string, firstLine: string): string => {
+  writeFileSync(join(dir, "yarn.lock"), firstLine);
+  return dir;
+};
+
 const INSTALL_MS = 480_000;
 const BUILD_MS = 300_000;
 const TEST_MS = 300_000;
@@ -168,6 +174,50 @@ test("planSteps runs npm ci with a lock file and npm install without one", () =>
   } finally {
     rmSync(locked, { recursive: true, force: true });
     rmSync(unlocked, { recursive: true, force: true });
+  }
+});
+
+test("planSteps runs every step of a version 1 yarn.lock through classic Yarn on npx", () => {
+  const root = withYarnLock(
+    makeProject(freshDir(), { scripts: { build: "tsc", test: "node --test" } }),
+    "# yarn lockfile v1\n"
+  );
+  try {
+    assert.deepEqual(planSteps(root), [
+      { name: "install", command: "npx", args: ["--yes", "yarn@1.22.22", "install", "--frozen-lockfile"], timeoutMs: INSTALL_MS },
+      { name: "build", command: "npx", args: ["--yes", "yarn@1.22.22", "run", "build"], timeoutMs: BUILD_MS },
+      { name: "test", command: "npx", args: ["--yes", "yarn@1.22.22", "run", "test"], timeoutMs: TEST_MS }
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("planSteps keeps today's yarn commands for a newer lock file", () => {
+  const root = withYarnLock(
+    makeProject(freshDir(), { scripts: { test: "node --test" } }),
+    "# This file is generated - see https://yarnpkg.com\n"
+  );
+  try {
+    assert.deepEqual(planSteps(root), [
+      { name: "install", command: "yarn", args: ["install", "--frozen-lockfile"], timeoutMs: INSTALL_MS },
+      { name: "test", command: "yarn", args: ["run", "test"], timeoutMs: TEST_MS }
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("planSteps keeps today's yarn commands for a version 1 lock with a packageManager field", () => {
+  const root = withYarnLock(
+    makeProject(freshDir(), { packageManager: "yarn@4.0.0" }),
+    "# yarn lockfile v1\n"
+  );
+  try {
+    assert.deepEqual(planSteps(root)[0],
+      { name: "install", command: "yarn", args: ["install", "--frozen-lockfile"], timeoutMs: INSTALL_MS });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
 

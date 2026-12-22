@@ -16,6 +16,7 @@ const FAILING_TAIL_LINES = 15;
 const SOURCE_ONLY_LINE =
   "Commit only source changes. Never commit build output or installed packages (build/, dist/, out/, .next/, coverage/, node_modules/).";
 const GENERATED_SEGMENTS = ["build", "dist", "out", ".next", "coverage", "node_modules"];
+const MANAGER_SETTINGS_FILES = [".npmrc", ".yarnrc", ".yarnrc.yml", ".pnpmfile.cjs"];
 
 /** Runs Tirion headlessly; injectable so tests never start the real CLI. */
 export type TirionRunner = (request: {
@@ -32,8 +33,17 @@ export type TirionRunner = (request: {
 /** Verifies a branch from scratch; injectable so tests clone nothing. */
 export type CheckAgain = (request: { dir: string; branch: string }) => Promise<Verification>;
 
+/** The step a verification stopped at, when one did. */
+export type FailedStep = { name: string; exitCode: number; head: string; tail: string };
+
 /** What a from-scratch verification found: every step's report and the first failure's tail. */
-export type Verification = { ok: boolean; failedTail: string; steps: StepReport[] };
+export type Verification = {
+  ok: boolean;
+  failedTail: string;
+  steps: StepReport[];
+  /** The step the verification stopped at, when one did. */
+  failed?: FailedStep;
+};
 
 /** Everything repairRepo needs for one broken, repairable repository. */
 export type RepairRequest = {
@@ -159,6 +169,8 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
   let failing = ctx.broke;
   let hint = "";
   let attempts = 0;
+  let verifyFailed = 0;
+  let failedStep = "";
   while (attempts < ctx.request.config.maxRepairAttempts) {
     attempts += 1;
     const attempt = await runTirionFor(ctx, repairPrompt(ctx, failing, hint));
@@ -179,13 +191,26 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
       hint = generatedHint(generated);
       continue;
     }
-    const verification = await verifyChange(ctx);
+    const settings = await changedManagerSettings(ctx);
+    if (settings.length > 0) {
+      hint = settingsHint(settings);
+      continue;
+    }
+    const verification = await verifyChange(ctx, attempts);
     if (verification.ok) return finishRepair(ctx, verification, attempts);
+    verifyFailed += 1;
+    failedStep = verification.failed?.name ?? failedStep;
     failing = { ...failing, tail: verification.failedTail };
     hint = "The previous change did not pass verification from a fresh clone.";
   }
-  return repairResult(ctx, "not-repaired", attempts, { reason: "no attempt produced a verified repair" });
+  return repairResult(ctx, "not-repaired", attempts, { reason: endReason(attempts, verifyFailed, failedStep) });
 };
+
+/** Why the night gave up: every attempt failed the fresh-clone check, or no attempt verified. */
+const endReason = (attempts: number, verifyFailed: number, failedStep: string): string =>
+  verifyFailed === attempts && failedStep !== ""
+    ? `the repair did not pass the fresh-clone check (${failedStep} failed)`
+    : "no attempt produced a verified repair";
 
 type Attempt = { result: TirionResult; files: string[] };
 
@@ -234,6 +259,7 @@ const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): st
     ...(hint === "" ? [] : [hint]),
     "Make the smallest change that makes install, build and test pass from a fresh clone.",
     "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
+    "Do not add or change package manager settings files.",
     SOURCE_ONLY_LINE,
     "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
@@ -251,12 +277,33 @@ const commitChange = async (ctx: RepairContext): Promise<void> => {
   note(ctx, "commit", `${ctx.request.check.repo} committed on ${ctx.branch}`);
 };
 
-/** Verify the committed branch from scratch. */
-const verifyChange = async (ctx: RepairContext): Promise<Verification> => {
+/** Verify the committed branch from scratch, recording why when it fails. */
+const verifyChange = async (ctx: RepairContext, attempt: number): Promise<Verification> => {
   const checkAgain = ctx.request.checkAgain ?? verifyFromScratch(ctx);
   const verification = await checkAgain({ dir: ctx.verifyDir, branch: ctx.branch });
-  note(ctx, "verify", `${ctx.request.check.repo} verification ${verification.ok ? "passed" : "failed"}`);
+  note(
+    ctx,
+    "verify",
+    `${ctx.request.check.repo} verification ${verification.ok ? "passed" : "failed"}`,
+    verifyEventData(verification)
+  );
+  if (!verification.ok) writeVerifyLog(ctx, attempt, verification);
   return verification;
+};
+
+/** What a failed verification's event carries: the step it stopped at and its exit code. */
+const verifyEventData = (verification: Verification): Record<string, unknown> | undefined =>
+  verification.ok || verification.failed === undefined
+    ? undefined
+    : { step: verification.failed.name, exitCode: verification.failed.exitCode };
+
+/** A failed verification's step output lands in runs/<runId>/repos/<name>/verify-<attempt>.log. */
+const writeVerifyLog = (ctx: RepairContext, attempt: number, verification: Verification): void => {
+  const failed = verification.failed;
+  if (failed === undefined) return;
+  const file = join("runs", ctx.request.runId, "repos", ctx.name, `verify-${attempt}.log`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${redactPaths(failed.head)}\n...\n${redactPaths(failed.tail)}\n`);
 };
 
 /**
@@ -275,6 +322,32 @@ const addedGeneratedFiles = async (ctx: RepairContext): Promise<string[]> => {
 /** True for a path with a segment that names build output or installed packages. */
 const isGeneratedPath = (path: string): boolean =>
   path !== "" && path.split("/").some((segment) => GENERATED_SEGMENTS.includes(segment));
+
+/**
+ * The branch's changes that add or edit a package manager settings file —
+ * .npmrc, .yarnrc, .yarnrc.yml or .pnpmfile.cjs, at any depth — which a repair
+ * must never loosen.
+ */
+const changedManagerSettings = async (ctx: RepairContext): Promise<string[]> => {
+  const listed = await ctx.git({
+    command: "git",
+    args: ["diff", "--name-only", ctx.baseSha, "HEAD"],
+    cwd: ctx.cloneRoot
+  });
+  return listed.split(/\r?\n/).filter(isManagerSettingsPath);
+};
+
+/** True for a path whose file name is a package manager settings file. */
+const isManagerSettingsPath = (path: string): boolean =>
+  path !== "" && MANAGER_SETTINGS_FILES.includes(path.split("/").pop() ?? "");
+
+/** Why an attempt that touched package manager settings failed. */
+const settingsReason = (paths: string[]): string =>
+  `the change edited package manager settings (${paths.slice(0, 3).join(", ")})`;
+
+/** The next attempt's brief after package manager settings were touched. */
+const settingsHint = (paths: string[]): string =>
+  `The previous attempt failed: ${settingsReason(paths)}. Undo that change and leave every package manager settings file as it was.`;
 
 /** Why an attempt that committed generated files failed. */
 const generatedReason = (paths: string[]): string =>
@@ -300,10 +373,18 @@ const runPlannedSteps = async (ctx: RepairContext, projectDir: string): Promise<
     const report = await runPlannedStep(projectDir, step, ctx.workDir);
     steps.push(report);
     note(ctx, "verify", `${ctx.request.check.repo} step ${step.name} ${report.ok ? "passed" : "failed"}`);
-    if (!report.ok) return { ok: false, failedTail: report.tail, steps };
+    if (!report.ok) return { ok: false, failedTail: report.tail, steps, failed: failedStepOf(report) };
   }
   return { ok: true, failedTail: "", steps };
 };
+
+/** The step a verification stopped at, as its report carries it. */
+const failedStepOf = (report: StepReport): FailedStep => ({
+  name: report.name,
+  exitCode: report.exitCode,
+  head: report.head,
+  tail: report.tail
+});
 
 /** A verification step runs with the safe environment plus this run's package caches inside the work folder. */
 const runPlannedStep = async (projectDir: string, step: PlannedStep, workDir: string): Promise<StepReport> => {
@@ -389,7 +470,11 @@ const retryAfterGate = async (
   if (generated.length > 0) {
     return refusedResult(ctx, gate, patchPath, attempts + 1, generatedReason(generated));
   }
-  const verification = await verifyChange(ctx);
+  const settings = await changedManagerSettings(ctx);
+  if (settings.length > 0) {
+    return refusedResult(ctx, gate, patchPath, attempts + 1, settingsReason(settings));
+  }
+  const verification = await verifyChange(ctx, attempts + 1);
   if (!verification.ok) {
     return refusedResult(
       ctx,

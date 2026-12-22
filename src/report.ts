@@ -15,6 +15,8 @@ export type RunEvent = {
 type UsageData = { runs: number; inputTokens: number; outputTokens: number; costUsd: number };
 
 const BAD_KINDS = ["error", "restart", "paused", "stopped", "disk", "watchdog"];
+/** The reason a repair records when every attempt failed the fresh-clone verification. */
+const FRESH_CLONE_CHECK = "the repair did not pass the fresh-clone check";
 
 /**
  * Render the morning report from one run's events: the count line first — or,
@@ -212,11 +214,18 @@ const stoppedLines = (results: CrewResult[]): string[] =>
 const whyNotRepaired = (result: CrewResult): string => {
   if (result.reason === "setup") return "not repaired: Tirion was not set up";
   if (result.reason === BUDGET_USED_UP) return `not repaired: ${BUDGET_USED_UP}`;
-  if (result.outcome === "not-repaired") {
-    return `the repair did not finish (${result.reason ?? "no reason recorded"})`;
-  }
+  if (result.outcome === "not-repaired") return unfinishedWhy(result.reason);
   return "the diagnosis said it was not repairable overnight";
 };
+
+/**
+ * The why of a repair that never finished: a fresh-clone failure is its own
+ * why, every other unfinished repair wraps the reason it recorded.
+ */
+const unfinishedWhy = (reason: string | null): string =>
+  reason !== null && reason.startsWith(FRESH_CLONE_CHECK)
+    ? reason
+    : `the repair did not finish (${reason ?? "no reason recorded"})`;
 
 const wentWrongLines = (events: RunEvent[], results: CrewResult[]): string[] => [
   ...events
