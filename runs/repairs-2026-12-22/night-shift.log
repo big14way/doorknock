@@ -1,0 +1,50 @@
+2026-12-22T19:23:22Z  start  night shift starting
+2026-12-22T19:23:29Z  preflight  preflight: gh auth ok, tirion ready
+2026-12-22T19:23:46Z  step  big14way/Localoracle install failed
+2026-12-22T19:23:46Z  repo  big14way/Localoracle broken
+2026-12-22T19:25:52Z  step  big14way/Localoracle install failed
+2026-12-22T19:25:52Z  repo  big14way/Localoracle broken
+2026-12-22T19:25:52Z  branch  big14way/Localoracle starting doorknock/repairs-2026-12-22
+2026-12-22T19:27:49Z  tirion  big14way/Localoracle tirion failed
+2026-12-22T19:31:04Z  tirion  big14way/Localoracle tirion finished
+2026-12-22T19:31:04Z  commit  big14way/Localoracle committed on doorknock/repairs-2026-12-22
+2026-12-22T19:32:44Z  verify  big14way/Localoracle step install passed
+2026-12-22T19:33:18Z  verify  big14way/Localoracle step build failed
+2026-12-22T19:33:18Z  verify  big14way/Localoracle verification failed
+2026-12-22T19:33:31Z  heartbeat  heartbeat: still working on big14way/Localoracle
+2026-12-22T19:33:31Z  result  big14way/Localoracle broken, not repaired
+2026-12-22T19:35:11Z  step  big14way/AB install passed
+2026-12-22T19:35:12Z  step  big14way/AB test failed
+2026-12-22T19:35:15Z  repo  big14way/AB broken
+2026-12-22T19:37:38Z  step  big14way/AB install passed
+2026-12-22T19:37:42Z  step  big14way/AB test failed
+2026-12-22T19:37:44Z  repo  big14way/AB broken
+2026-12-22T19:37:48Z  branch  big14way/AB starting doorknock/repairs-2026-12-22
+2026-12-22T19:39:04Z  tirion  big14way/AB tirion finished
+2026-12-22T19:39:05Z  commit  big14way/AB committed on doorknock/repairs-2026-12-22
+2026-12-22T19:40:09Z  verify  big14way/AB step install passed
+2026-12-22T19:40:11Z  verify  big14way/AB step test failed
+2026-12-22T19:40:11Z  verify  big14way/AB verification failed
+2026-12-22T19:42:47Z  tirion  big14way/AB tirion finished
+2026-12-22T19:42:47Z  commit  big14way/AB committed on doorknock/repairs-2026-12-22
+2026-12-22T19:43:03Z  verify  big14way/AB step install passed
+2026-12-22T19:43:05Z  verify  big14way/AB step test failed
+2026-12-22T19:43:05Z  verify  big14way/AB verification failed
+2026-12-22T19:43:09Z  result  big14way/AB broken, not repaired
+2026-12-22T19:43:11Z  disk  low disk (4.0 GB free): cleared this run's package caches
+2026-12-22T19:43:23Z  step  big14way/flareshield install failed
+2026-12-22T19:43:23Z  repo  big14way/flareshield broken
+2026-12-22T19:45:36Z  step  big14way/flareshield install failed
+2026-12-22T19:45:36Z  repo  big14way/flareshield broken
+2026-12-22T19:45:36Z  branch  big14way/flareshield starting doorknock/repairs-2026-12-22
+2026-12-22T19:49:20Z  tirion  big14way/flareshield tirion failed
+2026-12-22T19:49:21Z  commit  big14way/flareshield committed on doorknock/repairs-2026-12-22
+2026-12-22T19:50:01Z  verify  big14way/flareshield step install passed
+2026-12-22T19:50:18Z  verify  big14way/flareshield step test passed
+2026-12-22T19:50:18Z  verify  big14way/flareshield verification passed
+2026-12-22T19:50:18Z  patch  big14way/flareshield patch written to runs/repairs-2026-12-22/repos/flareshield/fix.patch
+2026-12-22T19:52:13Z  gate  big14way/flareshield gate passed
+2026-12-22T19:52:20Z  push  big14way/flareshield pushed doorknock/repairs-2026-12-22
+2026-12-22T19:52:27Z  pull-request  big14way/flareshield https://github.com/big14way/flareshield/pull/1
+2026-12-22T19:52:29Z  result  big14way/flareshield broken, repaired
+2026-12-22T19:52:29Z  finished  finished: 3 repositories knocked on: 0 still work, 3 stopped working, 0 have nothing to run, 0 could not be checked, 1 repaired, 0 refused by SonarQube.

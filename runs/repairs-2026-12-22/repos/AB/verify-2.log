@@ -1,0 +1,81 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> afribridge@1.0.0 test
+> jest --config jest.config.js
+
+  console.log
+    [BotHandler] Processing message from: whatsapp:+254700000001 Body: hello
+
+      at BotHandler.log [as handleMessage] (backend/botHandler.js:42:13)
+
+  console.log
+    [SessionStore] No session found for whatsapp:+254700000001
+
+      at SessionStore.log (backend/utils/sessionStore.js:20:13)
+
+  console.log
+    [BotHandler] Current state: WELCOME
+
+      at BotHandler.log [as handleMessage] (backend/botHandler.js:48:13)
+
+...
+
+      at Object.equal (tests/integration.test.js:451:30)
+
+  ● Message Parser Unit Tests › should return null for invalid format
+
+    assert.strictEqual(received, expected)
+
+    Expected value to strictly be equal to:
+      undefined
+    Received:
+      {"error": "Invalid format. Use: \"Send 1000 KES to +254712345678\"", "valid": false}
+
+    Message:
+      expected { valid: false, …(1) } to be null
+
+    Difference:
+
+      Comparing two different types of values. Expected undefined but received object.
+
+    [0m [90m 462 |[39m   it([32m'should return null for invalid format'[39m[33m,[39m () [33m=>[39m {
+     [90m 463 |[39m     [36mconst[39m result [33m=[39m parseRemittanceMessage([32m'invalid message'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 464 |[39m     expect(result)[33m.[39mto[33m.[39mbe[33m.[39m[36mnull[39m[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 465 |[39m   })[33m;[39m
+     [90m 466 |[39m
+     [90m 467 |[39m   it([32m'should generate unique transaction refs'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (tests/integration.test.js:464:25)
+
+  ● Message Parser Unit Tests › should generate unique transaction refs
+
+    assert.strictEqual(received, expected)
+
+    Expected value to strictly be equal to:
+      undefined
+    Received:
+      "AFRIB-1797968585539-v1fzcewjc"
+
+    Message:
+      expected 'AFRIB-1797968585539-v1fzcewjc' to match /^ABR-\d+-[A-Z0-9]{6}$/
+
+    Difference:
+
+      Comparing two different types of values. Expected undefined but received string.
+
+    [0m [90m 470 |[39m     
+     [90m 471 |[39m     expect(ref1)[33m.[39mto[33m.[39mnot[33m.[39mequal(ref2)[33m;[39m
+    [31m[1m>[22m[39m[90m 472 |[39m     expect(ref1)[33m.[39mto[33m.[39mmatch([35m/^ABR-\d+-[A-Z0-9]{6}$/[39m)[33m;[39m
+     [90m     |[39m                     [31m[1m^[22m[39m
+     [90m 473 |[39m   })[33m;[39m
+     [90m 474 |[39m })[33m;[39m
+     [90m 475 |[39m[0m
+
+      at Object.match (tests/integration.test.js:472:21)
+
+Test Suites: 2 failed, 2 total
+Tests:       41 failed, 6 passed, 47 total
+Snapshots:   0 total
+Time:        0.608 s, estimated 1 s
+Ran all test suites.

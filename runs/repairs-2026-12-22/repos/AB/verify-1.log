@@ -1,0 +1,81 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> afribridge@1.0.0 test
+> jest --config jest.config.js
+
+  console.log
+    [BotHandler] Processing message from: whatsapp:+254700000001 Body: hello
+
+      at BotHandler.log [as handleMessage] (backend/botHandler.js:42:13)
+
+  console.log
+    [BotHandler] Processing message from: whatsapp:+254700000002 Body: help
+
+      at BotHandler.log [as handleMessage] (backend/botHandler.js:42:13)
+
+  console.log
+    [BotHandler] Processing message from: whatsapp:+254700000003 Body: send
+
+      at BotHandler.log [as handleMessage] (backend/botHandler.js:42:13)
+
+...
+     [90m 17 |[39m       console[33m.[39mlog([32m`[SessionStore] Retrieved session for ${phone}`[39m)[33m;[39m
+     [90m 18 |[39m       [36mreturn[39m session[33m;[39m[0m
+
+      at SessionStore.get (backend/utils/sessionStore.js:15:35)
+      at BotHandler.get [as handleMessage] (backend/botHandler.js:44:34)
+      at Object.handleMessage (tests/bot.test.js:191:24)
+
+  ● WhatsApp Bot State Machine Tests › Cancel Command › should cancel transaction at any state
+
+    TypeError: this.sessions.get is not a function
+
+    [0m [90m 13 |[39m
+     [90m 14 |[39m   [36mget[39m(phone) {
+    [31m[1m>[22m[39m[90m 15 |[39m     [36mconst[39m session [33m=[39m [36mthis[39m[33m.[39msessions[33m.[39m[36mget[39m(phone)[33m;[39m
+     [90m    |[39m                                   [31m[1m^[22m[39m
+     [90m 16 |[39m     [36mif[39m (session) {
+     [90m 17 |[39m       console[33m.[39mlog([32m`[SessionStore] Retrieved session for ${phone}`[39m)[33m;[39m
+     [90m 18 |[39m       [36mreturn[39m session[33m;[39m[0m
+
+      at SessionStore.get (backend/utils/sessionStore.js:15:35)
+      at BotHandler.get [as handleMessage] (backend/botHandler.js:44:34)
+      at Object.handleMessage (tests/bot.test.js:202:24)
+
+  ● WhatsApp Bot State Machine Tests › Unknown Commands › should handle unknown commands gracefully
+
+    TypeError: this.sessions.get is not a function
+
+    [0m [90m 13 |[39m
+     [90m 14 |[39m   [36mget[39m(phone) {
+    [31m[1m>[22m[39m[90m 15 |[39m     [36mconst[39m session [33m=[39m [36mthis[39m[33m.[39msessions[33m.[39m[36mget[39m(phone)[33m;[39m
+     [90m    |[39m                                   [31m[1m^[22m[39m
+     [90m 16 |[39m     [36mif[39m (session) {
+     [90m 17 |[39m       console[33m.[39mlog([32m`[SessionStore] Retrieved session for ${phone}`[39m)[33m;[39m
+     [90m 18 |[39m       [36mreturn[39m session[33m;[39m[0m
+
+      at SessionStore.get (backend/utils/sessionStore.js:15:35)
+      at BotHandler.get [as handleMessage] (backend/botHandler.js:44:34)
+      at Object.handleMessage (tests/bot.test.js:219:24)
+
+  ● WhatsApp Bot State Machine Tests › Multi-user Isolation › should maintain separate sessions for different users
+
+    TypeError: this.sessions.get is not a function
+
+    [0m [90m 13 |[39m
+     [90m 14 |[39m   [36mget[39m(phone) {
+    [31m[1m>[22m[39m[90m 15 |[39m     [36mconst[39m session [33m=[39m [36mthis[39m[33m.[39msessions[33m.[39m[36mget[39m(phone)[33m;[39m
+     [90m    |[39m                                   [31m[1m^[22m[39m
+     [90m 16 |[39m     [36mif[39m (session) {
+     [90m 17 |[39m       console[33m.[39mlog([32m`[SessionStore] Retrieved session for ${phone}`[39m)[33m;[39m
+     [90m 18 |[39m       [36mreturn[39m session[33m;[39m[0m
+
+      at SessionStore.get (backend/utils/sessionStore.js:15:35)
+      at BotHandler.get [as handleMessage] (backend/botHandler.js:44:34)
+      at Object.handleMessage (tests/bot.test.js:231:24)
+
+Test Suites: 2 failed, 2 total
+Tests:       46 failed, 1 passed, 47 total
+Snapshots:   0 total
+Time:        0.585 s
+Ran all test suites.

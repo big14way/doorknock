@@ -1,0 +1,81 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> localoracle@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * ~/Developer/doorknock-run/.work/Localoracle-verify/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.5.6
+
+...
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> localoracle@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * ~/Developer/doorknock-run/.work/Localoracle-verify/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.5.6
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 25.6s
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/Localoracle-verify/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/wagmi/dist/esm/exports/connectors.js
+./config/wagmi.ts
+./app/providers/Web3Provider.tsx
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/Localoracle-verify/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/wagmi/dist/esm/exports/connectors.js
+./config/wagmi.ts
+./app/providers/Web3Provider.tsx
+
+   Linting and checking validity of types ...
+Failed to compile.
+
+./app/providers/Web3Provider.tsx:29:3
+Type error: Type '({ blockExplorers: { readonly default: { readonly name: "Celo Alfajores Explorer"; readonly url: "https://celo-alfajores.blockscout.com"; readonly apiUrl: "https://celo-alfajores.blockscout.com/api"; }; }; ... 13 more ...; serializers: { ...; }; } | { ...; })[]' is not assignable to type '[AppKitNetwork, ...AppKitNetwork[]]'.
+  Source provides no match for required element at position 0 in target.
+
+[0m [90m 27 |[39m createAppKit({
+ [90m 28 |[39m   adapters[33m:[39m [wagmiAdapter][33m,[39m
+[31m[1m>[22m[39m[90m 29 |[39m   networks[33m,[39m
+ [90m    |[39m   [31m[1m^[22m[39m
+ [90m 30 |[39m   projectId[33m,[39m
+ [90m 31 |[39m   metadata[33m,[39m
+ [90m 32 |[39m   features[33m:[39m {[0m
+Next.js build worker exited with code: 1 and signal: null
