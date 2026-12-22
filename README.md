@@ -4,7 +4,7 @@ Doorknock is a night shift for the repositories you or your team own: every nigh
 
 - Demo video (2:50): https://youtu.be/h6gZ-9BJk90 shows Tirion building it, a real night, a repair becoming a pull request, pull the plug and the morning report. What is said and shown, line by line: [`docs/video/NARRATION.md`](docs/video/NARRATION.md).
 - Two unattended nights over all 118 repositories, every line timestamped: [`runs/night-2026-12-22`](runs/night-2026-12-22/night-shift.log) (7 h 12 min, patches only) and [`runs/night-2026-12-22-b`](runs/night-2026-12-22-b/night-shift.log) (6 h 4 min, pull requests on), with their morning reports ([first](runs/night-2026-12-22/morning-report.md), [second](runs/night-2026-12-22-b/morning-report.md)).
-- A pull request Doorknock opened by itself: https://github.com/big14way/flareshield/pull/1 (three lines of a lock file, after a second fresh clone and SonarQube passed). The first one it ever opened, https://github.com/big14way/raise3personal/pull/1, should not be merged; "Not done / limits" says why.
+- A pull request Doorknock opened by itself: https://github.com/big14way/flareshield/pull/1 (three lines of a lock file, after a second fresh clone and SonarQube passed). I read it and merged it by hand on 22 December at 23:03 UTC; Doorknock never merges. The first one it ever opened, https://github.com/big14way/raise3personal/pull/1, I closed without merging; "Not done / limits" says why.
 - Pull the plug: [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log), killed twice with `kill -9`, once in the middle of a repair. You can do it yourself in ten minutes with no keys: see "Pull the plug yourself".
 - SonarQube Cloud, this repository: https://sonarcloud.io/project/overview?id=big14way_doorknock (quality gate passed, 0 open issues).
 
@@ -17,7 +17,7 @@ I have 118 public repositories. Most were hackathon builds that worked on the da
 - **It runs the code, it does not read about it.** Each repository is cloned into an empty folder and goes through install, build and test with its own package manager. Each run keeps its own package caches, so nothing already on the machine can make a broken repository pass. A failure counts only if it happens twice, two minutes apart.
 - **Tirion writes every repair, and a repair is not done until three things agree**: the failing command passes, a second fresh clone of the repaired branch passes every step, and SonarQube's quality gate passes on the change. Repairs that commit build output, loosen package manager settings or weaken the tests are thrown away. If the gate refuses, the findings go back to Tirion once; if it still refuses, nothing is pushed.
 - **It is not a dependency bot or a CI fixer.** Dependabot and Renovate propose version bumps, and CI-fix agents react to a pipeline that just went red. Doorknock is for the repositories that have no pipeline running and nobody looking: it finds out by itself that they stopped working, and proves a repair on a clean copy before anyone is asked to read it.
-- **Most repairs are thrown away, and the report says so.** Of 15 repairs Tirion attempted over two nights and one short run, 4 survived the checks, and only the last of those is one I would merge. The morning report lists the rejected ones, what went wrong during the night, and what the night cost in tokens and dollars per repair.
+- **Most repairs are thrown away, and the report says so.** Of 15 repairs Tirion attempted over two nights and one short run, 4 survived the checks, and only the last of those is one I would merge (and did, by hand). The morning report lists the rejected ones, what went wrong during the night, and what the night cost in tokens and dollars per repair.
 
 ## How a night goes
 
@@ -49,14 +49,22 @@ git clone https://github.com/big14way/doorknock && cd doorknock
 npm ci
 npm test          # 206 tests, about 7 seconds, no network
 npm run typecheck
-npm run check -- big14way/flareshield
+npm run check -- big14way/minter
 ```
 
 The last command knocks on one repository the way the Scout does: a fresh clone into a temporary folder, then install, build and test. For that repository it prints
 
 ```
-install failed (1 s)
-big14way/flareshield: stopped working at install: package-lock.json is out of sync with package.json (npm error Invalid: lock file's @types/chai@5.2.3 does not satisfy @types/chai@4.3.20), so `npm ci` refuses to install.
+install failed (3 s)
+big14way/minter: stopped working at install: package-lock.json is out of sync with package.json (npm error Missing: fastestsmallesttextencoderdecoder@1.0.22 from lock file), so `npm ci` refuses to install.
+```
+
+`big14way/flareshield` printed the same kind of line (`lock file's @types/chai@5.2.3 does not satisfy @types/chai@4.3.20`) until the repair Doorknock proposed was merged. Checked the same way after the merge, it prints
+
+```
+install passed (34 s)
+test passed (12 s)
+big14way/flareshield: works
 ```
 
 Any public repository can be checked this way: `npm run check -- <owner>/<repo>`. A repository that uses pnpm, Yarn or Bun needs that tool on the machine; without it the answer is "could not be checked", not "broken".
@@ -108,8 +116,8 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 
 **Not done / limits**
 
-- **Of the four repairs that were kept, only the last is clean.** `flareshield` (repair run) is three lines of a lock file. `reactpractice2` (first night) adds the missing dependency but also adds `--passWithNoTests` to the test script, which makes a repository with no tests pass by flag. `reactpractice` (first night) carries build output next to its real fix. `raise3personal` is the next point. Each of these became a rule afterwards: build output (task 10), package manager settings (task 12), weakened tests (task 15). Those rules were added after the runs that showed the problem, so they are covered by tests, not yet by a night.
-- **The first pull request, on `raise3personal`, should not be merged as it stands.** Its real fix is small (the build no longer throws when an environment variable is missing), but Tirion also added a `.yarnrc.yml` that switches off two of Yarn's safety checks and rewrote the lock file for Yarn 4, and the repository's own Vercel preview then failed. The body also lists `rc/lib/pinta.ts` for `src/lib/pinta.ts`. Tirion tasks 12 and 13 stop all three from happening again: such a change is now refused, a Yarn 1 lock file is installed with Yarn 1, and the file list is read correctly.
+- **Of the four repairs that were kept, only the last is clean.** `flareshield` (repair run) is three lines of a lock file; it is the only one that was merged, by hand, and the repository passes the check again since. `reactpractice2` (first night) adds the missing dependency but also adds `--passWithNoTests` to the test script, which makes a repository with no tests pass by flag. `reactpractice` (first night) carries build output next to its real fix. `raise3personal` is the next point. Each of these became a rule afterwards: build output (task 10), package manager settings (task 12), weakened tests (task 15). Those rules were added after the runs that showed the problem, so they are covered by tests, not yet by a night.
+- **The first pull request, on `raise3personal`, was not fit to merge, and I closed it unmerged.** Its real fix is small (the build no longer throws when an environment variable is missing), but Tirion also added a `.yarnrc.yml` that switches off two of Yarn's safety checks and rewrote the lock file for Yarn 4, and the repository's own Vercel preview then failed. The body also lists `rc/lib/pinta.ts` for `src/lib/pinta.ts`. Tirion tasks 12 and 13 stop all three from happening again: such a change is now refused, a Yarn 1 lock file is installed with Yarn 1, and the file list is read correctly.
 - **Two or three "broken" results in each night were the checker's fault**: repositories with a Yarn 1 lock file (`raise3personal`, `securedT`, `cicleusdc`) were installed with the machine's Yarn 4. Fixed in tasks 12 and 13, after the runs.
 - **On SonarQube Cloud's free plan the web page of a pull-request analysis made by the scanner says "Not analyzed"**, although the verdict and the measures are in the public API. So the links above go to the API, and newer runs print both links. Run records under `runs/` are excluded from this repository's own analysis (they are logs, and the three issues SonarQube found in them were in my test scripts).
 - `flareshield`'s own Vercel deployment fails on the pull request. It was already failing on its main branch in December 2025, so the repair did not cause it, and Doorknock does not look at it. That pull request's "What broke" block also shows npm's usage help where the telling line should be (fixed in task 15, after it was opened).
