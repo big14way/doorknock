@@ -1,0 +1,70 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> web@0.1.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in ~/Developer/doorknock-run because it is outside the current Git repository (~/Developer/doorknock-run/.work/wireproof).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 1042ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.8s
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/23) ...
+  Generating static pages using 10 workers (5/23) 
+  Generating static pages using 10 workers (11/23) 
+  Generating static pages using 10 workers (17/23) 
+✓ Generating static pages using 10 workers (23/23) in 295ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/egress
+├ ƒ /api/health
+├ ƒ /api/jobs
+├ ƒ /api/jobs/[id]/agent
+├ ƒ /api/jobs/[id]/agent/confirm
+├ ƒ /api/jobs/[id]/media/[mid]
+├ ƒ /api/panel
+├ ƒ /api/read
+├ ƒ /api/relay
+├ ƒ /api/render
+├ ƒ /api/unlock
+├ ƒ /api/wallmap
+├ ○ /jobs
+├   /jobs/[id]
+│ └ ◐ /jobs/[id]
+├   /jobs/[id]/circuits/[cid]
+│ └ ◐ /jobs/[id]/circuits/[cid]
+├   /jobs/[id]/console
+│ └ ◐ /jobs/[id]/console
+├   /jobs/[id]/copilot
+│ └ ◐ /jobs/[id]/copilot
+├   /jobs/[id]/report
+│ └ ◐ /jobs/[id]/report
+├   /jobs/[id]/walls
+│ └ ◐ /jobs/[id]/walls
+├ ○ /jobs/new
+├ ○ /panel
+└ ○ /unlock
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

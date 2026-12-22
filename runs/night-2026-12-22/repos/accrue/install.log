@@ -1,0 +1,78 @@
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +821
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 821, reused 47, downloaded 11, added 58
+ WARN  Tarball download average speed 31 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 34, added 85
+Progress: resolved 821, reused 47, downloaded 50, added 102
+ WARN  Tarball download average speed 11 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@internationalized/string/-/string-3.2.10.tgz (GET)
+ WARN  Tarball download average speed 10 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-19.2.5.tgz (GET)
+ WARN  Tarball download average speed 9 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/@privy-io/api-base/-/api-base-1.10.0.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 88, added 138
+Progress: resolved 821, reused 47, downloaded 137, added 189
+ WARN  Tarball download average speed 18 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/picomatch/-/picomatch-2.3.2.tgz (GET)
+ WARN  Tarball download average speed 17 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@walletconnect/keyvaluestorage/-/keyvaluestorage-1.1.1.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 166, added 217
+Progress: resolved 821, reused 47, downloaded 199, added 254
+Progress: resolved 821, reused 47, downloaded 230, added 284
+Progress: resolved 821, reused 47, downloaded 257, added 308
+Progress: resolved 821, reused 47, downloaded 300, added 356
+Progress: resolved 821, reused 47, downloaded 330, added 386
+Progress: resolved 821, reused 47, downloaded 363, added 418
+Progress: resolved 821, reused 47, downloaded 401, added 457
+ WARN  Tarball download average speed 14 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 424, added 481
+ WARN  Tarball download average speed 9 KiB/s (size 108 KiB) is below 50 KiB/s: https://registry.npmjs.org/@stripe/stripe-js/-/stripe-js-9.13.0.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 448, added 499
+Progress: resolved 821, reused 47, downloaded 473, added 519
+Progress: resolved 821, reused 47, downloaded 492, added 523
+Progress: resolved 821, reused 47, downloaded 510, added 563
+Progress: resolved 821, reused 47, downloaded 563, added 624
+ WARN  Tarball download average speed 17 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/@metamask/utils/-/utils-5.0.2.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 648, added 708
+Progress: resolved 821, reused 47, downloaded 691, added 753
+Progress: resolved 821, reused 47, downloaded 722, added 784
+Progress: resolved 821, reused 47, downloaded 735, added 798
+ WARN  Tarball download average speed 48 KiB/s (size 150 KiB) is below 50 KiB/s: https://registry.npmjs.org/tsx/-/tsx-4.21.0.tgz (GET)
+Progress: resolved 821, reused 47, downloaded 742, added 805
+Progress: resolved 821, reused 47, downloaded 746, added 810
+Progress: resolved 821, reused 47, downloaded 748, added 812
+Progress: resolved 821, reused 47, downloaded 749, added 812
+Progress: resolved 821, reused 47, downloaded 750, added 812
+Progress: resolved 821, reused 47, downloaded 750, added 813
+Progress: resolved 821, reused 47, downloaded 753, added 816
+Progress: resolved 821, reused 47, downloaded 753, added 817
+Progress: resolved 821, reused 47, downloaded 754, added 818
+Progress: resolved 821, reused 47, downloaded 755, added 818
+Progress: resolved 821, reused 47, downloaded 756, added 820
+Progress: resolved 821, reused 47, downloaded 757, added 820
+Progress: resolved 821, reused 47, downloaded 757, added 821
+Progress: resolved 821, reused 47, downloaded 757, added 821, done
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/mcp.js'
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.9, bufferutil@4.1.0,              │
+│   esbuild@0.27.7, esbuild@0.28.2, keccak@3.0.4, utf-8-validate@5.0.10.       │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 46.6s using pnpm v10.33.0

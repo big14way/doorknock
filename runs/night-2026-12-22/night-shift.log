@@ -1,0 +1,961 @@
+2026-12-22T04:10:30Z  start  night shift starting
+2026-12-22T04:10:37Z  preflight  preflight: gh auth ok, tirion ready
+2026-12-22T04:10:41Z  repo  big14way/DataTrained-practiced-project nothing-to-run
+2026-12-22T04:10:41Z  result  big14way/DataTrained-practiced-project nothing-to-run
+2026-12-22T04:10:43Z  repo  big14way/weird nothing-to-run
+2026-12-22T04:10:43Z  result  big14way/weird nothing-to-run
+2026-12-22T04:10:46Z  repo  big14way/weird-task nothing-to-run
+2026-12-22T04:10:46Z  result  big14way/weird-task nothing-to-run
+2026-12-22T04:10:54Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T04:10:54Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T04:10:54Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T04:12:58Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T04:12:58Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T04:12:58Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T04:13:00Z  branch  big14way/JSXReactPractice1 starting doorknock/night-2026-12-22
+2026-12-22T04:14:21Z  tirion  big14way/JSXReactPractice1 tirion finished
+2026-12-22T04:14:21Z  commit  big14way/JSXReactPractice1 committed on doorknock/night-2026-12-22
+2026-12-22T04:15:40Z  verify  big14way/JSXReactPractice1 step install failed
+2026-12-22T04:15:40Z  verify  big14way/JSXReactPractice1 verification failed
+2026-12-22T04:18:15Z  tirion  big14way/JSXReactPractice1 tirion failed
+2026-12-22T04:18:15Z  result  big14way/JSXReactPractice1 broken
+2026-12-22T04:18:20Z  step  big14way/reactpractice2 install passed
+2026-12-22T04:18:20Z  step  big14way/reactpractice2 build failed
+2026-12-22T04:18:20Z  repo  big14way/reactpractice2 broken
+2026-12-22T04:20:25Z  step  big14way/reactpractice2 install passed
+2026-12-22T04:20:25Z  step  big14way/reactpractice2 build failed
+2026-12-22T04:20:25Z  repo  big14way/reactpractice2 broken
+2026-12-22T04:20:26Z  branch  big14way/reactpractice2 starting doorknock/night-2026-12-22
+2026-12-22T04:23:35Z  tirion  big14way/reactpractice2 tirion failed
+2026-12-22T04:23:35Z  commit  big14way/reactpractice2 committed on doorknock/night-2026-12-22
+2026-12-22T04:25:01Z  verify  big14way/reactpractice2 step install passed
+2026-12-22T04:25:04Z  verify  big14way/reactpractice2 step build passed
+2026-12-22T04:25:04Z  verify  big14way/reactpractice2 step test passed
+2026-12-22T04:25:04Z  verify  big14way/reactpractice2 verification passed
+2026-12-22T04:25:04Z  patch  big14way/reactpractice2 patch written to runs/night-2026-12-22/repos/reactpractice2/fix.patch
+2026-12-22T04:25:56Z  gate  big14way/reactpractice2 gate passed
+2026-12-22T04:25:59Z  result  big14way/reactpractice2 broken
+2026-12-22T04:27:01Z  step  big14way/reactpractice install passed
+2026-12-22T04:27:03Z  step  big14way/reactpractice build failed
+2026-12-22T04:27:07Z  repo  big14way/reactpractice broken
+2026-12-22T04:29:54Z  step  big14way/reactpractice install passed
+2026-12-22T04:29:56Z  step  big14way/reactpractice build failed
+2026-12-22T04:29:59Z  repo  big14way/reactpractice broken
+2026-12-22T04:30:02Z  branch  big14way/reactpractice starting doorknock/night-2026-12-22
+2026-12-22T04:31:11Z  tirion  big14way/reactpractice tirion finished
+2026-12-22T04:31:11Z  commit  big14way/reactpractice committed on doorknock/night-2026-12-22
+2026-12-22T04:31:17Z  verify  big14way/reactpractice step install passed
+2026-12-22T04:31:20Z  verify  big14way/reactpractice step build passed
+2026-12-22T04:31:20Z  verify  big14way/reactpractice step test failed
+2026-12-22T04:31:20Z  verify  big14way/reactpractice verification failed
+2026-12-22T04:32:19Z  tirion  big14way/reactpractice tirion finished
+2026-12-22T04:32:19Z  commit  big14way/reactpractice committed on doorknock/night-2026-12-22
+2026-12-22T04:32:28Z  verify  big14way/reactpractice step install passed
+2026-12-22T04:32:31Z  verify  big14way/reactpractice step build passed
+2026-12-22T04:32:31Z  verify  big14way/reactpractice step test passed
+2026-12-22T04:32:31Z  verify  big14way/reactpractice verification passed
+2026-12-22T04:32:31Z  patch  big14way/reactpractice patch written to runs/night-2026-12-22/repos/reactpractice/fix.patch
+2026-12-22T04:33:24Z  gate  big14way/reactpractice gate passed
+2026-12-22T04:33:30Z  result  big14way/reactpractice broken
+2026-12-22T04:33:33Z  repo  big14way/selfdestest nothing-to-run
+2026-12-22T04:33:33Z  result  big14way/selfdestest nothing-to-run
+2026-12-22T04:33:49Z  step  big14way/Nftstellar install passed
+2026-12-22T04:33:49Z  repo  big14way/Nftstellar nothing-to-run
+2026-12-22T04:33:49Z  result  big14way/Nftstellar nothing-to-run
+2026-12-22T04:35:12Z  step  big14way/dex_solustionspeedrun install passed
+2026-12-22T04:35:21Z  step  big14way/dex_solustionspeedrun test passed
+2026-12-22T04:35:32Z  repo  big14way/dex_solustionspeedrun works
+2026-12-22T04:35:32Z  result  big14way/dex_solustionspeedrun works
+2026-12-22T04:35:42Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T04:35:42Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T04:37:47Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T04:37:47Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T04:37:49Z  branch  big14way/deFAI_sentinel starting doorknock/night-2026-12-22
+2026-12-22T04:39:00Z  tirion  big14way/deFAI_sentinel tirion finished
+2026-12-22T04:39:00Z  commit  big14way/deFAI_sentinel committed on doorknock/night-2026-12-22
+2026-12-22T04:39:32Z  verify  big14way/deFAI_sentinel step install failed
+2026-12-22T04:39:32Z  verify  big14way/deFAI_sentinel verification failed
+2026-12-22T04:41:17Z  tirion  big14way/deFAI_sentinel tirion finished
+2026-12-22T04:41:17Z  result  big14way/deFAI_sentinel broken
+2026-12-22T04:41:52Z  step  big14way/omahwhatsapp install passed
+2026-12-22T04:41:54Z  step  big14way/omahwhatsapp build passed
+2026-12-22T04:41:54Z  repo  big14way/omahwhatsapp works
+2026-12-22T04:41:54Z  result  big14way/omahwhatsapp works
+2026-12-22T04:41:58Z  step  big14way/cairo-counter install failed
+2026-12-22T04:41:58Z  repo  big14way/cairo-counter broken
+2026-12-22T04:44:04Z  step  big14way/cairo-counter install failed
+2026-12-22T04:44:04Z  repo  big14way/cairo-counter broken
+2026-12-22T04:44:07Z  branch  big14way/cairo-counter starting doorknock/night-2026-12-22
+2026-12-22T04:44:49Z  tirion  big14way/cairo-counter tirion finished
+2026-12-22T04:44:49Z  commit  big14way/cairo-counter committed on doorknock/night-2026-12-22
+2026-12-22T04:46:26Z  verify  big14way/cairo-counter step install failed
+2026-12-22T04:46:26Z  verify  big14way/cairo-counter verification failed
+2026-12-22T04:49:18Z  tirion  big14way/cairo-counter tirion finished
+2026-12-22T04:49:18Z  commit  big14way/cairo-counter committed on doorknock/night-2026-12-22
+2026-12-22T04:50:12Z  verify  big14way/cairo-counter step install passed
+2026-12-22T04:50:13Z  verify  big14way/cairo-counter step test failed
+2026-12-22T04:50:13Z  verify  big14way/cairo-counter verification failed
+2026-12-22T04:50:19Z  result  big14way/cairo-counter broken
+2026-12-22T04:50:19Z  budget  the night's Tirion budget is used up: 4332560 of 4000000 input tokens; checks go on, repairs stop
+2026-12-22T04:50:21Z  repo  big14way/onchain2048 nothing-to-run
+2026-12-22T04:50:21Z  result  big14way/onchain2048 nothing-to-run
+2026-12-22T04:50:27Z  step  big14way/stackstats install failed
+2026-12-22T04:50:27Z  repo  big14way/stackstats broken
+2026-12-22T04:52:32Z  step  big14way/stackstats install failed
+2026-12-22T04:52:32Z  repo  big14way/stackstats broken
+2026-12-22T04:52:34Z  result  big14way/stackstats broken
+2026-12-22T04:52:37Z  repo  big14way/rewardtracker- nothing-to-run
+2026-12-22T04:52:37Z  result  big14way/rewardtracker- nothing-to-run
+2026-12-22T04:52:59Z  step  big14way/raise3personal install failed
+2026-12-22T04:52:59Z  repo  big14way/raise3personal broken
+2026-12-22T04:55:04Z  step  big14way/raise3personal install failed
+2026-12-22T04:55:04Z  repo  big14way/raise3personal broken
+2026-12-22T04:55:04Z  result  big14way/raise3personal broken
+2026-12-22T04:55:07Z  repo  big14way/blendgauard-ai nothing-to-run
+2026-12-22T04:55:07Z  result  big14way/blendgauard-ai nothing-to-run
+2026-12-22T04:55:24Z  step  big14way/cicleusdc install failed
+2026-12-22T04:55:24Z  repo  big14way/cicleusdc broken
+2026-12-22T04:57:31Z  step  big14way/cicleusdc install failed
+2026-12-22T04:57:31Z  repo  big14way/cicleusdc broken
+2026-12-22T04:57:31Z  result  big14way/cicleusdc broken
+2026-12-22T04:57:56Z  step  big14way/Tipmeme install passed
+2026-12-22T04:58:12Z  step  big14way/Tipmeme build passed
+2026-12-22T04:58:15Z  repo  big14way/Tipmeme works
+2026-12-22T04:58:15Z  result  big14way/Tipmeme works
+2026-12-22T04:58:17Z  repo  big14way/Rwa nothing-to-run
+2026-12-22T04:58:17Z  result  big14way/Rwa nothing-to-run
+2026-12-22T04:59:04Z  step  big14way/soltrivia install passed
+2026-12-22T04:59:18Z  step  big14way/soltrivia build passed
+2026-12-22T04:59:28Z  repo  big14way/soltrivia works
+2026-12-22T04:59:28Z  result  big14way/soltrivia works
+2026-12-22T04:59:48Z  step  big14way/VeriLuxe install passed
+2026-12-22T04:59:59Z  step  big14way/VeriLuxe build failed
+2026-12-22T05:00:01Z  repo  big14way/VeriLuxe broken
+2026-12-22T05:02:09Z  step  big14way/VeriLuxe install passed
+2026-12-22T05:02:19Z  step  big14way/VeriLuxe build failed
+2026-12-22T05:02:21Z  repo  big14way/VeriLuxe broken
+2026-12-22T05:02:23Z  result  big14way/VeriLuxe broken
+2026-12-22T05:02:26Z  repo  big14way/todorust nothing-to-run
+2026-12-22T05:02:26Z  result  big14way/todorust nothing-to-run
+2026-12-22T05:03:05Z  step  big14way/event install passed
+2026-12-22T05:03:21Z  step  big14way/event build passed
+2026-12-22T05:03:31Z  repo  big14way/event works
+2026-12-22T05:03:31Z  result  big14way/event works
+2026-12-22T05:06:25Z  step  big14way/OmniShield- install passed
+2026-12-22T05:06:33Z  step  big14way/OmniShield- test passed
+2026-12-22T05:06:42Z  repo  big14way/OmniShield- works
+2026-12-22T05:06:42Z  result  big14way/OmniShield- works
+2026-12-22T05:07:13Z  step  big14way/guestbook install passed
+2026-12-22T05:07:25Z  step  big14way/guestbook build failed
+2026-12-22T05:07:37Z  repo  big14way/guestbook broken
+2026-12-22T05:09:58Z  step  big14way/guestbook install passed
+2026-12-22T05:10:09Z  step  big14way/guestbook build failed
+2026-12-22T05:10:21Z  repo  big14way/guestbook broken
+2026-12-22T05:10:23Z  result  big14way/guestbook broken
+2026-12-22T05:10:42Z  step  big14way/Localoracle install failed
+2026-12-22T05:10:42Z  repo  big14way/Localoracle broken
+2026-12-22T05:12:47Z  step  big14way/Localoracle install failed
+2026-12-22T05:12:47Z  repo  big14way/Localoracle broken
+2026-12-22T05:12:49Z  result  big14way/Localoracle broken
+2026-12-22T05:13:24Z  step  big14way/earnx_f install passed
+2026-12-22T05:13:57Z  step  big14way/earnx_f build failed
+2026-12-22T05:14:23Z  repo  big14way/earnx_f broken
+2026-12-22T05:16:51Z  step  big14way/earnx_f install passed
+2026-12-22T05:17:23Z  step  big14way/earnx_f build failed
+2026-12-22T05:17:50Z  repo  big14way/earnx_f broken
+2026-12-22T05:17:52Z  result  big14way/earnx_f broken
+2026-12-22T05:18:30Z  step  big14way/avax install failed
+2026-12-22T05:18:30Z  repo  big14way/avax broken
+2026-12-22T05:20:35Z  step  big14way/avax install failed
+2026-12-22T05:20:35Z  repo  big14way/avax broken
+2026-12-22T05:20:38Z  result  big14way/avax broken
+2026-12-22T05:20:42Z  step  big14way/africaproof install failed
+2026-12-22T05:20:42Z  repo  big14way/africaproof broken
+2026-12-22T05:22:47Z  step  big14way/africaproof install failed
+2026-12-22T05:22:47Z  repo  big14way/africaproof broken
+2026-12-22T05:22:48Z  result  big14way/africaproof broken
+2026-12-22T05:24:13Z  step  big14way/AB install passed
+2026-12-22T05:24:14Z  step  big14way/AB test failed
+2026-12-22T05:24:17Z  repo  big14way/AB broken
+2026-12-22T05:26:32Z  step  big14way/AB install passed
+2026-12-22T05:26:33Z  step  big14way/AB test failed
+2026-12-22T05:26:36Z  repo  big14way/AB broken
+2026-12-22T05:26:38Z  result  big14way/AB broken
+2026-12-22T05:27:03Z  step  big14way/bubbywo install passed
+2026-12-22T05:27:33Z  step  big14way/bubbywo build passed
+2026-12-22T05:27:44Z  repo  big14way/bubbywo works
+2026-12-22T05:27:44Z  result  big14way/bubbywo works
+2026-12-22T05:28:04Z  step  big14way/nftdrop install passed
+2026-12-22T05:28:29Z  step  big14way/nftdrop build failed
+2026-12-22T05:28:41Z  repo  big14way/nftdrop broken
+2026-12-22T05:31:01Z  step  big14way/nftdrop install passed
+2026-12-22T05:31:26Z  step  big14way/nftdrop build failed
+2026-12-22T05:31:38Z  repo  big14way/nftdrop broken
+2026-12-22T05:31:39Z  result  big14way/nftdrop broken
+2026-12-22T05:32:06Z  step  big14way/bigjar install passed
+2026-12-22T05:32:20Z  step  big14way/bigjar build passed
+2026-12-22T05:32:32Z  repo  big14way/bigjar works
+2026-12-22T05:32:32Z  result  big14way/bigjar works
+2026-12-22T05:33:19Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T05:33:29Z  step  big14way/orbitlaunch-forge build passed
+2026-12-22T05:33:30Z  step  big14way/orbitlaunch-forge test failed
+2026-12-22T05:33:39Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T05:35:50Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T05:35:54Z  step  big14way/orbitlaunch-forge build failed
+2026-12-22T05:36:02Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T05:36:05Z  result  big14way/orbitlaunch-forge broken
+2026-12-22T05:36:14Z  step  big14way/minter install failed
+2026-12-22T05:36:14Z  repo  big14way/minter broken
+2026-12-22T05:38:22Z  step  big14way/minter install failed
+2026-12-22T05:38:22Z  repo  big14way/minter broken
+2026-12-22T05:38:24Z  result  big14way/minter broken
+2026-12-22T05:39:02Z  step  big14way/defitokenswapper install passed
+2026-12-22T05:39:16Z  step  big14way/defitokenswapper build passed
+2026-12-22T05:39:17Z  step  big14way/defitokenswapper test failed
+2026-12-22T05:39:37Z  repo  big14way/defitokenswapper broken
+2026-12-22T05:42:12Z  step  big14way/defitokenswapper install passed
+2026-12-22T05:42:27Z  step  big14way/defitokenswapper build passed
+2026-12-22T05:42:28Z  step  big14way/defitokenswapper test failed
+2026-12-22T05:42:43Z  repo  big14way/defitokenswapper broken
+2026-12-22T05:42:49Z  result  big14way/defitokenswapper broken
+2026-12-22T05:44:17Z  step  big14way/baseverse install passed
+2026-12-22T05:44:29Z  step  big14way/baseverse build failed
+2026-12-22T05:44:42Z  repo  big14way/baseverse broken
+2026-12-22T05:47:20Z  step  big14way/baseverse install passed
+2026-12-22T05:47:33Z  step  big14way/baseverse build failed
+2026-12-22T05:47:45Z  repo  big14way/baseverse broken
+2026-12-22T05:47:48Z  result  big14way/baseverse broken
+2026-12-22T05:48:20Z  disk  low disk (2.6 GB free): cleared this run's package caches
+2026-12-22T05:48:48Z  step  big14way/deltaedu install passed
+2026-12-22T05:49:04Z  step  big14way/deltaedu build passed
+2026-12-22T05:49:06Z  step  big14way/deltaedu test passed
+2026-12-22T05:49:10Z  repo  big14way/deltaedu works
+2026-12-22T05:49:10Z  result  big14way/deltaedu works
+2026-12-22T05:49:14Z  step  big14way/flareshield install failed
+2026-12-22T05:49:14Z  repo  big14way/flareshield broken
+2026-12-22T05:51:17Z  step  big14way/flareshield install failed
+2026-12-22T05:51:17Z  repo  big14way/flareshield broken
+2026-12-22T05:51:19Z  result  big14way/flareshield broken
+2026-12-22T05:51:47Z  step  big14way/remittance-splitter install passed
+2026-12-22T05:51:52Z  step  big14way/remittance-splitter test failed
+2026-12-22T05:51:54Z  repo  big14way/remittance-splitter broken
+2026-12-22T05:54:10Z  step  big14way/remittance-splitter install passed
+2026-12-22T05:54:15Z  step  big14way/remittance-splitter test failed
+2026-12-22T05:54:17Z  repo  big14way/remittance-splitter broken
+2026-12-22T05:54:21Z  result  big14way/remittance-splitter broken
+2026-12-22T05:55:07Z  step  big14way/Bastion install passed
+2026-12-22T05:55:18Z  step  big14way/Bastion build failed
+2026-12-22T05:55:29Z  repo  big14way/Bastion broken
+2026-12-22T05:57:53Z  step  big14way/Bastion install passed
+2026-12-22T05:58:05Z  step  big14way/Bastion build failed
+2026-12-22T05:58:16Z  repo  big14way/Bastion broken
+2026-12-22T05:58:20Z  result  big14way/Bastion broken
+2026-12-22T05:58:42Z  step  big14way/Eventstacks install passed
+2026-12-22T05:58:45Z  step  big14way/Eventstacks test failed
+2026-12-22T05:58:45Z  repo  big14way/Eventstacks broken
+2026-12-22T06:00:51Z  step  big14way/Eventstacks install passed
+2026-12-22T06:00:53Z  step  big14way/Eventstacks test failed
+2026-12-22T06:00:53Z  repo  big14way/Eventstacks broken
+2026-12-22T06:00:56Z  result  big14way/Eventstacks broken
+2026-12-22T06:01:03Z  step  big14way/streamclarity install passed
+2026-12-22T06:01:05Z  step  big14way/streamclarity test failed
+2026-12-22T06:01:05Z  repo  big14way/streamclarity broken
+2026-12-22T06:03:10Z  step  big14way/streamclarity install passed
+2026-12-22T06:03:11Z  step  big14way/streamclarity test failed
+2026-12-22T06:03:11Z  repo  big14way/streamclarity broken
+2026-12-22T06:03:14Z  result  big14way/streamclarity broken
+2026-12-22T06:03:36Z  step  big14way/diasoporabridge install passed
+2026-12-22T06:03:40Z  step  big14way/diasoporabridge build passed
+2026-12-22T06:03:48Z  repo  big14way/diasoporabridge works
+2026-12-22T06:03:48Z  result  big14way/diasoporabridge works
+2026-12-22T06:05:34Z  step  big14way/celsnake install passed
+2026-12-22T06:05:42Z  step  big14way/celsnake build passed
+2026-12-22T06:05:56Z  repo  big14way/celsnake works
+2026-12-22T06:05:56Z  result  big14way/celsnake works
+2026-12-22T06:06:10Z  step  big14way/crosschain-bridge install passed
+2026-12-22T06:06:10Z  step  big14way/crosschain-bridge test failed
+2026-12-22T06:06:10Z  repo  big14way/crosschain-bridge broken
+2026-12-22T06:08:15Z  step  big14way/crosschain-bridge install passed
+2026-12-22T06:08:16Z  step  big14way/crosschain-bridge test failed
+2026-12-22T06:08:16Z  repo  big14way/crosschain-bridge broken
+2026-12-22T06:08:19Z  result  big14way/crosschain-bridge broken
+2026-12-22T06:08:25Z  step  big14way/Passkey-Authenticated-Vault install passed
+2026-12-22T06:08:28Z  step  big14way/Passkey-Authenticated-Vault test passed
+2026-12-22T06:08:28Z  repo  big14way/Passkey-Authenticated-Vault works
+2026-12-22T06:08:28Z  result  big14way/Passkey-Authenticated-Vault works
+2026-12-22T06:08:33Z  step  big14way/yield-rescheduler install passed
+2026-12-22T06:08:34Z  step  big14way/yield-rescheduler test failed
+2026-12-22T06:08:34Z  repo  big14way/yield-rescheduler broken
+2026-12-22T06:10:44Z  step  big14way/yield-rescheduler install passed
+2026-12-22T06:10:44Z  step  big14way/yield-rescheduler test failed
+2026-12-22T06:10:45Z  repo  big14way/yield-rescheduler broken
+2026-12-22T06:10:49Z  result  big14way/yield-rescheduler broken
+2026-12-22T06:10:53Z  step  big14way/verified-nft-marketplace install passed
+2026-12-22T06:10:53Z  step  big14way/verified-nft-marketplace test failed
+2026-12-22T06:10:54Z  repo  big14way/verified-nft-marketplace broken
+2026-12-22T06:13:04Z  step  big14way/verified-nft-marketplace install passed
+2026-12-22T06:13:05Z  step  big14way/verified-nft-marketplace test failed
+2026-12-22T06:13:05Z  repo  big14way/verified-nft-marketplace broken
+2026-12-22T06:13:07Z  result  big14way/verified-nft-marketplace broken
+2026-12-22T06:13:12Z  step  big14way/Safe-token-launchpad install passed
+2026-12-22T06:13:12Z  step  big14way/Safe-token-launchpad test failed
+2026-12-22T06:13:12Z  repo  big14way/Safe-token-launchpad broken
+2026-12-22T06:15:17Z  step  big14way/Safe-token-launchpad install passed
+2026-12-22T06:15:17Z  step  big14way/Safe-token-launchpad test failed
+2026-12-22T06:15:17Z  repo  big14way/Safe-token-launchpad broken
+2026-12-22T06:15:20Z  result  big14way/Safe-token-launchpad broken
+2026-12-22T06:15:24Z  step  big14way/Passkey-dao install passed
+2026-12-22T06:15:24Z  repo  big14way/Passkey-dao nothing-to-run
+2026-12-22T06:15:24Z  result  big14way/Passkey-dao nothing-to-run
+2026-12-22T06:15:28Z  step  big14way/prediction-markets install passed
+2026-12-22T06:15:29Z  repo  big14way/prediction-markets nothing-to-run
+2026-12-22T06:15:29Z  result  big14way/prediction-markets nothing-to-run
+2026-12-22T06:15:33Z  step  big14way/token-streaming install passed
+2026-12-22T06:15:33Z  repo  big14way/token-streaming nothing-to-run
+2026-12-22T06:15:33Z  result  big14way/token-streaming nothing-to-run
+2026-12-22T06:15:49Z  step  big14way/social-tipping-platform install passed
+2026-12-22T06:15:58Z  step  big14way/social-tipping-platform build failed
+2026-12-22T06:16:02Z  repo  big14way/social-tipping-platform broken
+2026-12-22T06:18:10Z  step  big14way/social-tipping-platform install passed
+2026-12-22T06:18:19Z  step  big14way/social-tipping-platform build failed
+2026-12-22T06:18:23Z  repo  big14way/social-tipping-platform broken
+2026-12-22T06:18:25Z  result  big14way/social-tipping-platform broken
+2026-12-22T06:18:33Z  step  big14way/decentralized-escrow install passed
+2026-12-22T06:18:42Z  step  big14way/decentralized-escrow build failed
+2026-12-22T06:18:46Z  repo  big14way/decentralized-escrow broken
+2026-12-22T06:20:54Z  step  big14way/decentralized-escrow install passed
+2026-12-22T06:21:05Z  step  big14way/decentralized-escrow build failed
+2026-12-22T06:21:09Z  repo  big14way/decentralized-escrow broken
+2026-12-22T06:21:12Z  result  big14way/decentralized-escrow broken
+2026-12-22T06:21:21Z  step  big14way/nft-rental-protocol install passed
+2026-12-22T06:21:28Z  step  big14way/nft-rental-protocol build failed
+2026-12-22T06:21:33Z  repo  big14way/nft-rental-protocol broken
+2026-12-22T06:23:41Z  step  big14way/nft-rental-protocol install passed
+2026-12-22T06:23:50Z  step  big14way/nft-rental-protocol build failed
+2026-12-22T06:23:54Z  repo  big14way/nft-rental-protocol broken
+2026-12-22T06:23:56Z  result  big14way/nft-rental-protocol broken
+2026-12-22T06:24:05Z  step  big14way/staking-rewards-platform install passed
+2026-12-22T06:24:14Z  step  big14way/staking-rewards-platform build failed
+2026-12-22T06:24:18Z  repo  big14way/staking-rewards-platform broken
+2026-12-22T06:26:26Z  step  big14way/staking-rewards-platform install passed
+2026-12-22T06:26:35Z  step  big14way/staking-rewards-platform build failed
+2026-12-22T06:26:39Z  repo  big14way/staking-rewards-platform broken
+2026-12-22T06:26:42Z  result  big14way/staking-rewards-platform broken
+2026-12-22T06:27:10Z  step  big14way/securedT install failed
+2026-12-22T06:27:10Z  repo  big14way/securedT broken
+2026-12-22T06:29:17Z  step  big14way/securedT install failed
+2026-12-22T06:29:17Z  repo  big14way/securedT broken
+2026-12-22T06:29:17Z  result  big14way/securedT broken
+2026-12-22T06:29:35Z  step  big14way/Earnxhedera install failed
+2026-12-22T06:29:35Z  repo  big14way/Earnxhedera broken
+2026-12-22T06:31:42Z  step  big14way/Earnxhedera install failed
+2026-12-22T06:31:42Z  repo  big14way/Earnxhedera broken
+2026-12-22T06:31:45Z  result  big14way/Earnxhedera broken
+2026-12-22T06:32:15Z  step  big14way/afriflow install passed
+2026-12-22T06:32:16Z  step  big14way/afriflow build failed
+2026-12-22T06:32:19Z  repo  big14way/afriflow broken
+2026-12-22T06:34:33Z  step  big14way/afriflow install passed
+2026-12-22T06:34:35Z  step  big14way/afriflow build failed
+2026-12-22T06:34:38Z  repo  big14way/afriflow broken
+2026-12-22T06:34:41Z  result  big14way/afriflow broken
+2026-12-22T06:35:20Z  step  big14way/PerpHinge install passed
+2026-12-22T06:35:34Z  step  big14way/PerpHinge build passed
+2026-12-22T06:35:45Z  repo  big14way/PerpHinge works
+2026-12-22T06:35:45Z  result  big14way/PerpHinge works
+2026-12-22T06:36:09Z  step  big14way/stellar-agent-gateway install passed
+2026-12-22T06:36:15Z  step  big14way/stellar-agent-gateway build passed
+2026-12-22T06:36:16Z  repo  big14way/stellar-agent-gateway works
+2026-12-22T06:36:16Z  result  big14way/stellar-agent-gateway works
+2026-12-22T06:37:02Z  step  big14way/OmenVault install passed
+2026-12-22T06:37:13Z  repo  big14way/OmenVault nothing-to-run
+2026-12-22T06:37:13Z  result  big14way/OmenVault nothing-to-run
+2026-12-22T06:37:47Z  step  big14way/aegis install passed
+2026-12-22T06:37:57Z  repo  big14way/aegis nothing-to-run
+2026-12-22T06:37:57Z  result  big14way/aegis nothing-to-run
+2026-12-22T06:38:20Z  step  big14way/Splyt install passed
+2026-12-22T06:38:36Z  step  big14way/Splyt build passed
+2026-12-22T06:38:38Z  repo  big14way/Splyt works
+2026-12-22T06:38:38Z  result  big14way/Splyt works
+2026-12-22T06:38:49Z  step  big14way/zk-proof-of-reserves install passed
+2026-12-22T06:39:01Z  step  big14way/zk-proof-of-reserves build passed
+2026-12-22T06:39:02Z  repo  big14way/zk-proof-of-reserves works
+2026-12-22T06:39:02Z  result  big14way/zk-proof-of-reserves works
+2026-12-22T06:39:35Z  step  big14way/Obscura install passed
+2026-12-22T06:39:43Z  step  big14way/Obscura build passed
+2026-12-22T06:39:45Z  step  big14way/Obscura test passed
+2026-12-22T06:39:47Z  repo  big14way/Obscura works
+2026-12-22T06:39:47Z  result  big14way/Obscura works
+2026-12-22T06:39:50Z  repo  big14way/quorum nothing-to-run
+2026-12-22T06:39:50Z  result  big14way/quorum nothing-to-run
+2026-12-22T06:39:53Z  repo  big14way/cwpack-rs nothing-to-run
+2026-12-22T06:39:53Z  result  big14way/cwpack-rs nothing-to-run
+2026-12-22T06:40:18Z  step  big14way/torch install passed
+2026-12-22T06:40:39Z  step  big14way/torch build passed
+2026-12-22T06:40:41Z  step  big14way/torch test passed
+2026-12-22T06:40:53Z  repo  big14way/torch works
+2026-12-22T06:40:53Z  result  big14way/torch works
+2026-12-22T06:41:04Z  step  big14way/wick install passed
+2026-12-22T06:41:09Z  step  big14way/wick build passed
+2026-12-22T06:41:13Z  repo  big14way/wick works
+2026-12-22T06:41:13Z  result  big14way/wick works
+2026-12-22T06:41:39Z  step  big14way/Trustlist install passed
+2026-12-22T06:41:57Z  step  big14way/Trustlist build passed
+2026-12-22T06:42:00Z  repo  big14way/Trustlist works
+2026-12-22T06:42:00Z  result  big14way/Trustlist works
+2026-12-22T06:42:03Z  repo  big14way/scriptclear nothing-to-run
+2026-12-22T06:42:03Z  result  big14way/scriptclear nothing-to-run
+2026-12-22T06:42:26Z  step  big14way/nimstamp install passed
+2026-12-22T06:42:32Z  step  big14way/nimstamp build passed
+2026-12-22T06:42:34Z  step  big14way/nimstamp test passed
+2026-12-22T06:42:35Z  repo  big14way/nimstamp works
+2026-12-22T06:42:35Z  result  big14way/nimstamp works
+2026-12-22T06:42:46Z  step  big14way/grudge install passed
+2026-12-22T06:42:47Z  step  big14way/grudge test passed
+2026-12-22T06:42:49Z  repo  big14way/grudge works
+2026-12-22T06:42:49Z  result  big14way/grudge works
+2026-12-22T06:43:48Z  step  big14way/accrue install passed
+2026-12-22T06:45:06Z  step  big14way/accrue build passed
+2026-12-22T06:45:07Z  step  big14way/accrue test passed
+2026-12-22T06:45:24Z  repo  big14way/accrue works
+2026-12-22T06:45:24Z  result  big14way/accrue works
+2026-12-22T06:45:56Z  disk  low disk (3.3 GB free): cleared this run's package caches
+2026-12-22T06:46:01Z  step  big14way/earnx install passed
+2026-12-22T06:46:01Z  repo  big14way/earnx nothing-to-run
+2026-12-22T06:46:01Z  result  big14way/earnx nothing-to-run
+2026-12-22T06:47:50Z  step  big14way/router install passed
+2026-12-22T06:48:03Z  step  big14way/router test passed
+2026-12-22T06:48:29Z  repo  big14way/router works
+2026-12-22T06:48:29Z  result  big14way/router works
+2026-12-22T06:48:43Z  step  big14way/clearancedesk install passed
+2026-12-22T06:48:43Z  repo  big14way/clearancedesk nothing-to-run
+2026-12-22T06:48:43Z  result  big14way/clearancedesk nothing-to-run
+2026-12-22T06:49:51Z  step  big14way/vouch install passed
+2026-12-22T06:51:20Z  step  big14way/vouch build passed
+2026-12-22T06:51:24Z  step  big14way/vouch test passed
+2026-12-22T06:51:41Z  repo  big14way/vouch works
+2026-12-22T06:51:41Z  result  big14way/vouch works
+2026-12-22T06:52:10Z  step  big14way/steward install passed
+2026-12-22T06:52:20Z  step  big14way/steward build passed
+2026-12-22T06:52:23Z  repo  big14way/steward works
+2026-12-22T06:52:23Z  result  big14way/steward works
+2026-12-22T06:52:35Z  step  big14way/truebill install passed
+2026-12-22T06:52:36Z  repo  big14way/truebill nothing-to-run
+2026-12-22T06:52:36Z  result  big14way/truebill nothing-to-run
+2026-12-22T06:52:43Z  step  big14way/earnx-btp install passed
+2026-12-22T06:52:44Z  step  big14way/earnx-btp test passed
+2026-12-22T06:52:44Z  repo  big14way/earnx-btp works
+2026-12-22T06:52:44Z  result  big14way/earnx-btp works
+2026-12-22T06:53:05Z  step  big14way/exhibit-a install passed
+2026-12-22T06:53:07Z  step  big14way/exhibit-a test passed
+2026-12-22T06:53:07Z  repo  big14way/exhibit-a works
+2026-12-22T06:53:07Z  result  big14way/exhibit-a works
+2026-12-22T06:53:16Z  step  big14way/shadow-desk install passed
+2026-12-22T06:53:19Z  step  big14way/shadow-desk build passed
+2026-12-22T06:53:27Z  step  big14way/shadow-desk test passed
+2026-12-22T06:53:27Z  repo  big14way/shadow-desk works
+2026-12-22T06:53:27Z  result  big14way/shadow-desk works
+2026-12-22T06:53:44Z  step  big14way/aloud install passed
+2026-12-22T06:53:48Z  step  big14way/aloud build passed
+2026-12-22T06:53:49Z  step  big14way/aloud test passed
+2026-12-22T06:53:50Z  repo  big14way/aloud works
+2026-12-22T06:53:50Z  result  big14way/aloud works
+2026-12-22T06:54:21Z  step  big14way/simpatico install passed
+2026-12-22T06:54:33Z  step  big14way/simpatico build passed
+2026-12-22T06:54:38Z  step  big14way/simpatico test passed
+2026-12-22T06:54:39Z  repo  big14way/simpatico works
+2026-12-22T06:54:39Z  result  big14way/simpatico works
+2026-12-22T06:55:01Z  disk  low disk (3.6 GB free): cleared this run's package caches
+2026-12-22T06:55:20Z  step  big14way/quartermaster install passed
+2026-12-22T06:55:24Z  step  big14way/quartermaster test passed
+2026-12-22T06:55:26Z  repo  big14way/quartermaster works
+2026-12-22T06:55:26Z  result  big14way/quartermaster works
+2026-12-22T06:56:10Z  step  big14way/wireproof install passed
+2026-12-22T06:56:18Z  step  big14way/wireproof build passed
+2026-12-22T06:56:20Z  step  big14way/wireproof test passed
+2026-12-22T06:56:22Z  repo  big14way/wireproof works
+2026-12-22T06:56:22Z  result  big14way/wireproof works
+2026-12-22T06:56:30Z  step  big14way/nightdesk install passed
+2026-12-22T06:56:31Z  repo  big14way/nightdesk nothing-to-run
+2026-12-22T06:56:31Z  result  big14way/nightdesk nothing-to-run
+2026-12-22T06:57:02Z  step  big14way/hollaback install passed
+2026-12-22T06:57:20Z  step  big14way/hollaback build passed
+2026-12-22T06:57:25Z  step  big14way/hollaback test passed
+2026-12-22T06:57:27Z  repo  big14way/hollaback works
+2026-12-22T06:57:27Z  result  big14way/hollaback works
+2026-12-22T06:57:41Z  step  big14way/chaperone install passed
+2026-12-22T06:57:43Z  repo  big14way/chaperone nothing-to-run
+2026-12-22T06:57:43Z  result  big14way/chaperone nothing-to-run
+2026-12-22T06:57:49Z  step  big14way/dues install passed
+2026-12-22T06:57:51Z  step  big14way/dues test passed
+2026-12-22T06:57:53Z  repo  big14way/dues works
+2026-12-22T06:57:53Z  result  big14way/dues works
+2026-12-22T06:58:20Z  step  big14way/harmattan install passed
+2026-12-22T06:58:23Z  step  big14way/harmattan test passed
+2026-12-22T06:58:24Z  repo  big14way/harmattan works
+2026-12-22T06:58:24Z  result  big14way/harmattan works
+2026-12-22T06:58:29Z  repo  big14way/oluso nothing-to-run
+2026-12-22T06:58:29Z  result  big14way/oluso nothing-to-run
+2026-12-22T06:58:33Z  step  big14way/koya-booking install passed
+2026-12-22T06:58:33Z  step  big14way/koya-booking test failed
+2026-12-22T06:58:33Z  repo  big14way/koya-booking broken
+2026-12-22T07:00:37Z  step  big14way/koya-booking install passed
+2026-12-22T07:00:38Z  step  big14way/koya-booking test failed
+2026-12-22T07:00:38Z  repo  big14way/koya-booking broken
+2026-12-22T07:00:40Z  result  big14way/koya-booking broken
+2026-12-22T07:00:45Z  repo  big14way/bugdial nothing-to-run
+2026-12-22T07:00:45Z  result  big14way/bugdial nothing-to-run
+2026-12-22T07:01:01Z  step  big14way/three-things install passed
+2026-12-22T07:01:26Z  step  big14way/three-things build passed
+2026-12-22T07:01:28Z  repo  big14way/three-things works
+2026-12-22T07:01:28Z  result  big14way/three-things works
+2026-12-22T07:01:30Z  repo  big14way/big14way nothing-to-run
+2026-12-22T07:01:30Z  result  big14way/big14way nothing-to-run
+2026-12-22T07:01:34Z  step  big14way/stellar-xdr-corpus install passed
+2026-12-22T07:01:34Z  repo  big14way/stellar-xdr-corpus nothing-to-run
+2026-12-22T07:01:34Z  result  big14way/stellar-xdr-corpus nothing-to-run
+2026-12-22T07:01:43Z  step  big14way/proving-ground install passed
+2026-12-22T07:01:48Z  step  big14way/proving-ground build passed
+2026-12-22T07:01:50Z  repo  big14way/proving-ground works
+2026-12-22T07:01:50Z  result  big14way/proving-ground works
+2026-12-22T07:02:05Z  step  big14way/standby install passed
+2026-12-22T07:02:09Z  step  big14way/standby build passed
+2026-12-22T07:02:10Z  repo  big14way/standby works
+2026-12-22T07:02:10Z  result  big14way/standby works
+2026-12-22T07:02:17Z  step  big14way/handsup install passed
+2026-12-22T07:02:21Z  step  big14way/handsup build passed
+2026-12-22T07:02:21Z  repo  big14way/handsup works
+2026-12-22T07:02:21Z  result  big14way/handsup works
+2026-12-22T07:02:32Z  step  big14way/lintel install passed
+2026-12-22T07:02:32Z  repo  big14way/lintel nothing-to-run
+2026-12-22T07:02:32Z  result  big14way/lintel nothing-to-run
+2026-12-22T07:03:04Z  step  big14way/stellar-creator-store install passed
+2026-12-22T07:03:10Z  step  big14way/stellar-creator-store build passed
+2026-12-22T07:03:11Z  step  big14way/stellar-creator-store test passed
+2026-12-22T07:03:17Z  repo  big14way/stellar-creator-store works
+2026-12-22T07:03:17Z  result  big14way/stellar-creator-store works
+2026-12-22T07:03:48Z  step  big14way/graveyard install passed
+2026-12-22T07:03:56Z  step  big14way/graveyard test passed
+2026-12-22T07:03:58Z  repo  big14way/graveyard works
+2026-12-22T07:03:58Z  result  big14way/graveyard works
+2026-12-22T07:04:09Z  step  big14way/pursestrings install passed
+2026-12-22T07:04:09Z  step  big14way/pursestrings build passed
+2026-12-22T07:04:11Z  step  big14way/pursestrings test passed
+2026-12-22T07:04:13Z  repo  big14way/pursestrings works
+2026-12-22T07:04:13Z  result  big14way/pursestrings works
+2026-12-22T07:04:43Z  step  big14way/tripsplit install failed
+2026-12-22T07:04:43Z  repo  big14way/tripsplit broken
+2026-12-22T07:06:58Z  step  big14way/tripsplit install failed
+2026-12-22T07:06:58Z  repo  big14way/tripsplit broken
+2026-12-22T07:07:02Z  result  big14way/tripsplit broken
+2026-12-22T07:07:10Z  step  big14way/crashtest install passed
+2026-12-22T07:07:12Z  step  big14way/crashtest build passed
+2026-12-22T07:08:30Z  step  big14way/crashtest test passed
+2026-12-22T07:08:31Z  repo  big14way/crashtest works
+2026-12-22T07:08:31Z  result  big14way/crashtest works
+2026-12-22T07:08:36Z  step  big14way/rerun install passed
+2026-12-22T07:08:36Z  step  big14way/rerun test passed
+2026-12-22T07:08:37Z  repo  big14way/rerun works
+2026-12-22T07:08:37Z  result  big14way/rerun works
+2026-12-22T07:08:40Z  repo  big14way/setup-qnx nothing-to-run
+2026-12-22T07:08:40Z  result  big14way/setup-qnx nothing-to-run
+2026-12-22T07:09:06Z  step  big14way/streetrate install passed
+2026-12-22T07:09:14Z  step  big14way/streetrate build passed
+2026-12-22T07:09:16Z  repo  big14way/streetrate works
+2026-12-22T07:09:16Z  result  big14way/streetrate works
+2026-12-22T07:09:34Z  disk  low disk (3.9 GB free): cleared this run's package caches
+2026-12-22T07:09:42Z  step  big14way/indigo-yard install passed
+2026-12-22T07:09:43Z  step  big14way/indigo-yard build passed
+2026-12-22T07:09:46Z  step  big14way/indigo-yard test passed
+2026-12-22T07:09:46Z  repo  big14way/indigo-yard works
+2026-12-22T07:09:46Z  result  big14way/indigo-yard works
+2026-12-22T07:10:30Z  step  big14way/last-price install passed
+2026-12-22T07:10:38Z  step  big14way/last-price test passed
+2026-12-22T07:10:42Z  repo  big14way/last-price works
+2026-12-22T07:10:42Z  result  big14way/last-price works
+2026-12-22T07:10:47Z  step  big14way/dambe install passed
+2026-12-22T07:10:49Z  step  big14way/dambe build passed
+2026-12-22T07:10:49Z  step  big14way/dambe test passed
+2026-12-22T07:10:49Z  repo  big14way/dambe works
+2026-12-22T07:10:49Z  result  big14way/dambe works
+2026-12-22T07:11:34Z  step  big14way/lapse install passed
+2026-12-22T07:11:46Z  step  big14way/lapse build passed
+2026-12-22T07:11:50Z  step  big14way/lapse test passed
+2026-12-22T07:11:56Z  repo  big14way/lapse works
+2026-12-22T07:11:56Z  result  big14way/lapse works
+2026-12-22T07:12:25Z  step  big14way/tilldawn install passed
+2026-12-22T07:12:32Z  step  big14way/tilldawn build passed
+2026-12-22T07:12:33Z  step  big14way/tilldawn test passed
+2026-12-22T07:12:34Z  repo  big14way/tilldawn works
+2026-12-22T07:12:34Z  result  big14way/tilldawn works
+2026-12-22T07:42:34Z  round  round 2: re-checking 36 repositories
+2026-12-22T07:42:41Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T07:42:42Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T07:42:42Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T07:44:45Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T07:44:45Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T07:44:45Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T07:44:47Z  result  big14way/JSXReactPractice1 broken
+2026-12-22T07:44:58Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T07:44:58Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T07:47:03Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T07:47:03Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T07:47:06Z  result  big14way/deFAI_sentinel broken
+2026-12-22T07:47:10Z  step  big14way/cairo-counter install failed
+2026-12-22T07:47:10Z  repo  big14way/cairo-counter broken
+2026-12-22T07:49:14Z  step  big14way/cairo-counter install failed
+2026-12-22T07:49:14Z  repo  big14way/cairo-counter broken
+2026-12-22T07:49:18Z  result  big14way/cairo-counter broken
+2026-12-22T07:49:23Z  step  big14way/stackstats install failed
+2026-12-22T07:49:23Z  repo  big14way/stackstats broken
+2026-12-22T07:51:29Z  step  big14way/stackstats install failed
+2026-12-22T07:51:29Z  repo  big14way/stackstats broken
+2026-12-22T07:51:31Z  result  big14way/stackstats broken
+2026-12-22T07:51:53Z  step  big14way/raise3personal install failed
+2026-12-22T07:51:53Z  repo  big14way/raise3personal broken
+2026-12-22T07:53:59Z  step  big14way/raise3personal install failed
+2026-12-22T07:53:59Z  repo  big14way/raise3personal broken
+2026-12-22T07:53:59Z  result  big14way/raise3personal broken
+2026-12-22T07:54:16Z  step  big14way/cicleusdc install failed
+2026-12-22T07:54:16Z  repo  big14way/cicleusdc broken
+2026-12-22T07:56:30Z  step  big14way/cicleusdc install failed
+2026-12-22T07:56:30Z  repo  big14way/cicleusdc broken
+2026-12-22T07:56:30Z  result  big14way/cicleusdc broken
+2026-12-22T07:56:55Z  step  big14way/VeriLuxe install passed
+2026-12-22T07:57:04Z  step  big14way/VeriLuxe build failed
+2026-12-22T07:57:06Z  repo  big14way/VeriLuxe broken
+2026-12-22T07:59:13Z  step  big14way/VeriLuxe install passed
+2026-12-22T07:59:21Z  step  big14way/VeriLuxe build failed
+2026-12-22T07:59:23Z  repo  big14way/VeriLuxe broken
+2026-12-22T07:59:25Z  result  big14way/VeriLuxe broken
+2026-12-22T08:00:38Z  step  big14way/guestbook install passed
+2026-12-22T08:00:47Z  step  big14way/guestbook build failed
+2026-12-22T08:00:55Z  repo  big14way/guestbook broken
+2026-12-22T08:03:16Z  step  big14way/guestbook install passed
+2026-12-22T08:03:24Z  step  big14way/guestbook build failed
+2026-12-22T08:03:33Z  repo  big14way/guestbook broken
+2026-12-22T08:03:36Z  result  big14way/guestbook broken
+2026-12-22T08:03:44Z  step  big14way/Localoracle install failed
+2026-12-22T08:03:44Z  repo  big14way/Localoracle broken
+2026-12-22T08:05:48Z  step  big14way/Localoracle install failed
+2026-12-22T08:05:48Z  repo  big14way/Localoracle broken
+2026-12-22T08:05:50Z  result  big14way/Localoracle broken
+2026-12-22T08:06:31Z  step  big14way/earnx_f install passed
+2026-12-22T08:06:54Z  step  big14way/earnx_f build failed
+2026-12-22T08:07:12Z  repo  big14way/earnx_f broken
+2026-12-22T08:09:36Z  step  big14way/earnx_f install passed
+2026-12-22T08:10:01Z  step  big14way/earnx_f build failed
+2026-12-22T08:10:21Z  repo  big14way/earnx_f broken
+2026-12-22T08:10:23Z  result  big14way/earnx_f broken
+2026-12-22T08:10:49Z  step  big14way/avax install failed
+2026-12-22T08:10:49Z  repo  big14way/avax broken
+2026-12-22T08:12:54Z  step  big14way/avax install failed
+2026-12-22T08:12:54Z  repo  big14way/avax broken
+2026-12-22T08:12:56Z  result  big14way/avax broken
+2026-12-22T08:13:01Z  step  big14way/africaproof install failed
+2026-12-22T08:13:01Z  repo  big14way/africaproof broken
+2026-12-22T08:15:05Z  step  big14way/africaproof install failed
+2026-12-22T08:15:05Z  repo  big14way/africaproof broken
+2026-12-22T08:15:05Z  result  big14way/africaproof broken
+2026-12-22T08:16:36Z  step  big14way/AB install passed
+2026-12-22T08:16:37Z  step  big14way/AB test failed
+2026-12-22T08:16:39Z  repo  big14way/AB broken
+2026-12-22T08:18:51Z  step  big14way/AB install passed
+2026-12-22T08:18:52Z  step  big14way/AB test failed
+2026-12-22T08:18:54Z  repo  big14way/AB broken
+2026-12-22T08:18:56Z  result  big14way/AB broken
+2026-12-22T08:19:21Z  step  big14way/nftdrop install passed
+2026-12-22T08:19:40Z  step  big14way/nftdrop build failed
+2026-12-22T08:19:48Z  repo  big14way/nftdrop broken
+2026-12-22T08:22:10Z  step  big14way/nftdrop install passed
+2026-12-22T08:22:28Z  step  big14way/nftdrop build failed
+2026-12-22T08:22:37Z  repo  big14way/nftdrop broken
+2026-12-22T08:22:39Z  result  big14way/nftdrop broken
+2026-12-22T08:23:43Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T08:23:51Z  step  big14way/orbitlaunch-forge build passed
+2026-12-22T08:23:51Z  step  big14way/orbitlaunch-forge test failed
+2026-12-22T08:23:57Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T08:26:07Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T08:26:11Z  step  big14way/orbitlaunch-forge build failed
+2026-12-22T08:26:17Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T08:26:19Z  result  big14way/orbitlaunch-forge broken
+2026-12-22T08:26:33Z  step  big14way/minter install failed
+2026-12-22T08:26:33Z  repo  big14way/minter broken
+2026-12-22T08:29:13Z  step  big14way/minter install failed
+2026-12-22T08:29:13Z  repo  big14way/minter broken
+2026-12-22T08:29:17Z  result  big14way/minter broken
+2026-12-22T08:30:04Z  step  big14way/defitokenswapper install passed
+2026-12-22T08:30:15Z  step  big14way/defitokenswapper build passed
+2026-12-22T08:30:15Z  step  big14way/defitokenswapper test failed
+2026-12-22T08:30:28Z  repo  big14way/defitokenswapper broken
+2026-12-22T08:32:51Z  step  big14way/defitokenswapper install passed
+2026-12-22T08:33:03Z  step  big14way/defitokenswapper build passed
+2026-12-22T08:33:03Z  step  big14way/defitokenswapper test failed
+2026-12-22T08:33:16Z  repo  big14way/defitokenswapper broken
+2026-12-22T08:33:18Z  result  big14way/defitokenswapper broken
+2026-12-22T08:34:56Z  step  big14way/baseverse install passed
+2026-12-22T08:35:06Z  step  big14way/baseverse build failed
+2026-12-22T08:35:16Z  repo  big14way/baseverse broken
+2026-12-22T08:38:09Z  step  big14way/baseverse install passed
+2026-12-22T08:38:19Z  step  big14way/baseverse build failed
+2026-12-22T08:38:29Z  repo  big14way/baseverse broken
+2026-12-22T08:38:32Z  result  big14way/baseverse broken
+2026-12-22T08:38:36Z  step  big14way/flareshield install failed
+2026-12-22T08:38:36Z  repo  big14way/flareshield broken
+2026-12-22T08:40:39Z  step  big14way/flareshield install failed
+2026-12-22T08:40:39Z  repo  big14way/flareshield broken
+2026-12-22T08:40:41Z  result  big14way/flareshield broken
+2026-12-22T08:40:52Z  step  big14way/remittance-splitter install passed
+2026-12-22T08:40:55Z  step  big14way/remittance-splitter test failed
+2026-12-22T08:40:57Z  repo  big14way/remittance-splitter broken
+2026-12-22T08:43:08Z  step  big14way/remittance-splitter install passed
+2026-12-22T08:43:11Z  step  big14way/remittance-splitter test failed
+2026-12-22T08:43:13Z  repo  big14way/remittance-splitter broken
+2026-12-22T08:43:15Z  result  big14way/remittance-splitter broken
+2026-12-22T08:43:46Z  step  big14way/Bastion install passed
+2026-12-22T08:43:54Z  step  big14way/Bastion build failed
+2026-12-22T08:44:03Z  repo  big14way/Bastion broken
+2026-12-22T08:46:20Z  step  big14way/Bastion install passed
+2026-12-22T08:46:29Z  step  big14way/Bastion build failed
+2026-12-22T08:46:38Z  repo  big14way/Bastion broken
+2026-12-22T08:46:42Z  result  big14way/Bastion broken
+2026-12-22T08:47:09Z  step  big14way/Eventstacks install passed
+2026-12-22T08:47:10Z  step  big14way/Eventstacks test failed
+2026-12-22T08:47:10Z  repo  big14way/Eventstacks broken
+2026-12-22T08:49:16Z  step  big14way/Eventstacks install passed
+2026-12-22T08:49:17Z  step  big14way/Eventstacks test failed
+2026-12-22T08:49:17Z  repo  big14way/Eventstacks broken
+2026-12-22T08:49:20Z  result  big14way/Eventstacks broken
+2026-12-22T08:49:26Z  step  big14way/streamclarity install passed
+2026-12-22T08:49:28Z  step  big14way/streamclarity test failed
+2026-12-22T08:49:28Z  repo  big14way/streamclarity broken
+2026-12-22T08:51:33Z  step  big14way/streamclarity install passed
+2026-12-22T08:51:34Z  step  big14way/streamclarity test failed
+2026-12-22T08:51:34Z  repo  big14way/streamclarity broken
+2026-12-22T08:51:37Z  result  big14way/streamclarity broken
+2026-12-22T08:51:51Z  step  big14way/crosschain-bridge install passed
+2026-12-22T08:51:51Z  step  big14way/crosschain-bridge test failed
+2026-12-22T08:51:51Z  repo  big14way/crosschain-bridge broken
+2026-12-22T08:53:56Z  step  big14way/crosschain-bridge install passed
+2026-12-22T08:53:56Z  step  big14way/crosschain-bridge test failed
+2026-12-22T08:53:56Z  repo  big14way/crosschain-bridge broken
+2026-12-22T08:53:59Z  result  big14way/crosschain-bridge broken
+2026-12-22T08:54:03Z  step  big14way/yield-rescheduler install passed
+2026-12-22T08:54:04Z  step  big14way/yield-rescheduler test failed
+2026-12-22T08:54:04Z  repo  big14way/yield-rescheduler broken
+2026-12-22T08:56:10Z  step  big14way/yield-rescheduler install passed
+2026-12-22T08:56:10Z  step  big14way/yield-rescheduler test failed
+2026-12-22T08:56:11Z  repo  big14way/yield-rescheduler broken
+2026-12-22T08:56:13Z  result  big14way/yield-rescheduler broken
+2026-12-22T08:56:17Z  step  big14way/verified-nft-marketplace install passed
+2026-12-22T08:56:17Z  step  big14way/verified-nft-marketplace test failed
+2026-12-22T08:56:17Z  repo  big14way/verified-nft-marketplace broken
+2026-12-22T08:58:28Z  step  big14way/verified-nft-marketplace install passed
+2026-12-22T08:58:28Z  step  big14way/verified-nft-marketplace test failed
+2026-12-22T08:58:29Z  repo  big14way/verified-nft-marketplace broken
+2026-12-22T08:58:31Z  result  big14way/verified-nft-marketplace broken
+2026-12-22T08:58:35Z  step  big14way/Safe-token-launchpad install passed
+2026-12-22T08:58:35Z  step  big14way/Safe-token-launchpad test failed
+2026-12-22T08:58:36Z  repo  big14way/Safe-token-launchpad broken
+2026-12-22T09:00:41Z  step  big14way/Safe-token-launchpad install passed
+2026-12-22T09:00:41Z  step  big14way/Safe-token-launchpad test failed
+2026-12-22T09:00:41Z  repo  big14way/Safe-token-launchpad broken
+2026-12-22T09:00:44Z  result  big14way/Safe-token-launchpad broken
+2026-12-22T09:00:52Z  step  big14way/social-tipping-platform install passed
+2026-12-22T09:00:58Z  step  big14way/social-tipping-platform build failed
+2026-12-22T09:01:02Z  repo  big14way/social-tipping-platform broken
+2026-12-22T09:03:10Z  step  big14way/social-tipping-platform install passed
+2026-12-22T09:03:16Z  step  big14way/social-tipping-platform build failed
+2026-12-22T09:03:20Z  repo  big14way/social-tipping-platform broken
+2026-12-22T09:03:22Z  result  big14way/social-tipping-platform broken
+2026-12-22T09:03:30Z  step  big14way/decentralized-escrow install passed
+2026-12-22T09:03:37Z  step  big14way/decentralized-escrow build failed
+2026-12-22T09:03:40Z  repo  big14way/decentralized-escrow broken
+2026-12-22T09:05:47Z  step  big14way/decentralized-escrow install passed
+2026-12-22T09:05:53Z  step  big14way/decentralized-escrow build failed
+2026-12-22T09:05:57Z  repo  big14way/decentralized-escrow broken
+2026-12-22T09:05:59Z  result  big14way/decentralized-escrow broken
+2026-12-22T09:06:06Z  step  big14way/nft-rental-protocol install passed
+2026-12-22T09:06:12Z  step  big14way/nft-rental-protocol build failed
+2026-12-22T09:06:16Z  repo  big14way/nft-rental-protocol broken
+2026-12-22T09:08:24Z  step  big14way/nft-rental-protocol install passed
+2026-12-22T09:08:30Z  step  big14way/nft-rental-protocol build failed
+2026-12-22T09:08:33Z  repo  big14way/nft-rental-protocol broken
+2026-12-22T09:08:35Z  result  big14way/nft-rental-protocol broken
+2026-12-22T09:08:42Z  step  big14way/staking-rewards-platform install passed
+2026-12-22T09:08:48Z  step  big14way/staking-rewards-platform build failed
+2026-12-22T09:08:52Z  repo  big14way/staking-rewards-platform broken
+2026-12-22T09:10:59Z  step  big14way/staking-rewards-platform install passed
+2026-12-22T09:11:06Z  step  big14way/staking-rewards-platform build failed
+2026-12-22T09:11:09Z  repo  big14way/staking-rewards-platform broken
+2026-12-22T09:11:12Z  result  big14way/staking-rewards-platform broken
+2026-12-22T09:11:26Z  step  big14way/securedT install failed
+2026-12-22T09:11:26Z  repo  big14way/securedT broken
+2026-12-22T09:13:31Z  step  big14way/securedT install failed
+2026-12-22T09:13:31Z  repo  big14way/securedT broken
+2026-12-22T09:13:31Z  result  big14way/securedT broken
+2026-12-22T09:13:47Z  step  big14way/Earnxhedera install failed
+2026-12-22T09:13:47Z  repo  big14way/Earnxhedera broken
+2026-12-22T09:15:52Z  step  big14way/Earnxhedera install failed
+2026-12-22T09:15:52Z  repo  big14way/Earnxhedera broken
+2026-12-22T09:15:54Z  result  big14way/Earnxhedera broken
+2026-12-22T09:16:28Z  step  big14way/afriflow install passed
+2026-12-22T09:16:29Z  step  big14way/afriflow build failed
+2026-12-22T09:16:31Z  repo  big14way/afriflow broken
+2026-12-22T09:18:42Z  step  big14way/afriflow install passed
+2026-12-22T09:18:43Z  step  big14way/afriflow build failed
+2026-12-22T09:18:46Z  repo  big14way/afriflow broken
+2026-12-22T09:18:48Z  result  big14way/afriflow broken
+2026-12-22T09:18:53Z  step  big14way/koya-booking install passed
+2026-12-22T09:18:53Z  step  big14way/koya-booking test failed
+2026-12-22T09:18:53Z  repo  big14way/koya-booking broken
+2026-12-22T09:20:57Z  step  big14way/koya-booking install passed
+2026-12-22T09:20:58Z  step  big14way/koya-booking test failed
+2026-12-22T09:20:58Z  repo  big14way/koya-booking broken
+2026-12-22T09:21:00Z  result  big14way/koya-booking broken
+2026-12-22T09:21:37Z  step  big14way/tripsplit install failed
+2026-12-22T09:21:37Z  repo  big14way/tripsplit broken
+2026-12-22T09:23:48Z  step  big14way/tripsplit install failed
+2026-12-22T09:23:48Z  repo  big14way/tripsplit broken
+2026-12-22T09:23:51Z  result  big14way/tripsplit broken
+2026-12-22T09:53:51Z  round  round 3: re-checking 36 repositories
+2026-12-22T09:53:57Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T09:53:57Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T09:53:57Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T09:56:01Z  step  big14way/JSXReactPractice1 install passed
+2026-12-22T09:56:01Z  step  big14way/JSXReactPractice1 build failed
+2026-12-22T09:56:01Z  repo  big14way/JSXReactPractice1 broken
+2026-12-22T09:56:03Z  result  big14way/JSXReactPractice1 broken
+2026-12-22T09:56:12Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T09:56:12Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T09:58:17Z  step  big14way/deFAI_sentinel install failed
+2026-12-22T09:58:17Z  repo  big14way/deFAI_sentinel broken
+2026-12-22T09:58:19Z  result  big14way/deFAI_sentinel broken
+2026-12-22T09:58:23Z  step  big14way/cairo-counter install failed
+2026-12-22T09:58:23Z  repo  big14way/cairo-counter broken
+2026-12-22T10:00:28Z  step  big14way/cairo-counter install failed
+2026-12-22T10:00:28Z  repo  big14way/cairo-counter broken
+2026-12-22T10:00:32Z  result  big14way/cairo-counter broken
+2026-12-22T10:00:37Z  step  big14way/stackstats install failed
+2026-12-22T10:00:37Z  repo  big14way/stackstats broken
+2026-12-22T10:03:31Z  step  big14way/stackstats install failed
+2026-12-22T10:03:31Z  repo  big14way/stackstats broken
+2026-12-22T10:03:33Z  result  big14way/stackstats broken
+2026-12-22T10:03:48Z  step  big14way/raise3personal install failed
+2026-12-22T10:03:48Z  repo  big14way/raise3personal broken
+2026-12-22T10:06:10Z  step  big14way/raise3personal install failed
+2026-12-22T10:06:10Z  repo  big14way/raise3personal broken
+2026-12-22T10:06:11Z  result  big14way/raise3personal broken
+2026-12-22T10:07:38Z  step  big14way/cicleusdc install failed
+2026-12-22T10:07:38Z  repo  big14way/cicleusdc broken
+2026-12-22T10:13:09Z  step  big14way/cicleusdc install failed
+2026-12-22T10:13:09Z  repo  big14way/cicleusdc broken
+2026-12-22T10:13:09Z  result  big14way/cicleusdc broken
+2026-12-22T10:13:27Z  step  big14way/VeriLuxe install passed
+2026-12-22T10:13:51Z  step  big14way/VeriLuxe build failed
+2026-12-22T10:13:53Z  repo  big14way/VeriLuxe broken
+2026-12-22T10:16:25Z  step  big14way/VeriLuxe install passed
+2026-12-22T10:16:40Z  step  big14way/VeriLuxe build failed
+2026-12-22T10:16:42Z  repo  big14way/VeriLuxe broken
+2026-12-22T10:16:44Z  result  big14way/VeriLuxe broken
+2026-12-22T10:17:16Z  step  big14way/guestbook install passed
+2026-12-22T10:17:28Z  step  big14way/guestbook build failed
+2026-12-22T10:17:43Z  repo  big14way/guestbook broken
+2026-12-22T10:20:26Z  step  big14way/guestbook install passed
+2026-12-22T10:20:39Z  step  big14way/guestbook build failed
+2026-12-22T10:20:52Z  repo  big14way/guestbook broken
+2026-12-22T10:20:54Z  result  big14way/guestbook broken
+2026-12-22T10:21:04Z  step  big14way/Localoracle install failed
+2026-12-22T10:21:04Z  repo  big14way/Localoracle broken
+2026-12-22T10:23:16Z  step  big14way/Localoracle install failed
+2026-12-22T10:23:16Z  repo  big14way/Localoracle broken
+2026-12-22T10:23:19Z  result  big14way/Localoracle broken
+2026-12-22T10:25:20Z  error  big14way/earnx_f: ENOSPC: no space left on device, mkdir '~/Developer/doorknock-run/.state/workflow-runs.json.lock.28993.827217f0-5867-476d-b5ab-c61edf7856a1.stage'
+2026-12-22T10:25:20Z  result  big14way/earnx_f tool-missing
+2026-12-22T10:26:01Z  step  big14way/avax install failed
+2026-12-22T10:26:01Z  repo  big14way/avax broken
+2026-12-22T10:28:36Z  step  big14way/avax install failed
+2026-12-22T10:28:36Z  repo  big14way/avax broken
+2026-12-22T10:28:38Z  result  big14way/avax broken
+2026-12-22T10:30:07Z  step  big14way/africaproof install failed
+2026-12-22T10:30:07Z  repo  big14way/africaproof broken
+2026-12-22T10:33:27Z  step  big14way/africaproof install failed
+2026-12-22T10:33:27Z  repo  big14way/africaproof broken
+2026-12-22T10:33:27Z  result  big14way/africaproof broken
+2026-12-22T10:34:53Z  step  big14way/AB install passed
+2026-12-22T10:34:58Z  step  big14way/AB test failed
+2026-12-22T10:35:00Z  repo  big14way/AB broken
+2026-12-22T10:37:27Z  step  big14way/AB install passed
+2026-12-22T10:37:29Z  step  big14way/AB test failed
+2026-12-22T10:37:31Z  repo  big14way/AB broken
+2026-12-22T10:37:40Z  result  big14way/AB broken
+2026-12-22T10:38:02Z  step  big14way/nftdrop install passed
+2026-12-22T10:38:30Z  step  big14way/nftdrop build failed
+2026-12-22T10:38:45Z  repo  big14way/nftdrop tool-missing
+2026-12-22T10:38:45Z  result  big14way/nftdrop tool-missing
+2026-12-22T10:39:23Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T10:39:35Z  step  big14way/orbitlaunch-forge build passed
+2026-12-22T10:39:36Z  step  big14way/orbitlaunch-forge test failed
+2026-12-22T10:39:44Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T10:42:13Z  step  big14way/orbitlaunch-forge install passed
+2026-12-22T10:42:20Z  step  big14way/orbitlaunch-forge build failed
+2026-12-22T10:42:29Z  repo  big14way/orbitlaunch-forge broken
+2026-12-22T10:42:34Z  result  big14way/orbitlaunch-forge broken
+2026-12-22T10:47:12Z  step  big14way/minter install failed
+2026-12-22T10:47:12Z  repo  big14way/minter broken
+2026-12-22T10:52:34Z  heartbeat  heartbeat: still working on big14way/minter
+2026-12-22T10:53:16Z  step  big14way/minter install failed
+2026-12-22T10:53:16Z  repo  big14way/minter broken
+2026-12-22T10:53:19Z  result  big14way/minter broken
+2026-12-22T10:54:11Z  error  big14way/defitokenswapper: ENOSPC: no space left on device, mkdir '~/Developer/doorknock-run/.state/workflow-runs.json.lock.28993.5724cf79-6900-4cf2-9266-c40355c429f5.stage'
+2026-12-22T10:54:11Z  result  big14way/defitokenswapper tool-missing
+2026-12-22T11:04:11Z  heartbeat  heartbeat: still working on big14way/baseverse
+2026-12-22T11:06:03Z  error  big14way/baseverse: the crew workflow for big14way/baseverse ended failed at step scout: gh repo clone big14way/baseverse .work/baseverse -- --depth 1 failed with exit code 1
+2026-12-22T11:06:03Z  result  big14way/baseverse tool-missing
+2026-12-22T11:06:12Z  step  big14way/flareshield install failed
+2026-12-22T11:06:12Z  repo  big14way/flareshield broken
+2026-12-22T11:08:23Z  step  big14way/flareshield install failed
+2026-12-22T11:08:23Z  repo  big14way/flareshield broken
+2026-12-22T11:08:31Z  result  big14way/flareshield broken
+2026-12-22T11:08:58Z  step  big14way/remittance-splitter install passed
+2026-12-22T11:09:04Z  step  big14way/remittance-splitter test failed
+2026-12-22T11:09:07Z  repo  big14way/remittance-splitter broken
+2026-12-22T11:11:29Z  step  big14way/remittance-splitter install passed
+2026-12-22T11:11:35Z  step  big14way/remittance-splitter test failed
+2026-12-22T11:11:38Z  repo  big14way/remittance-splitter broken
+2026-12-22T11:11:40Z  result  big14way/remittance-splitter broken
+2026-12-22T11:12:17Z  step  big14way/Bastion install passed
+2026-12-22T11:12:30Z  step  big14way/Bastion build failed
+2026-12-22T11:12:45Z  repo  big14way/Bastion broken
+2026-12-22T11:15:16Z  error  big14way/Bastion: the crew workflow for big14way/Bastion ended failed at step scout: gh repo clone big14way/Bastion .work/Bastion -- --depth 1 failed with exit code 1
+2026-12-22T11:15:16Z  result  big14way/Bastion tool-missing
+2026-12-22T11:15:46Z  error  big14way/Eventstacks: the crew workflow for big14way/Eventstacks ended failed at step scout: gh repo clone big14way/Eventstacks .work/Eventstacks -- --depth 1 failed with exit code 1
+2026-12-22T11:15:46Z  result  big14way/Eventstacks tool-missing
+2026-12-22T11:16:16Z  error  big14way/streamclarity: the crew workflow for big14way/streamclarity ended failed at step scout: gh repo clone big14way/streamclarity .work/streamclarity -- --depth 1 failed with exit code 1
+2026-12-22T11:16:16Z  result  big14way/streamclarity tool-missing
+2026-12-22T11:16:47Z  error  big14way/crosschain-bridge: the crew workflow for big14way/crosschain-bridge ended failed at step scout: gh repo clone big14way/crosschain-bridge .work/crosschain-bridge -- --depth 1 failed with exit code 1
+2026-12-22T11:16:47Z  result  big14way/crosschain-bridge tool-missing
+2026-12-22T11:17:17Z  error  big14way/yield-rescheduler: the crew workflow for big14way/yield-rescheduler ended failed at step scout: gh repo clone big14way/yield-rescheduler .work/yield-rescheduler -- --depth 1 failed with exit code 1
+2026-12-22T11:17:17Z  result  big14way/yield-rescheduler tool-missing
+2026-12-22T11:17:47Z  error  big14way/verified-nft-marketplace: the crew workflow for big14way/verified-nft-marketplace ended failed at step scout: gh repo clone big14way/verified-nft-marketplace .work/verified-nft-marketplace -- --depth 1 failed with exit code 1
+2026-12-22T11:17:47Z  result  big14way/verified-nft-marketplace tool-missing
+2026-12-22T11:18:17Z  error  big14way/Safe-token-launchpad: the crew workflow for big14way/Safe-token-launchpad ended failed at step scout: gh repo clone big14way/Safe-token-launchpad .work/Safe-token-launchpad -- --depth 1 failed with exit code 1
+2026-12-22T11:18:17Z  result  big14way/Safe-token-launchpad tool-missing
+2026-12-22T11:18:48Z  error  big14way/social-tipping-platform: the crew workflow for big14way/social-tipping-platform ended failed at step scout: gh repo clone big14way/social-tipping-platform .work/social-tipping-platform -- --depth 1 failed with exit code 1
+2026-12-22T11:18:48Z  result  big14way/social-tipping-platform tool-missing
+2026-12-22T11:19:18Z  error  big14way/decentralized-escrow: the crew workflow for big14way/decentralized-escrow ended failed at step scout: gh repo clone big14way/decentralized-escrow .work/decentralized-escrow -- --depth 1 failed with exit code 1
+2026-12-22T11:19:18Z  result  big14way/decentralized-escrow tool-missing
+2026-12-22T11:19:48Z  error  big14way/nft-rental-protocol: the crew workflow for big14way/nft-rental-protocol ended failed at step scout: gh repo clone big14way/nft-rental-protocol .work/nft-rental-protocol -- --depth 1 failed with exit code 1
+2026-12-22T11:19:48Z  result  big14way/nft-rental-protocol tool-missing
+2026-12-22T11:20:18Z  error  big14way/staking-rewards-platform: the crew workflow for big14way/staking-rewards-platform ended failed at step scout: gh repo clone big14way/staking-rewards-platform .work/staking-rewards-platform -- --depth 1 failed with exit code 1
+2026-12-22T11:20:18Z  result  big14way/staking-rewards-platform tool-missing
+2026-12-22T11:20:49Z  error  big14way/securedT: the crew workflow for big14way/securedT ended failed at step scout: gh repo clone big14way/securedT .work/securedT -- --depth 1 failed with exit code 1
+2026-12-22T11:20:49Z  result  big14way/securedT tool-missing
+2026-12-22T11:21:19Z  error  big14way/Earnxhedera: the crew workflow for big14way/Earnxhedera ended failed at step scout: gh repo clone big14way/Earnxhedera .work/Earnxhedera -- --depth 1 failed with exit code 1
+2026-12-22T11:21:19Z  result  big14way/Earnxhedera tool-missing
+2026-12-22T11:21:49Z  error  big14way/afriflow: the crew workflow for big14way/afriflow ended failed at step scout: gh repo clone big14way/afriflow .work/afriflow -- --depth 1 failed with exit code 1
+2026-12-22T11:21:49Z  result  big14way/afriflow tool-missing
+2026-12-22T11:22:20Z  error  big14way/koya-booking: the crew workflow for big14way/koya-booking ended failed at step scout: gh repo clone big14way/koya-booking .work/koya-booking -- --depth 1 failed with exit code 1
+2026-12-22T11:22:20Z  result  big14way/koya-booking tool-missing
+2026-12-22T11:22:50Z  error  big14way/tripsplit: the crew workflow for big14way/tripsplit ended failed at step scout: gh repo clone big14way/tripsplit .work/tripsplit -- --depth 1 failed with exit code 1
+2026-12-22T11:22:50Z  result  big14way/tripsplit tool-missing
+2026-12-22T11:22:50Z  finished  finished: 118 repositories knocked on: 51 still work, 18 stopped working, 29 have nothing to run, 20 could not be checked, 2 repaired, 0 refused by SonarQube.

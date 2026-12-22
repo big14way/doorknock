@@ -1,0 +1,36 @@
+Scope: all 2 workspace projects
+(node:86908) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1507
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1507, reused 1492, downloaded 0, added 242
+Progress: resolved 1507, reused 1492, downloaded 0, added 639
+Progress: resolved 1507, reused 1492, downloaded 0, added 851
+Progress: resolved 1507, reused 1492, downloaded 0, added 910
+Progress: resolved 1507, reused 1492, downloaded 0, added 1138
+Progress: resolved 1507, reused 1492, downloaded 0, added 1285
+Progress: resolved 1507, reused 1492, downloaded 0, added 1505
+Progress: resolved 1507, reused 1492, downloaded 0, added 1507, done
+
+dependencies:
++ @openzeppelin/contracts 5.4.0
++ @reown/appkit 1.8.14
++ @reown/appkit-adapter-wagmi 1.8.14
++ @tanstack/react-query 5.90.9
++ viem 2.39.0
++ wagmi 2.19.4
+
+devDependencies:
++ @commitlint/cli 19.8.1
++ @commitlint/config-conventional 19.8.1
++ husky 9.1.7
++ lint-staged 15.5.2
++ prettier 3.6.2
++ turbo 2.6.1
++ typescript 5.6.3
+
+. prepare$ husky
+. prepare: Done
+Done in 8.5s

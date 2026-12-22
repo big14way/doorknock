@@ -1,0 +1,22 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test test/*.test.js
+
+✔ finds the hosts a list of steps would open (1.117583ms)
+✔ flags a target that is not a web address (0.535042ms)
+✔ reads host names out of free text (0.253791ms)
+✔ a host in the report is allowed, with or without www (0.141541ms)
+✔ a host that is only part of a written one is refused (0.101375ms)
+✔ an invented host is refused (0.0705ms)
+✔ the same replay asked for twice is run once (0.088917ms)
+✔ a replay that never finished does not block a new one for long (0.064916ms)
+✔ outside development, logs carry nothing from the customer site (0.1495ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.31525

@@ -1,0 +1,55 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> web@0.1.0 build
+> next build
+
+▲ Next.js 16.3.6 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in ~/Developer/doorknock-run because it is outside the current Git repository (~/Developer/doorknock-run/.work/steward).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 1022ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.3s
+  Running TypeScript ...
+  Finished TypeScript in 3.2s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/14) ...
+(node:31500) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Generating static pages using 10 workers (3/14) 
+  Generating static pages using 10 workers (6/14) 
+  Generating static pages using 10 workers (10/14) 
+✓ Generating static pages using 10 workers (14/14) in 199ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /activity
+├ ○ /allowances
+├ ○ /approvals
+├ ƒ /c/[token]
+├ ○ /contractor
+├ ○ /contractors
+├ ƒ /dashboard
+├ ○ /decisions
+├ ○ /demo
+├ ○ /escalations
+├ ○ /sdk
+├ ○ /signin
+├ ○ /signup
+└ ○ /treasury
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

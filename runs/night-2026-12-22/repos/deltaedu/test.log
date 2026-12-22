@@ -1,0 +1,14 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> deltaedu@1.0.0 test
+> jest
+
+PASS src/__tests__/components/ErrorBoundary.test.tsx
+PASS src/__tests__/hooks/useStudyTimeTracker.test.tsx
+PASS src/__tests__/lib/env.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        0.651 s, estimated 1 s
+Ran all test suites.

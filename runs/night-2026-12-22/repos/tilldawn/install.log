@@ -1,0 +1,35 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +54
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 54, reused 22, downloaded 10, added 32
+ WARN  Tarball download average speed 26 KiB/s (size 32 KiB) is below 50 KiB/s: https://registry.npmjs.org/@tailwindcss/postcss/-/postcss-4.3.5.tgz (GET)
+Progress: resolved 54, reused 22, downloaded 21, added 43
+Progress: resolved 54, reused 22, downloaded 25, added 47
+Progress: resolved 54, reused 22, downloaded 26, added 48
+Progress: resolved 54, reused 22, downloaded 27, added 49
+Progress: resolved 54, reused 22, downloaded 28, added 49
+Progress: resolved 54, reused 22, downloaded 29, added 51
+Progress: resolved 54, reused 22, downloaded 30, added 51
+Progress: resolved 54, reused 22, downloaded 30, added 52
+Progress: resolved 54, reused 22, downloaded 31, added 52
+Progress: resolved 54, reused 22, downloaded 31, added 53
+Progress: resolved 54, reused 22, downloaded 32, added 53
+Progress: resolved 54, reused 22, downloaded 32, added 54
+Progress: resolved 54, reused 22, downloaded 32, added 54, done
+
+dependencies:
++ motion 15.0.3
++ next 16.5.3
++ react 19.3.1
++ react-dom 19.3.1
+
+devDependencies:
++ @tailwindcss/postcss 4.3.5
++ @types/node 26.6.12
++ @types/react 19.3.4
++ @types/react-dom 19.3.0
++ tailwindcss 4.3.5
++ typescript 7.1.2
+
+Done in 25.4s using pnpm v10.33.0

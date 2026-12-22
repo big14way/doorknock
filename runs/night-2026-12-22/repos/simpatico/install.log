@@ -1,0 +1,41 @@
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +229
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 229, reused 67, downloaded 17, added 84
+ WARN  Tarball download average speed 32 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/earcut/-/earcut-3.2.4.tgz (GET)
+ WARN  Tarball download average speed 11 KiB/s (size 16 KiB) is below 50 KiB/s: https://registry.npmjs.org/pbf/-/pbf-5.1.2.tgz (GET)
+ WARN  Tarball download average speed 20 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-19.3.1.tgz (GET)
+Progress: resolved 229, reused 67, downloaded 75, added 141
+ WARN  Tarball download average speed 3 KiB/s (size 3 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz (GET)
+ WARN  Tarball download average speed 13 KiB/s (size 16 KiB) is below 50 KiB/s: https://registry.npmjs.org/@mapbox/jsonlint-lines-primitives/-/jsonlint-lines-primitives-2.0.3.tgz (GET)
+ WARN  Tarball download average speed 11 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/tinybench/-/tinybench-6.2.2.tgz (GET)
+Progress: resolved 229, reused 67, downloaded 148, added 215
+Progress: resolved 229, reused 67, downloaded 153, added 220
+Progress: resolved 229, reused 67, downloaded 154, added 220
+Progress: resolved 229, reused 67, downloaded 155, added 222
+Progress: resolved 229, reused 67, downloaded 156, added 222
+Progress: resolved 229, reused 67, downloaded 157, added 224
+Progress: resolved 229, reused 67, downloaded 158, added 224
+Progress: resolved 229, reused 67, downloaded 159, added 226
+Progress: resolved 229, reused 67, downloaded 160, added 226
+Progress: resolved 229, reused 67, downloaded 160, added 227
+Progress: resolved 229, reused 67, downloaded 161, added 228
+Progress: resolved 229, reused 67, downloaded 162, added 228
+Progress: resolved 229, reused 67, downloaded 162, added 229
+Progress: resolved 229, reused 67, downloaded 162, added 229, done
+
+devDependencies:
++ @simpatico/actions 0.1.0 <- packages/actions
++ @simpatico/agents 0.1.0 <- packages/agents
++ @simpatico/core 0.1.0 <- packages/core
++ @simpatico/engine 0.1.0 <- packages/engine
++ @simpatico/qloo 0.1.0 <- packages/qloo
++ @simpatico/store 0.1.0 <- packages/store
++ @types/node 22.20.5
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 5.0.5
+
+Done in 27.9s using pnpm v10.33.0

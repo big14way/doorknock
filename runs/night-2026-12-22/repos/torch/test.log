@@ -1,0 +1,112 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> torch@0.1.0 test
+> npm run test -w contracts
+
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @torch/contracts@0.1.0 test
+> hardhat test
+
+
+
+  TorchFdcConsumer
+    ✔ binds a position to the exact exchange order the vault recorded (1042ms)
+    ✔ rejects a proof for a different order id than the position stored
+    ✔ rejects a real fill of the wrong market
+    ✔ rejects a real fill of the wrong direction
+    ✔ accepts a netting label: 'Close Long' backs a SHORT position (a sell is a sell)
+    ✔ still rejects a sell-class label on a LONG position
+    ✔ refuses an unverified proof outright
+    ✔ pins every request parameter, not just the URL
+    ✔ lets a fill back at most one position, and a position be bound once
+    ✔ refuses a position that has no exchange order id
+    ✔ does not attest the same latest-fill order id twice
+    ✔ keeps the standalone and position-bound namespaces independent
+    ✔ rejects a looser transform on the standalone path
+    ✔ does NOT check price, size or timestamp against the position
+    ✔ renders order ids as digits only, so the rebuilt transform cannot be injected
+
+  TorchVault x smart-contract account (FSA shape)
+    ✔ funds margin with one atomic batch: approve + deposit
+    ✔ runs the whole lifecycle through the contract account: open, fill, close, withdraw
+    ✔ keys margin and positions to the account address, not its controller
+    ✔ surfaces vault reverts through the batch atomically
+
+  TorchTeeExecutor
+    ✔ accepts a fill the enclave signed, and passes it to the vault (52ms)
+    ✔ rejects a price the enclave did not sign — the operator cannot substitute a number
+    ✔ rejects a signature from a key Flare does not attest
+    ✔ will not replay one attestation onto a second position
+    ✔ only the agent may relay, even with a valid signature
+    ✔ forwards the non-price paths from the agent, unchanged
+    ✔ blocks the non-price paths from anyone else
+    ✔ refuses to confirm at all while no machine is attested for the extension
+    ✔ follows the enclave across a restart, with no owner action
+    ✔ stops trusting a key once Flare stops attesting it
+    ✔ will not accept a machine attested for somebody else's extension
+    oracle clamp
+      ✔ stores the oracle price when the venue filled worse for a long
+      ✔ keeps the venue price when it was already better for a long
+      ✔ clamps the other way for a short
+      ✔ normalises feed decimals the way the vault does
+      ✔ reports both prices, so the clamp is checkable from the log
+      ✔ still refuses a price the enclave did not sign, clamp or no clamp
+    markets the venue does not list
+      ✔ settles at the oracle price the contract reads, with no caller input
+      ✔ takes no price argument at all — the operator cannot name one
+      ✔ reverts rather than settling at zero when the oracle is unusable
+      ✔ is agent-only, like every other path
+
+  TorchVault
+    ✔ handles deposit and withdraw
+    ✔ opens a position via executor fill and charges the open fee
+    ✔ rejects executor prices outside the FTSO band
+    ✔ settles a profitable long from the insurance fund
+    ✔ settles a losing short and grows the insurance fund
+    ✔ liquidates only when equity is below maintenance margin
+    ✔ lets the user cancel an unfilled request
+    ✔ blocks non-executor settlement
+
+  TorchVaultV2
+    ✔ lets the owner set triggers and rejects inverted ones
+    ✔ refuses an executor trigger-close when no trigger was crossed
+    ✔ settles a crossed stop-loss, re-verified against FTSO on-chain
+    ✔ settles a crossed take-profit for a short
+    ✔ enforces the per-position notional cap at request time
+    ✔ enforces the global open-notional cap at fill time and releases on settle
+    ✔ routes the close fee to the treasury on a WINNING close
+    ✔ emits PayoutCapped when the insurance fund cannot cover full profit
+    ✔ lets the owner sweep the insurance fund (v1 stranded it)
+    ✔ conserves FXRP across a full winner settle
+    ✔ refuses a settlement price shaded against the user, inside the band
+    ✔ refuses an entry price shaded against the user
+    ✔ decides liquidation at the oracle, not at the executor's price
+    ✔ still settles a stop-loss when price gaps well past the trigger
+    ✔ lets a user exit while paused, but blocks new exposure
+    ✔ treats a zero oracle price as stale instead of bricking the position
+    ✔ bounds the owner's parameter setters
+    ✔ lets a user retract their own close request
+    ✔ lets a user settle at the oracle when the executor never answers
+    ✔ will not let anyone else self-close your position
+    ✔ bounds the self-close delay so the trap cannot be recreated
+    ✔ keeps cancel free until the executor accepts the request
+    ✔ stops a user cancelling out from under a live hedge
+    ✔ clears the accept stamp once the fill lands
+    ✔ only the executor can accept, and only a pending request
+    ✔ bounds the accept timeout
+
+  TorchVaultV3 settlement gate
+    ✔ blocks a profitable close until the validators bound the fill
+    ✔ settles the same close the moment the binding exists
+    ✔ a binding for a DIFFERENT oid does not open the gate
+    ✔ after attestGrace an unattested winner settles, loudly
+    ✔ losers settle immediately — losses pay INTO the fund and need no proof
+    ✔ oracle-path fills (no venue, oid 0) are never gated
+    ✔ selfClose can never be trapped by the gate (grace <= selfCloseDelay)
+    ✔ the grace bound is enforced: attestGrace cannot exceed selfCloseDelay
+    ✔ with no consumer bound the gate is off (deploy-order safety)
+
+
+  83 passing (1s)
+

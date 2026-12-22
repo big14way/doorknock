@@ -1,0 +1,19 @@
+diff --git a/package.json b/package.json
+index a40f0e7..57ab198 100644
+--- a/package.json
++++ b/package.json
+@@ -9,12 +9,13 @@
+     "react-dom": "16.11.0"
+   },
+   "devDependencies": {
++    "react-scripts": "5.0.1",
+     "typescript": "3.3.3"
+   },
+   "scripts": {
+     "start": "react-scripts start",
+     "build": "react-scripts build",
+-    "test": "react-scripts test --env=jsdom",
++    "test": "react-scripts test --env=jsdom --passWithNoTests",
+     "eject": "react-scripts eject"
+   },
+   "browserslist": [

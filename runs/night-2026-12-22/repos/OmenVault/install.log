@@ -1,0 +1,106 @@
+Scope: all 8 workspace projects
+(node:19233) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +830
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 830, reused 0, downloaded 37, added 37
+Progress: resolved 830, reused 0, downloaded 69, added 69
+Progress: resolved 830, reused 0, downloaded 96, added 96
+Progress: resolved 830, reused 0, downloaded 109, added 110
+Progress: resolved 830, reused 0, downloaded 135, added 137
+Progress: resolved 830, reused 0, downloaded 155, added 157
+Progress: resolved 830, reused 0, downloaded 202, added 205
+Progress: resolved 830, reused 0, downloaded 240, added 241
+Progress: resolved 830, reused 0, downloaded 297, added 300
+Progress: resolved 830, reused 0, downloaded 342, added 345
+Progress: resolved 830, reused 0, downloaded 365, added 370
+Progress: resolved 830, reused 0, downloaded 420, added 423
+Progress: resolved 830, reused 0, downloaded 442, added 448
+Progress: resolved 830, reused 0, downloaded 455, added 463
+Progress: resolved 830, reused 0, downloaded 482, added 490
+Progress: resolved 830, reused 0, downloaded 508, added 515
+Progress: resolved 830, reused 0, downloaded 577, added 584
+Progress: resolved 830, reused 0, downloaded 670, added 676
+Progress: resolved 830, reused 0, downloaded 735, added 741
+Progress: resolved 830, reused 0, downloaded 751, added 759
+Progress: resolved 830, reused 0, downloaded 785, added 793
+Progress: resolved 830, reused 0, downloaded 814, added 822
+Progress: resolved 830, reused 0, downloaded 817, added 825
+Progress: resolved 830, reused 0, downloaded 818, added 825
+Progress: resolved 830, reused 0, downloaded 818, added 826
+Progress: resolved 830, reused 0, downloaded 819, added 827
+Progress: resolved 830, reused 0, downloaded 820, added 828
+Progress: resolved 830, reused 0, downloaded 821, added 828
+Progress: resolved 830, reused 0, downloaded 821, added 829
+Progress: resolved 830, reused 0, downloaded 822, added 829
+Progress: resolved 830, reused 0, downloaded 822, added 830, done
+.../node_modules/unrs-resolver postinstall$ napi-postinstall unrs-resolver 1.11.1 check
+.../node_modules/bufferutil install$ node-gyp-build
+.../node_modules/utf-8-validate install$ node-gyp-build
+.../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+.../keccak@3.0.4/node_modules/keccak install$ node-gyp-build || exit 0
+.../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+.../sharp@0.34.5/node_modules/sharp install$ node install/check.js || npm run build
+.../node_modules/unrs-resolver postinstall: Done
+.../keccak@3.0.4/node_modules/keccak install: gyp info it worked if it ends with ok
+.../keccak@3.0.4/node_modules/keccak install: gyp info using node-gyp@10.2.0
+.../keccak@3.0.4/node_modules/keccak install: gyp info using node@26.8.1 | darwin | arm64
+.../keccak@3.0.4/node_modules/keccak install: gyp info find Python using Python version 3.14.7 found at "/opt/homebrew/opt/python@3.14/bin/python3.14"
+.../node_modules/bufferutil install: Done
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn /opt/homebrew/opt/python@3.14/bin/python3.14
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args [
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '~/.cache/node/corepack/v1/pnpm/9.12.0/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args 'binding.gyp',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-f',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args 'make',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '~/Developer/doorknock-run/.work/OmenVault/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak/build/config.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '~/.cache/node/corepack/v1/pnpm/9.12.0/dist/node_modules/node-gyp/addon.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '~/Library/Caches/node-gyp/26.8.1/include/node/common.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dlibrary=shared_library',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dvisibility=default',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dnode_root_dir=~/Library/Caches/node-gyp/26.8.1',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dnode_gyp_dir=~/.cache/node/corepack/v1/pnpm/9.12.0/dist/node_modules/node-gyp',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dnode_lib_file=~/Library/Caches/node-gyp/26.8.1/<(target_arch)/node.lib',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dmodule_root_dir=~/Developer/doorknock-run/.work/OmenVault/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Dnode_engine=v8',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '--depth=.',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '--no-parallel',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '--generator-output',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args 'build',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args '-Goutput_dir=.'
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args ]
+.../node_modules/utf-8-validate install: Done
+.../sharp@0.34.5/node_modules/sharp install: Done
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn make
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../keccak@3.0.4/node_modules/keccak install:   CC(target) Release/obj.target/keccak/src/libkeccak-64/KeccakSpongeWidth1600.o
+.../keccak@3.0.4/node_modules/keccak install:   CC(target) Release/obj.target/keccak/src/libkeccak-64/KeccakP-1600-opt64.o
+.../keccak@3.0.4/node_modules/keccak install:   LIBTOOL-STATIC Release/keccak.a
+.../keccak@3.0.4/node_modules/keccak install:   CXX(target) Release/obj.target/addon/src/addon.o
+.../keccak@3.0.4/node_modules/keccak install: In file included from ../src/addon.cc:1:
+.../keccak@3.0.4/node_modules/keccak install: In file included from ~/Developer/doorknock-run/.work/OmenVault/node_modules/.pnpm/node-addon-api@2.0.2/node_modules/node-addon-api/napi.h:4:
+.../keccak@3.0.4/node_modules/keccak install: In file included from ~/Library/Caches/node-gyp/26.8.1/include/node/node_api.h:12:
+.../keccak@3.0.4/node_modules/keccak install: In file included from ~/Library/Caches/node-gyp/26.8.1/include/node/js_native_api.h:5:
+.../keccak@3.0.4/node_modules/keccak install: In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/stdbool.h:25:
+.../keccak@3.0.4/node_modules/keccak install: In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:15:
+.../keccak@3.0.4/node_modules/keccak install: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__configuration/availability.h:204:4: warning: "The selected platform is no longer supported by libc++." [-W#warnings]
+.../keccak@3.0.4/node_modules/keccak install:   204 | #  warning "The selected platform is no longer supported by libc++."
+.../keccak@3.0.4/node_modules/keccak install:       |    ^
+.../keccak@3.0.4/node_modules/keccak install: 1 warning generated.
+.../keccak@3.0.4/node_modules/keccak install:   SOLINK_MODULE(target) Release/addon.node
+.../keccak@3.0.4/node_modules/keccak install: ld: warning: object file (~/Developer/doorknock-run/.work/OmenVault/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak/build/Release/keccak.a[2](KeccakSpongeWidth1600.o)) was built for newer 'macOS' version (13.5) than being linked (11.0)
+.../keccak@3.0.4/node_modules/keccak install: ld: warning: object file (~/Developer/doorknock-run/.work/OmenVault/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak/build/Release/keccak.a[3](KeccakP-1600-opt64.o)) was built for newer 'macOS' version (13.5) than being linked (11.0)
+.../keccak@3.0.4/node_modules/keccak install: gyp info ok 
+.../keccak@3.0.4/node_modules/keccak install: Done
+
+devDependencies:
++ concurrently 9.2.1
++ prettier 3.8.3
++ typescript 5.9.3
+
+Done in 42.2s

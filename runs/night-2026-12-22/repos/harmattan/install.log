@@ -1,0 +1,45 @@
+Scope: all 5 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +109
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 109, reused 72, downloaded 10, added 82
+ WARN  Tarball download average speed 19 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-19.2.9.tgz (GET)
+ WARN  Tarball download average speed 14 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/ripple-address-codec/-/ripple-address-codec-5.0.1.tgz (GET)
+ WARN  Tarball download average speed 31 KiB/s (size 41 KiB) is below 50 KiB/s: https://registry.npmjs.org/ripple-keypairs/-/ripple-keypairs-3.1.0.tgz (GET)
+Progress: resolved 109, reused 72, downloaded 25, added 97
+ WARN  Tarball download average speed 16 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/ws/-/ws-8.22.1.tgz (GET)
+ WARN  Tarball download average speed 24 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz (GET)
+Progress: resolved 109, reused 72, downloaded 30, added 102
+Progress: resolved 109, reused 72, downloaded 34, added 106
+Progress: resolved 109, reused 72, downloaded 35, added 106
+Progress: resolved 109, reused 72, downloaded 35, added 107
+Progress: resolved 109, reused 72, downloaded 36, added 107
+Progress: resolved 109, reused 72, downloaded 36, added 108
+Progress: resolved 109, reused 72, downloaded 37, added 108
+Progress: resolved 109, reused 72, downloaded 37, added 109
+Progress: resolved 109, reused 72, downloaded 37, added 109, done
+
+dependencies:
++ @ai-sdk/anthropic 4.0.98
++ ai 7.0.164
++ dotenv 18.0.9
++ ripple-binary-codec 2.11.0
++ ripple-keypairs 3.1.0
++ xrpl 5.3.0
++ zod 4.6.7
+
+devDependencies:
++ @types/node 26.6.6
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 5.1.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.28.2.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 22.3s using pnpm v10.33.0

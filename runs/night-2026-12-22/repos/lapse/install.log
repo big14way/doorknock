@@ -1,0 +1,51 @@
+Scope: all 3 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +506
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 506, reused 0, downloaded 40, added 38
+ WARN  Tarball download average speed 36 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/tweetnacl/-/tweetnacl-1.0.3.tgz (GET)
+Progress: resolved 506, reused 0, downloaded 114, added 113
+ WARN  Tarball download average speed 26 KiB/s (size 56 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-addon-api/-/node-addon-api-5.1.0.tgz (GET)
+ WARN  Tarball download average speed 49 KiB/s (size 61 KiB) is below 50 KiB/s: https://registry.npmjs.org/rpc-websockets/-/rpc-websockets-9.3.9.tgz (GET)
+Progress: resolved 506, reused 0, downloaded 137, added 138
+Progress: resolved 506, reused 0, downloaded 174, added 175
+Progress: resolved 506, reused 0, downloaded 204, added 206
+ WARN  Tarball download average speed 9 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/slow-redact/-/slow-redact-0.3.2.tgz (GET)
+Progress: resolved 506, reused 0, downloaded 259, added 261
+Progress: resolved 506, reused 0, downloaded 282, added 284
+ WARN  Tarball download average speed 41 KiB/s (size 188 KiB) is below 50 KiB/s: https://registry.npmjs.org/@reown/appkit/-/appkit-1.8.21.tgz (GET)
+Progress: resolved 506, reused 0, downloaded 355, added 358
+Progress: resolved 506, reused 0, downloaded 380, added 383
+Progress: resolved 506, reused 0, downloaded 405, added 407
+Progress: resolved 506, reused 0, downloaded 438, added 440
+Progress: resolved 506, reused 0, downloaded 470, added 471
+Progress: resolved 506, reused 0, downloaded 487, added 489
+Progress: resolved 506, reused 0, downloaded 491, added 495
+Progress: resolved 506, reused 0, downloaded 493, added 497
+Progress: resolved 506, reused 0, downloaded 494, added 497
+Progress: resolved 506, reused 0, downloaded 494, added 498
+Progress: resolved 506, reused 0, downloaded 497, added 501
+Progress: resolved 506, reused 0, downloaded 498, added 501
+Progress: resolved 506, reused 0, downloaded 498, added 502
+Progress: resolved 506, reused 0, downloaded 499, added 502
+Progress: resolved 506, reused 0, downloaded 500, added 504
+Progress: resolved 506, reused 0, downloaded 501, added 504
+Progress: resolved 506, reused 0, downloaded 501, added 505
+Progress: resolved 506, reused 0, downloaded 502, added 505
+Progress: resolved 506, reused 0, downloaded 502, added 506
+Progress: resolved 506, reused 0, downloaded 502, added 506, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/.bin/lapse. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/lapse/packages/core/dist/cli.js'
+
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/.bin/lapse. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/@lapse/core/dist/cli.js'
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.21, bufferutil@4.2.0,             │
+│   secp256k1@5.0.1, utf-8-validate@6.1.0.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 38.9s using pnpm v10.33.0

@@ -1,0 +1,32 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> veriluxe@0.1.0 build
+> next build
+
+ ⚠ Warning: Found multiple lockfiles. Selecting ~/Developer/doorknock-run/package-lock.json.
+   Consider removing the lockfiles at:
+   * ~/Developer/doorknock-run/.work/VeriLuxe/frontend/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.4.2
+
+   Creating an optimized production build ...
+(node:26086) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:26123) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ Compiled successfully in 9.0s
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/components/modules/dapp/VerifyForm.tsx
+13:39  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+19:40  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

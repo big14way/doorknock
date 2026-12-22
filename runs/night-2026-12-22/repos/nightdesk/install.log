@@ -1,0 +1,27 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +30
+++++++++++++++++++++++++++++++
+Progress: resolved 30, reused 17, downloaded 11, added 28
+Progress: resolved 30, reused 17, downloaded 12, added 29
+Progress: resolved 30, reused 17, downloaded 13, added 29
+Progress: resolved 30, reused 17, downloaded 13, added 30
+Progress: resolved 30, reused 17, downloaded 13, added 30, done
+
+dependencies:
++ grammy 1.46.0
++ viem 2.57.7
+
+devDependencies:
++ @types/node 20.19.41
++ tsx 4.23.12
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.28.2.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 5.4s using pnpm v10.33.0

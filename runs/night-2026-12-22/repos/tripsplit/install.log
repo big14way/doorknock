@@ -1,0 +1,6 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn tarball tarball data for @agentvault/playwright@https://app.agentvault.io/sdk/agentvault-playwright.tgz (sha512-XmBGudWgIQZSBcy7NR+rQn/9DDtlGW+vHqeYZl3ttv6xbIXmHhpHkq659NvE2ZQ8hW83Xhr4OYV/gP9SVmsriA==) seems to be corrupted. Trying again.
+npm warn tarball tarball data for @agentvault/playwright@https://app.agentvault.io/sdk/agentvault-playwright.tgz (sha512-XmBGudWgIQZSBcy7NR+rQn/9DDtlGW+vHqeYZl3ttv6xbIXmHhpHkq659NvE2ZQ8hW83Xhr4OYV/gP9SVmsriA==) seems to be corrupted. Trying again.
+npm error code EINTEGRITY
+npm error sha512-XmBGudWgIQZSBcy7NR+rQn/9DDtlGW+vHqeYZl3ttv6xbIXmHhpHkq659NvE2ZQ8hW83Xhr4OYV/gP9SVmsriA== integrity checksum failed when using sha512: wanted sha512-XmBGudWgIQZSBcy7NR+rQn/9DDtlGW+vHqeYZl3ttv6xbIXmHhpHkq659NvE2ZQ8hW83Xhr4OYV/gP9SVmsriA== but got sha512-gZ6OgqowJNTHLfYot0x5zRtKJYzda/riW2CRmpAdkXT8gouw8C0R+1ka4MSkpQX1SbcUox2XwXwr8V/fF0581g==. (307725 bytes)
+npm error A complete log of this run can be found in: ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T09_23_41_986Z-debug-0.log

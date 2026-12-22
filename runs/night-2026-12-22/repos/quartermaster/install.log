@@ -1,0 +1,39 @@
+Scope: all 17 workspace projects
+ WARN  There are cyclic workspace dependencies: ~/Developer/doorknock-run/.work/quartermaster/apps/sim, ~/Developer/doorknock-run/.work/quartermaster/packages/runtime
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +214
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 214, reused 0, downloaded 54, added 53
+Progress: resolved 214, reused 0, downloaded 120, added 120
+ WARN  Tarball download average speed 2 KiB/s (size 2 KiB) is below 50 KiB/s: https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.0.tgz (GET)
+ WARN  Tarball download average speed 2 KiB/s (size 4 KiB) is below 50 KiB/s: https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz (GET)
+Progress: resolved 214, reused 0, downloaded 142, added 143
+Progress: resolved 214, reused 0, downloaded 166, added 167
+ WARN  Tarball download average speed 25 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.5.tgz (GET)
+Progress: resolved 214, reused 0, downloaded 194, added 194
+Progress: resolved 214, reused 0, downloaded 200, added 201
+Progress: resolved 214, reused 0, downloaded 203, added 204
+Progress: resolved 214, reused 0, downloaded 204, added 205
+Progress: resolved 214, reused 0, downloaded 205, added 206
+Progress: resolved 214, reused 0, downloaded 206, added 207
+ WARN  Tarball download average speed 41 KiB/s (size 353 KiB) is below 50 KiB/s: https://registry.npmjs.org/@noble/curves/-/curves-1.9.7.tgz (GET)
+Progress: resolved 214, reused 0, downloaded 209, added 209
+Progress: resolved 214, reused 0, downloaded 210, added 212
+Progress: resolved 214, reused 0, downloaded 211, added 212
+Progress: resolved 214, reused 0, downloaded 211, added 214, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+dependencies:
++ @qm/core 0.1.0 <- packages/core
++ @qm/metal 0.1.0 <- packages/metal
+
+devDependencies:
++ @types/express 5.0.6
++ @types/node 24.10.1
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 3.2.4
+
+Done in 14.4s using pnpm v10.33.0

@@ -1,0 +1,44 @@
+
+> shadow-desk@0.1.0 test ~/Developer/doorknock-run/.work/shadow-desk
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m~/Developer/doorknock-run/.work/shadow-desk[39m
+
+ [32m✓[39m test/core/tape.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m test/core/contact.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/core/zip321.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/core/money.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m test/core/state.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m test/worker/parse.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/core/unified.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+[90mstderr[2m | test/worker/loop.test.ts[2m > [22m[2mworker loop[2m > [22m[2mrecords a failed settlement and retries later instead of giving up
+[22m[39m[worker] settle zbaahh2ud24c55dqztujzhmcli: lightwalletd unreachable
+
+[90mstderr[2m | test/worker/loop.test.ts[2m > [22m[2mworker loop[2m > [22m[2mrecords a failed settlement and retries later instead of giving up
+[22m[39m[worker] settle zbaahh2ud24c55dqztujzhmcli: lightwalletd unreachable
+
+ [32m✓[39m test/server/api.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m test/worker/loop.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1039[2mms[22m[39m
+   [32m✓[39m worker loop [2m(4)[22m
+     [33m[2m✓[22m[39m runs the arbiter side of the DKG with the real backend (fake frost-client)[33m 941[2mms[22m[39m
+ [32m✓[39m test/worker/settle.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 6998[2mms[22m[39m
+   [32m✓[39m settle (with fake tools) [2m(13)[22m
+     [33m[2m✓[22m[39m creates, signs, proves, combines and broadcasts a release[33m 1446[2mms[22m[39m
+     [33m[2m✓[22m[39m has the arbiter co-sign a dispute release after checking the SIGHASH[33m 494[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to sign when the session message is not the SIGHASH[33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m runs one FROST session per spend[33m 475[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at sync without signing a new transaction[33m 467[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at create without signing a new transaction[33m 512[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at zcash-sign without signing a new transaction[33m 512[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at coordinator without signing a new transaction[33m 564[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at prove without signing a new transaction[33m 506[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at combine without signing a new transaction[33m 518[2mms[22m[39m
+     [33m[2m✓[22m[39m resumes after a crash at send without signing a new transaction[33m 562[2mms[22m[39m
+     [33m[2m✓[22m[39m returns the saved txid without touching the tools once broadcast[33m 431[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m101 passed[39m[22m[90m (101)[39m
+[2m   Start at [22m 07:53:19
+[2m   Duration [22m 7.29s[2m (tests 87%, transform 10%, import 2%)[22m
+

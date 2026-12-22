@@ -1,0 +1,60 @@
+
+> paperstall-app@ test ~/Developer/doorknock-run/.work/stellar-creator-store/app
+> node --import tsx --test tests/*.test.ts
+
+✔ accepts a passkey assertion signed by the wallet's on-chain signer (2.456042ms)
+✔ refuses a passkey assertion for the wrong challenge, origin, site or without verification (0.674042ms)
+✔ refuses a passkey that doesn't sign for the wallet (0.514625ms)
+✔ refuses a tampered passkey signature (0.382ms)
+✔ Stellar wallet sign-in: accepts the account's signature, refuses anyone else's (40.295958ms)
+✔ records the wallet and passkey credential a creation made (2.316291ms)
+✔ ignores wallets made another way, so nobody can claim a second wallet for someone's passkey (1.508459ms)
+✔ ignores anything that isn't a wallet creation (0.205209ms)
+✔ fills in a birth the public indexer hasn't recorded yet (0.406833ms)
+✔ keeps the public indexer's answer when it is already complete, or when we know nothing (0.2975ms)
+✔ sqlite: rate limits count per window and survive reopening the database (10.527292ms)
+✔ sqlite: a sign-in challenge works once, and not after it expires (5.2455ms)
+✔ sqlite: shop handles are unique (4.921708ms)
+✔ sqlite: a payout address is private to its wallet, replaced on change and removable (5.762875ms)
+✔ sqlite: publishing a draft and recording a purchase (9.505709ms)
+✔ a classic G-address is saved as it is (3.861458ms)
+✔ an exchange address and a number memo become one M-address that keeps both (3.156125ms)
+✔ an M-address is read back into its account and memo (0.886958ms)
+✔ smart-wallet addresses, text memos, oversized memos and junk are refused with a reason (0.271167ms)
+✔ the check refuses an account that does not exist (12.924375ms)
+✔ the check refuses an account without Circle's USDC, and accepts one with it (1.226625ms)
+✔ the check says so when Stellar cannot be reached (0.345542ms)
+✔ sponsors a smart wallet buying from our store (2.287875ms)
+✔ sponsors deploying a wallet from the approved code only (0.950125ms)
+✔ sponsors creators listing, editing and claiming from a smart wallet (1.183ms)
+✔ refuses listing for a plain account (0.488917ms)
+✔ sponsors paying out a held share to anyone, since it only ever pays the named address (0.180875ms)
+✔ sponsors a smart wallet sending its own USDC (cash-out to an anchor) (1.215541ms)
+✔ refuses USDC transfers not signed by the sending smart wallet (1.816208ms)
+✔ refuses any other contract or function (1.271417ms)
+✔ a sponsored call proves only the wallet the contract checked (2.203125ms)
+✔ refuses extra signatures for anyone but the wallet the call acts for (1.5095ms)
+✔ refuses malformed arguments instead of throwing (0.237833ms)
+✔ refuses a buyer that is a plain account, so the sponsor can never be the buyer (0.302625ms)
+✔ refuses authorization the sponsor would grant just by paying the fee (1.509458ms)
+✔ refuses a call with no signatures (1.083084ms)
+✔ decode accepts the kit's { func, auth } and rejects anything else (2.199417ms)
+✔ fee-bumps a Stellar wallet buying for itself (7.423875ms)
+✔ refuses to fee-bump anything else (5.841417ms)
+✔ never fee-bumps the sponsor's own transactions (1.038ms)
+✔ pays a fee close to what the simulation needs, a little above or below (11.271625ms)
+✔ refuses a fee far above what the call needs (2.117792ms)
+✔ a PDF keeps its pages and carries the buyer's receipt (29.803958ms)
+✔ two buyers get different copies of the same PDF (4.725917ms)
+✔ a ZIP keeps every file and gains a receipt (3.495625ms)
+✔ other files, and files that can't be opened, are served as uploaded (3.822333ms)
+✔ recognises the raster formats we show (0.687917ms)
+✔ refuses SVG, HTML and anything else, whatever the browser called it (0.138875ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 894.971417

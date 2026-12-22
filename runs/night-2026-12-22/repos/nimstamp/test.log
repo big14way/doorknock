@@ -1,0 +1,22 @@
+
+> nimstamp@0.1.0 test ~/Developer/doorknock-run/.work/nimstamp
+> pnpm -r test
+
+Scope: 2 of 3 workspace projects
+packages/api test$ vitest run
+packages/web test$ vitest run --passWithNoTests
+packages/api test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/nimstamp/packages/api[39m
+packages/web test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/nimstamp/packages/web[39m
+packages/web test: No test files found, exiting with code 0
+packages/web test: [2minclude: [22m[33m**/*.{test,spec}.?(c|m)[jt]s?(x)[39m
+packages/web test: [2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/dist/**[2m, [22m**/cypress/**[2m, [22m**/.{idea,git,cache,output,temp}/**[2m, [22m**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*[39m
+packages/web test: Done
+packages/api test:  [32m✓[39m test/memo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+packages/api test:  [32m✓[39m test/address.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+packages/api test:  [32m✓[39m test/matching.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+packages/api test:  [32m✓[39m test/verify.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+packages/api test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+packages/api test: [2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+packages/api test: [2m   Start at [22m 07:42:33
+packages/api test: [2m   Duration [22m 343ms[2m (transform 101ms, setup 0ms, collect 195ms, tests 47ms, environment 0ms, prepare 214ms)[22m
+packages/api test: Done

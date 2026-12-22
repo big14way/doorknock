@@ -1,0 +1,28 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> indigo-yard@0.1.0 test
+> node --test test/
+
+✔ a square can be folded four ways, a half-sheet two ways (1.053542ms)
+✔ a diagonal fold leaves a triangle with one neat fold (0.126958ms)
+✔ folding in half twice stacks four layers on one quarter (0.212042ms)
+✔ one knot on a quarter-folded cloth leaves four light circles (20.825917ms)
+✔ the top face of a packet is the cloth that the last fold laid there (0.171375ms)
+✔ a cloth turned a quarter still matches (13.113709ms)
+✔ every order makes a cloth with a pattern on it (67.579833ms)
+✔ every resist in an order sits on the folded packet (0.189041ms)
+✔ every order can be made in full with the tools in the yard (439.092125ms)
+✔ a knot a little out of place pays in part, one well out does not pay (53.857958ms)
+✔ the wrong cloth never earns two stars (991.942166ms)
+✔ a lazy cloth earns nothing, a pale one earns less, and the judge says why (507.523792ms)
+✔ the cloth of the day is the same all day and changes with the date (74.466125ms)
+✔ walk-in customers keep coming with cloths that have a pattern (102.324292ms)
+✔ feats match the manifest and are earned at the right moments (1.240625ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2303.688167

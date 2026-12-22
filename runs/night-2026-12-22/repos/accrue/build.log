@@ -1,0 +1,1852 @@
+
+> accrue@0.1.0 build ~/Developer/doorknock-run/.work/accrue
+> pnpm -r --filter './packages/**' build
+
+Scope: 6 of 8 workspace projects
+packages/contracts build$ forge build
+packages/sdk build$ tsc -p tsconfig.json
+packages/contracts build: Missing dependencies found. Installing now...
+packages/contracts build: Submodule 'packages/contracts/lib/forge-std' (https://github.com/foundry-rs/forge-std) registered for path 'lib/forge-std'
+packages/contracts build: Submodule 'packages/contracts/lib/openzeppelin-contracts' (https://github.com/OpenZeppelin/openzeppelin-contracts) registered for path 'lib/openzeppelin-contracts'
+packages/contracts build: Cloning into '~/Developer/doorknock-run/.work/accrue/packages/contracts/lib/forge-std'...
+packages/contracts build: remote: Enumerating objects: 3393, done.        
+packages/contracts build: remote: Counting objects:   0% (1/609)        
+packages/contracts build: remote: Counting objects:   1% (7/609)        
+packages/contracts build: remote: Counting objects:   2% (13/609)        
+packages/contracts build: remote: Counting objects:   3% (19/609)        
+packages/contracts build: remote: Counting objects:   4% (25/609)        
+packages/contracts build: remote: Counting objects:   5% (31/609)        
+packages/contracts build: remote: Counting objects:   6% (37/609)        
+packages/contracts build: remote: Counting objects:   7% (43/609)        
+packages/contracts build: remote: Counting objects:   8% (49/609)        
+packages/contracts build: remote: Counting objects:   9% (55/609)        
+packages/contracts build: remote: Counting objects:  10% (61/609)        
+packages/contracts build: remote: Counting objects:  11% (67/609)        
+packages/contracts build: remote: Counting objects:  12% (74/609)        
+packages/contracts build: remote: Counting objects:  13% (80/609)        
+packages/contracts build: remote: Counting objects:  14% (86/609)        
+packages/contracts build: remote: Counting objects:  15% (92/609)        
+packages/contracts build: remote: Counting objects:  16% (98/609)        
+packages/contracts build: remote: Counting objects:  17% (104/609)        
+packages/contracts build: remote: Counting objects:  18% (110/609)        
+packages/contracts build: remote: Counting objects:  19% (116/609)        
+packages/contracts build: remote: Counting objects:  20% (122/609)        
+packages/contracts build: remote: Counting objects:  21% (128/609)        
+packages/contracts build: remote: Counting objects:  22% (134/609)        
+packages/contracts build: remote: Counting objects:  23% (141/609)        
+packages/contracts build: remote: Counting objects:  24% (147/609)        
+packages/contracts build: remote: Counting objects:  25% (153/609)        
+packages/contracts build: remote: Counting objects:  26% (159/609)        
+packages/contracts build: remote: Counting objects:  27% (165/609)        
+packages/contracts build: remote: Counting objects:  28% (171/609)        
+packages/contracts build: remote: Counting objects:  29% (177/609)        
+packages/contracts build: remote: Counting objects:  30% (183/609)        
+packages/contracts build: remote: Counting objects:  31% (189/609)        
+packages/contracts build: remote: Counting objects:  32% (195/609)        
+packages/contracts build: remote: Counting objects:  33% (201/609)        
+packages/contracts build: remote: Counting objects:  34% (208/609)        
+packages/contracts build: remote: Counting objects:  35% (214/609)        
+packages/contracts build: remote: Counting objects:  36% (220/609)        
+packages/contracts build: remote: Counting objects:  37% (226/609)        
+packages/contracts build: remote: Counting objects:  38% (232/609)        
+packages/contracts build: remote: Counting objects:  39% (238/609)        
+packages/contracts build: remote: Counting objects:  40% (244/609)        
+packages/contracts build: remote: Counting objects:  41% (250/609)        
+packages/contracts build: remote: Counting objects:  42% (256/609)        
+packages/contracts build: remote: Counting objects:  43% (262/609)        
+packages/contracts build: remote: Counting objects:  44% (268/609)        
+packages/contracts build: remote: Counting objects:  45% (275/609)        
+packages/contracts build: remote: Counting objects:  46% (281/609)        
+packages/contracts build: remote: Counting objects:  47% (287/609)        
+packages/contracts build: remote: Counting objects:  48% (293/609)        
+packages/contracts build: remote: Counting objects:  49% (299/609)        
+packages/contracts build: remote: Counting objects:  50% (305/609)        
+packages/contracts build: remote: Counting objects:  51% (311/609)        
+packages/contracts build: remote: Counting objects:  52% (317/609)        
+packages/contracts build: remote: Counting objects:  53% (323/609)        
+packages/contracts build: remote: Counting objects:  54% (329/609)        
+packages/contracts build: remote: Counting objects:  55% (335/609)        
+packages/contracts build: remote: Counting objects:  56% (342/609)        
+packages/contracts build: remote: Counting objects:  57% (348/609)        
+packages/contracts build: remote: Counting objects:  58% (354/609)        
+packages/contracts build: remote: Counting objects:  59% (360/609)        
+packages/contracts build: remote: Counting objects:  60% (366/609)        
+packages/contracts build: remote: Counting objects:  61% (372/609)        
+packages/contracts build: remote: Counting objects:  62% (378/609)        
+packages/contracts build: remote: Counting objects:  63% (384/609)        
+packages/contracts build: remote: Counting objects:  64% (390/609)        
+packages/contracts build: remote: Counting objects:  65% (396/609)        
+packages/contracts build: remote: Counting objects:  66% (402/609)        
+packages/contracts build: remote: Counting objects:  67% (409/609)        
+packages/contracts build: remote: Counting objects:  68% (415/609)        
+packages/contracts build: remote: Counting objects:  69% (421/609)        
+packages/contracts build: remote: Counting objects:  70% (427/609)        
+packages/contracts build: remote: Counting objects:  71% (433/609)        
+packages/contracts build: remote: Counting objects:  72% (439/609)        
+packages/contracts build: remote: Counting objects:  73% (445/609)        
+packages/contracts build: remote: Counting objects:  74% (451/609)        
+packages/contracts build: remote: Counting objects:  75% (457/609)        
+packages/contracts build: remote: Counting objects:  76% (463/609)        
+packages/contracts build: remote: Counting objects:  77% (469/609)        
+packages/contracts build: remote: Counting objects:  78% (476/609)        
+packages/contracts build: remote: Counting objects:  79% (482/609)        
+packages/contracts build: remote: Counting objects:  80% (488/609)        
+packages/contracts build: remote: Counting objects:  81% (494/609)        
+packages/contracts build: remote: Counting objects:  82% (500/609)        
+packages/contracts build: remote: Counting objects:  83% (506/609)        
+packages/contracts build: remote: Counting objects:  84% (512/609)        
+packages/contracts build: remote: Counting objects:  85% (518/609)        
+packages/contracts build: remote: Counting objects:  86% (524/609)        
+packages/contracts build: remote: Counting objects:  87% (530/609)        
+packages/contracts build: remote: Counting objects:  88% (536/609)        
+packages/contracts build: remote: Counting objects:  89% (543/609)        
+packages/contracts build: remote: Counting objects:  90% (549/609)        
+packages/contracts build: remote: Counting objects:  91% (555/609)        
+packages/contracts build: remote: Counting objects:  92% (561/609)        
+packages/contracts build: remote: Counting objects:  93% (567/609)        
+packages/contracts build: remote: Counting objects:  94% (573/609)        
+packages/contracts build: remote: Counting objects:  95% (579/609)        
+packages/contracts build: remote: Counting objects:  96% (585/609)        
+packages/contracts build: remote: Counting objects:  97% (591/609)        
+packages/contracts build: remote: Counting objects:  98% (597/609)        
+packages/contracts build: remote: Counting objects:  99% (603/609)        
+packages/contracts build: remote: Counting objects: 100% (609/609)        
+packages/contracts build: remote: Counting objects: 100% (609/609), done.        
+packages/contracts build: remote: Compressing objects:   0% (1/284)        
+packages/contracts build: remote: Compressing objects:   1% (3/284)        
+packages/contracts build: remote: Compressing objects:   2% (6/284)        
+packages/contracts build: remote: Compressing objects:   3% (9/284)        
+packages/contracts build: remote: Compressing objects:   4% (12/284)        
+packages/contracts build: remote: Compressing objects:   5% (15/284)        
+packages/contracts build: remote: Compressing objects:   6% (18/284)        
+packages/contracts build: remote: Compressing objects:   7% (20/284)        
+packages/contracts build: remote: Compressing objects:   8% (23/284)        
+packages/contracts build: remote: Compressing objects:   9% (26/284)        
+packages/contracts build: remote: Compressing objects:  10% (29/284)        
+packages/contracts build: remote: Compressing objects:  11% (32/284)        
+packages/contracts build: remote: Compressing objects:  12% (35/284)        
+packages/contracts build: remote: Compressing objects:  13% (37/284)        
+packages/contracts build: remote: Compressing objects:  14% (40/284)        
+packages/contracts build: remote: Compressing objects:  15% (43/284)        
+packages/contracts build: remote: Compressing objects:  16% (46/284)        
+packages/contracts build: remote: Compressing objects:  17% (49/284)        
+packages/contracts build: remote: Compressing objects:  18% (52/284)        
+packages/contracts build: remote: Compressing objects:  19% (54/284)        
+packages/contracts build: remote: Compressing objects:  20% (57/284)        
+packages/contracts build: remote: Compressing objects:  21% (60/284)        
+packages/contracts build: remote: Compressing objects:  22% (63/284)        
+packages/contracts build: remote: Compressing objects:  23% (66/284)        
+packages/contracts build: remote: Compressing objects:  24% (69/284)        
+packages/contracts build: remote: Compressing objects:  25% (71/284)        
+packages/contracts build: remote: Compressing objects:  26% (74/284)        
+packages/contracts build: remote: Compressing objects:  27% (77/284)        
+packages/contracts build: remote: Compressing objects:  28% (80/284)        
+packages/contracts build: remote: Compressing objects:  29% (83/284)        
+packages/contracts build: remote: Compressing objects:  30% (86/284)        
+packages/contracts build: remote: Compressing objects:  31% (89/284)        
+packages/contracts build: remote: Compressing objects:  32% (91/284)        
+packages/contracts build: remote: Compressing objects:  33% (94/284)        
+packages/contracts build: remote: Compressing objects:  34% (97/284)        
+packages/contracts build: remote: Compressing objects:  35% (100/284)        
+packages/contracts build: remote: Compressing objects:  36% (103/284)        
+packages/contracts build: remote: Compressing objects:  37% (106/284)        
+packages/contracts build: remote: Compressing objects:  38% (108/284)        
+packages/contracts build: remote: Compressing objects:  39% (111/284)        
+packages/contracts build: remote: Compressing objects:  40% (114/284)        
+packages/contracts build: remote: Compressing objects:  41% (117/284)        
+packages/contracts build: remote: Compressing objects:  42% (120/284)        
+packages/contracts build: remote: Compressing objects:  43% (123/284)        
+packages/contracts build: remote: Compressing objects:  44% (125/284)        
+packages/contracts build: remote: Compressing objects:  45% (128/284)        
+packages/contracts build: remote: Compressing objects:  46% (131/284)        
+packages/contracts build: remote: Compressing objects:  47% (134/284)        
+packages/contracts build: remote: Compressing objects:  48% (137/284)        
+packages/contracts build: remote: Compressing objects:  49% (140/284)        
+packages/contracts build: remote: Compressing objects:  50% (142/284)        
+packages/contracts build: remote: Compressing objects:  51% (145/284)        
+packages/contracts build: remote: Compressing objects:  52% (148/284)        
+packages/contracts build: remote: Compressing objects:  53% (151/284)        
+packages/contracts build: remote: Compressing objects:  54% (154/284)        
+packages/contracts build: remote: Compressing objects:  55% (157/284)        
+packages/contracts build: remote: Compressing objects:  56% (160/284)        
+packages/contracts build: remote: Compressing objects:  57% (162/284)        
+packages/contracts build: remote: Compressing objects:  58% (165/284)        
+packages/contracts build: remote: Compressing objects:  59% (168/284)        
+packages/contracts build: remote: Compressing objects:  60% (171/284)        
+packages/contracts build: remote: Compressing objects:  61% (174/284)        
+packages/contracts build: remote: Compressing objects:  62% (177/284)        
+packages/contracts build: remote: Compressing objects:  63% (179/284)        
+packages/contracts build: remote: Compressing objects:  64% (182/284)        
+packages/contracts build: remote: Compressing objects:  65% (185/284)        
+packages/contracts build: remote: Compressing objects:  66% (188/284)        
+packages/contracts build: remote: Compressing objects:  67% (191/284)        
+packages/contracts build: remote: Compressing objects:  68% (194/284)        
+packages/contracts build: remote: Compressing objects:  69% (196/284)        
+packages/contracts build: remote: Compressing objects:  70% (199/284)        
+packages/contracts build: remote: Compressing objects:  71% (202/284)        
+packages/contracts build: remote: Compressing objects:  72% (205/284)        
+packages/contracts build: remote: Compressing objects:  73% (208/284)        
+packages/contracts build: remote: Compressing objects:  74% (211/284)        
+packages/contracts build: remote: Compressing objects:  75% (213/284)        
+packages/contracts build: remote: Compressing objects:  76% (216/284)        
+packages/contracts build: remote: Compressing objects:  77% (219/284)        
+packages/contracts build: remote: Compressing objects:  78% (222/284)        
+packages/contracts build: remote: Compressing objects:  79% (225/284)        
+packages/contracts build: remote: Compressing objects:  80% (228/284)        
+packages/contracts build: remote: Compressing objects:  81% (231/284)        
+packages/contracts build: remote: Compressing objects:  82% (233/284)        
+packages/contracts build: remote: Compressing objects:  83% (236/284)        
+packages/contracts build: remote: Compressing objects:  84% (239/284)        
+packages/contracts build: remote: Compressing objects:  85% (242/284)        
+packages/contracts build: remote: Compressing objects:  86% (245/284)        
+packages/contracts build: remote: Compressing objects:  87% (248/284)        
+packages/contracts build: remote: Compressing objects:  88% (250/284)        
+packages/contracts build: remote: Compressing objects:  89% (253/284)        
+packages/contracts build: remote: Compressing objects:  90% (256/284)        
+packages/contracts build: remote: Compressing objects:  91% (259/284)        
+packages/contracts build: remote: Compressing objects:  92% (262/284)        
+packages/contracts build: remote: Compressing objects:  93% (265/284)        
+packages/contracts build: remote: Compressing objects:  94% (267/284)        
+packages/contracts build: remote: Compressing objects:  95% (270/284)        
+packages/contracts build: remote: Compressing objects:  96% (273/284)        
+packages/contracts build: remote: Compressing objects:  97% (276/284)        
+packages/contracts build: remote: Compressing objects:  98% (279/284)        
+packages/contracts build: remote: Compressing objects:  99% (282/284)        
+packages/contracts build: remote: Compressing objects: 100% (284/284)        
+packages/contracts build: remote: Compressing objects: 100% (284/284), done.        
+packages/contracts build: Receiving objects:   0% (1/3393)
+packages/contracts build: Receiving objects:   1% (34/3393)
+packages/contracts build: Receiving objects:   2% (68/3393)
+packages/contracts build: Receiving objects:   3% (102/3393)
+packages/contracts build: Receiving objects:   4% (136/3393)
+packages/contracts build: Receiving objects:   5% (170/3393)
+packages/contracts build: Receiving objects:   6% (204/3393)
+packages/contracts build: Receiving objects:   7% (238/3393)
+packages/contracts build: Receiving objects:   8% (272/3393)
+packages/contracts build: Receiving objects:   9% (306/3393)
+packages/contracts build: Receiving objects:  10% (340/3393)
+packages/contracts build: Receiving objects:  11% (374/3393)
+packages/contracts build: Receiving objects:  12% (408/3393)
+packages/contracts build: Receiving objects:  13% (442/3393)
+packages/contracts build: Receiving objects:  14% (476/3393)
+packages/contracts build: Receiving objects:  15% (509/3393)
+packages/contracts build: Receiving objects:  16% (543/3393)
+packages/contracts build: Receiving objects:  17% (577/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  18% (611/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  19% (645/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  20% (679/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  21% (713/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  22% (747/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  23% (781/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  24% (815/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  25% (849/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  26% (883/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  27% (917/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  28% (951/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  29% (984/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  30% (1018/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  31% (1052/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  32% (1086/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  33% (1120/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  34% (1154/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  35% (1188/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  36% (1222/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  37% (1256/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  38% (1290/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  39% (1324/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  40% (1358/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  41% (1392/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  42% (1426/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  43% (1459/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  44% (1493/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  45% (1527/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  46% (1561/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  47% (1595/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  48% (1629/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  49% (1663/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  50% (1697/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  51% (1731/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  52% (1765/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  53% (1799/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  54% (1833/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  55% (1867/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  56% (1901/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  57% (1935/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  58% (1968/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  59% (2002/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  60% (2036/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  61% (2070/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  62% (2104/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  63% (2138/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  64% (2172/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  65% (2206/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  66% (2240/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  67% (2274/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  68% (2308/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  69% (2342/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  70% (2376/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  71% (2410/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  72% (2443/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  73% (2477/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  74% (2511/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  75% (2545/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  76% (2579/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  77% (2613/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  78% (2647/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  79% (2681/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  80% (2715/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  81% (2749/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  82% (2783/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  83% (2817/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  84% (2851/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  85% (2885/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  86% (2918/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  87% (2952/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  88% (2986/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  89% (3020/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  90% (3054/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  91% (3088/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  92% (3122/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  93% (3156/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  94% (3190/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  95% (3224/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  96% (3258/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  97% (3292/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects:  98% (3326/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: remote: Total 3393 (delta 510), reused 332 (delta 324), pack-reused 2784 (from 3)        
+packages/contracts build: Receiving objects:  99% (3360/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects: 100% (3393/3393), 356.00 KiB | 659.00 KiB/s
+packages/contracts build: Receiving objects: 100% (3393/3393), 1.36 MiB | 1.62 MiB/s, done.
+packages/contracts build: Resolving deltas:   0% (0/2266)
+packages/contracts build: Resolving deltas:   1% (23/2266)
+packages/contracts build: Resolving deltas:   2% (46/2266)
+packages/contracts build: Resolving deltas:   3% (68/2266)
+packages/contracts build: Resolving deltas:   4% (91/2266)
+packages/contracts build: Resolving deltas:   5% (114/2266)
+packages/contracts build: Resolving deltas:   6% (136/2266)
+packages/contracts build: Resolving deltas:   7% (159/2266)
+packages/contracts build: Resolving deltas:   8% (182/2266)
+packages/contracts build: Resolving deltas:   9% (204/2266)
+packages/contracts build: Resolving deltas:  10% (227/2266)
+packages/contracts build: Resolving deltas:  11% (250/2266)
+packages/contracts build: Resolving deltas:  12% (272/2266)
+packages/contracts build: Resolving deltas:  13% (296/2266)
+packages/contracts build: Resolving deltas:  14% (318/2266)
+packages/contracts build: Resolving deltas:  15% (340/2266)
+packages/contracts build: Resolving deltas:  16% (363/2266)
+packages/contracts build: Resolving deltas:  17% (388/2266)
+packages/contracts build: Resolving deltas:  18% (409/2266)
+packages/contracts build: Resolving deltas:  19% (434/2266)
+packages/contracts build: Resolving deltas:  20% (454/2266)
+packages/contracts build: Resolving deltas:  21% (476/2266)
+packages/contracts build: Resolving deltas:  22% (499/2266)
+packages/contracts build: Resolving deltas:  23% (522/2266)
+packages/contracts build: Resolving deltas:  24% (544/2266)
+packages/contracts build: Resolving deltas:  25% (567/2266)
+packages/contracts build: Resolving deltas:  26% (590/2266)
+packages/contracts build: Resolving deltas:  27% (613/2266)
+packages/contracts build: Resolving deltas:  28% (637/2266)
+packages/contracts build: Resolving deltas:  29% (658/2266)
+packages/contracts build: Resolving deltas:  30% (680/2266)
+packages/contracts build: Resolving deltas:  31% (703/2266)
+packages/contracts build: Resolving deltas:  32% (727/2266)
+packages/contracts build: Resolving deltas:  33% (748/2266)
+packages/contracts build: Resolving deltas:  34% (771/2266)
+packages/contracts build: Resolving deltas:  35% (794/2266)
+packages/contracts build: Resolving deltas:  36% (816/2266)
+packages/contracts build: Resolving deltas:  37% (839/2266)
+packages/contracts build: Resolving deltas:  38% (862/2266)
+packages/contracts build: Resolving deltas:  39% (884/2266)
+packages/contracts build: Resolving deltas:  40% (908/2266)
+packages/contracts build: Resolving deltas:  41% (930/2266)
+packages/contracts build: Resolving deltas:  42% (953/2266)
+packages/contracts build: Resolving deltas:  43% (975/2266)
+packages/contracts build: Resolving deltas:  44% (998/2266)
+packages/contracts build: Resolving deltas:  45% (1020/2266)
+packages/contracts build: Resolving deltas:  46% (1043/2266)
+packages/contracts build: Resolving deltas:  47% (1066/2266)
+packages/contracts build: Resolving deltas:  48% (1088/2266)
+packages/contracts build: Resolving deltas:  49% (1111/2266)
+packages/contracts build: Resolving deltas:  50% (1133/2266)
+packages/contracts build: Resolving deltas:  51% (1156/2266)
+packages/contracts build: Resolving deltas:  52% (1179/2266)
+packages/contracts build: Resolving deltas:  53% (1201/2266)
+packages/contracts build: Resolving deltas:  54% (1224/2266)
+packages/contracts build: Resolving deltas:  55% (1247/2266)
+packages/contracts build: Resolving deltas:  56% (1269/2266)
+packages/contracts build: Resolving deltas:  57% (1292/2266)
+packages/contracts build: Resolving deltas:  58% (1315/2266)
+packages/contracts build: Resolving deltas:  59% (1337/2266)
+packages/contracts build: Resolving deltas:  60% (1360/2266)
+packages/contracts build: Resolving deltas:  61% (1383/2266)
+packages/contracts build: Resolving deltas:  62% (1406/2266)
+packages/contracts build: Resolving deltas:  63% (1428/2266)
+packages/contracts build: Resolving deltas:  64% (1452/2266)
+packages/contracts build: Resolving deltas:  65% (1473/2266)
+packages/contracts build: Resolving deltas:  66% (1496/2266)
+packages/contracts build: Resolving deltas:  67% (1519/2266)
+packages/contracts build: Resolving deltas:  68% (1541/2266)
+packages/contracts build: Resolving deltas:  69% (1564/2266)
+packages/contracts build: Resolving deltas:  70% (1587/2266)
+packages/contracts build: Resolving deltas:  71% (1609/2266)
+packages/contracts build: Resolving deltas:  72% (1632/2266)
+packages/contracts build: Resolving deltas:  73% (1655/2266)
+packages/contracts build: Resolving deltas:  74% (1677/2266)
+packages/contracts build: Resolving deltas:  75% (1700/2266)
+packages/contracts build: Resolving deltas:  76% (1723/2266)
+packages/contracts build: Resolving deltas:  77% (1745/2266)
+packages/contracts build: Resolving deltas:  78% (1768/2266)
+packages/contracts build: Resolving deltas:  79% (1791/2266)
+packages/contracts build: Resolving deltas:  80% (1814/2266)
+packages/contracts build: Resolving deltas:  81% (1836/2266)
+packages/contracts build: Resolving deltas:  82% (1859/2266)
+packages/contracts build: Resolving deltas:  83% (1881/2266)
+packages/contracts build: Resolving deltas:  84% (1904/2266)
+packages/contracts build: Resolving deltas:  85% (1927/2266)
+packages/contracts build: Resolving deltas:  86% (1950/2266)
+packages/contracts build: Resolving deltas:  87% (1975/2266)
+packages/contracts build: Resolving deltas:  88% (1995/2266)
+packages/contracts build: Resolving deltas:  89% (2018/2266)
+packages/contracts build: Resolving deltas:  90% (2040/2266)
+packages/contracts build: Resolving deltas:  91% (2064/2266)
+packages/contracts build: Resolving deltas:  92% (2085/2266)
+packages/contracts build: Resolving deltas:  93% (2108/2266)
+packages/contracts build: Resolving deltas:  94% (2132/2266)
+packages/contracts build: Resolving deltas:  95% (2153/2266)
+packages/contracts build: Resolving deltas:  96% (2176/2266)
+packages/contracts build: Resolving deltas:  97% (2199/2266)
+packages/contracts build: Resolving deltas:  98% (2221/2266)
+packages/contracts build: Resolving deltas:  99% (2244/2266)
+packages/contracts build: Resolving deltas: 100% (2266/2266)
+packages/contracts build: Resolving deltas: 100% (2266/2266), done.
+packages/contracts build: Cloning into '~/Developer/doorknock-run/.work/accrue/packages/contracts/lib/openzeppelin-contracts'...
+packages/contracts build: remote: Enumerating objects: 60453, done.        
+packages/contracts build: remote: Counting objects:   0% (1/765)        
+packages/contracts build: remote: Counting objects:   1% (8/765)        
+packages/contracts build: remote: Counting objects:   2% (16/765)        
+packages/contracts build: remote: Counting objects:   3% (23/765)        
+packages/contracts build: remote: Counting objects:   4% (31/765)        
+packages/contracts build: remote: Counting objects:   5% (39/765)        
+packages/contracts build: remote: Counting objects:   6% (46/765)        
+packages/contracts build: remote: Counting objects:   7% (54/765)        
+packages/contracts build: remote: Counting objects:   8% (62/765)        
+packages/contracts build: remote: Counting objects:   9% (69/765)        
+packages/contracts build: remote: Counting objects:  10% (77/765)        
+packages/contracts build: remote: Counting objects:  11% (85/765)        
+packages/contracts build: remote: Counting objects:  12% (92/765)        
+packages/contracts build: remote: Counting objects:  13% (100/765)        
+packages/contracts build: remote: Counting objects:  14% (108/765)        
+packages/contracts build: remote: Counting objects:  15% (115/765)        
+packages/contracts build: remote: Counting objects:  16% (123/765)        
+packages/contracts build: remote: Counting objects:  17% (131/765)        
+packages/contracts build: remote: Counting objects:  18% (138/765)        
+packages/contracts build: remote: Counting objects:  19% (146/765)        
+packages/contracts build: remote: Counting objects:  20% (153/765)        
+packages/contracts build: remote: Counting objects:  21% (161/765)        
+packages/contracts build: remote: Counting objects:  22% (169/765)        
+packages/contracts build: remote: Counting objects:  23% (176/765)        
+packages/contracts build: remote: Counting objects:  24% (184/765)        
+packages/contracts build: remote: Counting objects:  25% (192/765)        
+packages/contracts build: remote: Counting objects:  26% (199/765)        
+packages/contracts build: remote: Counting objects:  27% (207/765)        
+packages/contracts build: remote: Counting objects:  28% (215/765)        
+packages/contracts build: remote: Counting objects:  29% (222/765)        
+packages/contracts build: remote: Counting objects:  30% (230/765)        
+packages/contracts build: remote: Counting objects:  31% (238/765)        
+packages/contracts build: remote: Counting objects:  32% (245/765)        
+packages/contracts build: remote: Counting objects:  33% (253/765)        
+packages/contracts build: remote: Counting objects:  34% (261/765)        
+packages/contracts build: remote: Counting objects:  35% (268/765)        
+packages/contracts build: remote: Counting objects:  36% (276/765)        
+packages/contracts build: remote: Counting objects:  37% (284/765)        
+packages/contracts build: remote: Counting objects:  38% (291/765)        
+packages/contracts build: remote: Counting objects:  39% (299/765)        
+packages/contracts build: remote: Counting objects:  40% (306/765)        
+packages/contracts build: remote: Counting objects:  41% (314/765)        
+packages/contracts build: remote: Counting objects:  42% (322/765)        
+packages/contracts build: remote: Counting objects:  43% (329/765)        
+packages/contracts build: remote: Counting objects:  44% (337/765)        
+packages/contracts build: remote: Counting objects:  45% (345/765)        
+packages/contracts build: remote: Counting objects:  46% (352/765)        
+packages/contracts build: remote: Counting objects:  47% (360/765)        
+packages/contracts build: remote: Counting objects:  48% (368/765)        
+packages/contracts build: remote: Counting objects:  49% (375/765)        
+packages/contracts build: remote: Counting objects:  50% (383/765)        
+packages/contracts build: remote: Counting objects:  51% (391/765)        
+packages/contracts build: remote: Counting objects:  52% (398/765)        
+packages/contracts build: remote: Counting objects:  53% (406/765)        
+packages/contracts build: remote: Counting objects:  54% (414/765)        
+packages/contracts build: remote: Counting objects:  55% (421/765)        
+packages/contracts build: remote: Counting objects:  56% (429/765)        
+packages/contracts build: remote: Counting objects:  57% (437/765)        
+packages/contracts build: remote: Counting objects:  58% (444/765)        
+packages/contracts build: remote: Counting objects:  59% (452/765)        
+packages/contracts build: remote: Counting objects:  60% (459/765)        
+packages/contracts build: remote: Counting objects:  61% (467/765)        
+packages/contracts build: remote: Counting objects:  62% (475/765)        
+packages/contracts build: remote: Counting objects:  63% (482/765)        
+packages/contracts build: remote: Counting objects:  64% (490/765)        
+packages/contracts build: remote: Counting objects:  65% (498/765)        
+packages/contracts build: remote: Counting objects:  66% (505/765)        
+packages/contracts build: remote: Counting objects:  67% (513/765)        
+packages/contracts build: remote: Counting objects:  68% (521/765)        
+packages/contracts build: remote: Counting objects:  69% (528/765)        
+packages/contracts build: remote: Counting objects:  70% (536/765)        
+packages/contracts build: remote: Counting objects:  71% (544/765)        
+packages/contracts build: remote: Counting objects:  72% (551/765)        
+packages/contracts build: remote: Counting objects:  73% (559/765)        
+packages/contracts build: remote: Counting objects:  74% (567/765)        
+packages/contracts build: remote: Counting objects:  75% (574/765)        
+packages/contracts build: remote: Counting objects:  76% (582/765)        
+packages/contracts build: remote: Counting objects:  77% (590/765)        
+packages/contracts build: remote: Counting objects:  78% (597/765)        
+packages/contracts build: remote: Counting objects:  79% (605/765)        
+packages/contracts build: remote: Counting objects:  80% (612/765)        
+packages/contracts build: remote: Counting objects:  81% (620/765)        
+packages/contracts build: remote: Counting objects:  82% (628/765)        
+packages/contracts build: remote: Counting objects:  83% (635/765)        
+packages/contracts build: remote: Counting objects:  84% (643/765)        
+packages/contracts build: remote: Counting objects:  85% (651/765)        
+packages/contracts build: remote: Counting objects:  86% (658/765)        
+packages/contracts build: remote: Counting objects:  87% (666/765)        
+packages/contracts build: remote: Counting objects:  88% (674/765)        
+packages/contracts build: remote: Counting objects:  89% (681/765)        
+packages/contracts build: remote: Counting objects:  90% (689/765)        
+packages/contracts build: remote: Counting objects:  91% (697/765)        
+packages/contracts build: remote: Counting objects:  92% (704/765)        
+packages/contracts build: remote: Counting objects:  93% (712/765)        
+packages/contracts build: remote: Counting objects:  94% (720/765)        
+packages/contracts build: remote: Counting objects:  95% (727/765)        
+packages/contracts build: remote: Counting objects:  96% (735/765)        
+packages/contracts build: remote: Counting objects:  97% (743/765)        
+packages/contracts build: remote: Counting objects:  98% (750/765)        
+packages/contracts build: remote: Counting objects:  99% (758/765)        
+packages/contracts build: remote: Counting objects: 100% (765/765)        
+packages/contracts build: remote: Counting objects: 100% (765/765), done.        
+packages/contracts build: remote: Compressing objects:   0% (1/544)        
+packages/contracts build: remote: Compressing objects:   1% (6/544)        
+packages/contracts build: remote: Compressing objects:   2% (11/544)        
+packages/contracts build: remote: Compressing objects:   3% (17/544)        
+packages/contracts build: remote: Compressing objects:   4% (22/544)        
+packages/contracts build: remote: Compressing objects:   5% (28/544)        
+packages/contracts build: remote: Compressing objects:   6% (33/544)        
+packages/contracts build: remote: Compressing objects:   7% (39/544)        
+packages/contracts build: remote: Compressing objects:   8% (44/544)        
+packages/contracts build: remote: Compressing objects:   9% (49/544)        
+packages/contracts build: remote: Compressing objects:  10% (55/544)        
+packages/contracts build: remote: Compressing objects:  11% (60/544)        
+packages/contracts build: remote: Compressing objects:  12% (66/544)        
+packages/contracts build: remote: Compressing objects:  13% (71/544)        
+packages/contracts build: remote: Compressing objects:  14% (77/544)        
+packages/contracts build: remote: Compressing objects:  15% (82/544)        
+packages/contracts build: remote: Compressing objects:  16% (88/544)        
+packages/contracts build: remote: Compressing objects:  17% (93/544)        
+packages/contracts build: remote: Compressing objects:  18% (98/544)        
+packages/contracts build: remote: Compressing objects:  19% (104/544)        
+packages/contracts build: remote: Compressing objects:  20% (109/544)        
+packages/contracts build: remote: Compressing objects:  21% (115/544)        
+packages/contracts build: remote: Compressing objects:  22% (120/544)        
+packages/contracts build: remote: Compressing objects:  23% (126/544)        
+packages/contracts build: remote: Compressing objects:  24% (131/544)        
+packages/contracts build: remote: Compressing objects:  25% (136/544)        
+packages/contracts build: remote: Compressing objects:  26% (142/544)        
+packages/contracts build: remote: Compressing objects:  27% (147/544)        
+packages/contracts build: remote: Compressing objects:  28% (153/544)        
+packages/contracts build: remote: Compressing objects:  29% (158/544)        
+packages/contracts build: remote: Compressing objects:  30% (164/544)        
+packages/contracts build: remote: Compressing objects:  31% (169/544)        
+packages/contracts build: remote: Compressing objects:  32% (175/544)        
+packages/contracts build: remote: Compressing objects:  33% (180/544)        
+packages/contracts build: remote: Compressing objects:  34% (185/544)        
+packages/contracts build: remote: Compressing objects:  35% (191/544)        
+packages/contracts build: remote: Compressing objects:  36% (196/544)        
+packages/contracts build: remote: Compressing objects:  37% (202/544)        
+packages/contracts build: remote: Compressing objects:  38% (207/544)        
+packages/contracts build: remote: Compressing objects:  39% (213/544)        
+packages/contracts build: remote: Compressing objects:  40% (218/544)        
+packages/contracts build: remote: Compressing objects:  41% (224/544)        
+packages/contracts build: remote: Compressing objects:  42% (229/544)        
+packages/contracts build: remote: Compressing objects:  43% (234/544)        
+packages/contracts build: remote: Compressing objects:  44% (240/544)        
+packages/contracts build: remote: Compressing objects:  45% (245/544)        
+packages/contracts build: remote: Compressing objects:  46% (251/544)        
+packages/contracts build: remote: Compressing objects:  47% (256/544)        
+packages/contracts build: remote: Compressing objects:  48% (262/544)        
+packages/contracts build: remote: Compressing objects:  49% (267/544)        
+packages/contracts build: remote: Compressing objects:  50% (272/544)        
+packages/contracts build: remote: Compressing objects:  51% (278/544)        
+packages/contracts build: remote: Compressing objects:  52% (283/544)        
+packages/contracts build: remote: Compressing objects:  53% (289/544)        
+packages/contracts build: remote: Compressing objects:  54% (294/544)        
+packages/contracts build: remote: Compressing objects:  55% (300/544)        
+packages/contracts build: remote: Compressing objects:  56% (305/544)        
+packages/contracts build: remote: Compressing objects:  57% (311/544)        
+packages/contracts build: remote: Compressing objects:  58% (316/544)        
+packages/contracts build: remote: Compressing objects:  59% (321/544)        
+packages/contracts build: remote: Compressing objects:  60% (327/544)        
+packages/contracts build: remote: Compressing objects:  61% (332/544)        
+packages/contracts build: remote: Compressing objects:  62% (338/544)        
+packages/contracts build: remote: Compressing objects:  63% (343/544)        
+packages/contracts build: remote: Compressing objects:  64% (349/544)        
+packages/contracts build: remote: Compressing objects:  65% (354/544)        
+packages/contracts build: remote: Compressing objects:  66% (360/544)        
+packages/contracts build: remote: Compressing objects:  67% (365/544)        
+packages/contracts build: remote: Compressing objects:  68% (370/544)        
+packages/contracts build: remote: Compressing objects:  69% (376/544)        
+packages/contracts build: remote: Compressing objects:  70% (381/544)        
+packages/contracts build: remote: Compressing objects:  71% (387/544)        
+packages/contracts build: remote: Compressing objects:  72% (392/544)        
+packages/contracts build: remote: Compressing objects:  73% (398/544)        
+packages/contracts build: remote: Compressing objects:  74% (403/544)        
+packages/contracts build: remote: Compressing objects:  75% (408/544)        
+packages/contracts build: remote: Compressing objects:  76% (414/544)        
+packages/contracts build: remote: Compressing objects:  77% (419/544)        
+packages/contracts build: remote: Compressing objects:  78% (425/544)        
+packages/contracts build: remote: Compressing objects:  79% (430/544)        
+packages/contracts build: remote: Compressing objects:  80% (436/544)        
+packages/contracts build: remote: Compressing objects:  81% (441/544)        
+packages/contracts build: remote: Compressing objects:  82% (447/544)        
+packages/contracts build: remote: Compressing objects:  83% (452/544)        
+packages/contracts build: remote: Compressing objects:  84% (457/544)        
+packages/contracts build: remote: Compressing objects:  85% (463/544)        
+packages/contracts build: remote: Compressing objects:  86% (468/544)        
+packages/contracts build: remote: Compressing objects:  87% (474/544)        
+packages/contracts build: remote: Compressing objects:  88% (479/544)        
+packages/contracts build: remote: Compressing objects:  89% (485/544)        
+packages/contracts build: remote: Compressing objects:  90% (490/544)        
+packages/contracts build: remote: Compressing objects:  91% (496/544)        
+packages/contracts build: remote: Compressing objects:  92% (501/544)        
+packages/contracts build: remote: Compressing objects:  93% (506/544)        
+packages/contracts build: remote: Compressing objects:  94% (512/544)        
+packages/contracts build: remote: Compressing objects:  95% (517/544)        
+packages/contracts build: remote: Compressing objects:  96% (523/544)        
+packages/contracts build: remote: Compressing objects:  97% (528/544)        
+packages/contracts build: remote: Compressing objects:  98% (534/544)        
+packages/contracts build: remote: Compressing objects:  99% (539/544)        
+packages/contracts build: remote: Compressing objects: 100% (544/544)        
+packages/contracts build: remote: Compressing objects: 100% (544/544), done.        
+packages/contracts build: Receiving objects:   0% (1/60453)
+packages/contracts build: Receiving objects:   1% (605/60453)
+packages/contracts build: Receiving objects:   2% (1210/60453), 484.00 KiB | 824.00 KiB/s
+packages/contracts build: Receiving objects:   3% (1814/60453), 484.00 KiB | 824.00 KiB/s
+packages/sdk build: Done
+packages/contracts build: Receiving objects:   3% (2405/60453), 1.38 MiB | 1.17 MiB/s    
+packages/contracts build: Receiving objects:   4% (2419/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   5% (3023/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   6% (3628/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   7% (4232/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   8% (4837/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   9% (5441/60453), 1.38 MiB | 1.17 MiB/s
+packages/contracts build: Receiving objects:   9% (5901/60453), 4.71 MiB | 2.17 MiB/s
+packages/contracts build: Receiving objects:  10% (6046/60453), 6.04 MiB | 2.25 MiB/s
+packages/contracts build: Receiving objects:  11% (6650/60453), 6.04 MiB | 2.25 MiB/s
+packages/contracts build: Receiving objects:  11% (6838/60453), 6.04 MiB | 2.25 MiB/s
+packages/contracts build: Receiving objects:  12% (7255/60453), 7.64 MiB | 2.39 MiB/s
+packages/contracts build: Receiving objects:  13% (7859/60453), 8.93 MiB | 2.34 MiB/s
+packages/contracts build: Receiving objects:  14% (8464/60453), 8.93 MiB | 2.34 MiB/s
+packages/contracts build: Receiving objects:  14% (8692/60453), 8.93 MiB | 2.34 MiB/s
+packages/contracts build: Receiving objects:  15% (9068/60453), 8.93 MiB | 2.34 MiB/s
+packages/contracts build: Receiving objects:  16% (9673/60453), 10.32 MiB | 2.38 MiB/s
+packages/contracts build: Receiving objects:  17% (10278/60453), 10.32 MiB | 2.38 MiB/s
+packages/contracts build: Receiving objects:  18% (10882/60453), 11.31 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  19% (11487/60453), 11.31 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  19% (11575/60453), 11.31 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  20% (12091/60453), 11.31 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  21% (12696/60453), 11.31 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  22% (13300/60453), 12.49 MiB | 2.46 MiB/s
+packages/contracts build: Receiving objects:  22% (13304/60453), 13.43 MiB | 2.51 MiB/s
+packages/contracts build: Receiving objects:  23% (13905/60453), 13.43 MiB | 2.51 MiB/s
+packages/contracts build: Receiving objects:  24% (14509/60453), 13.43 MiB | 2.51 MiB/s
+packages/contracts build: Receiving objects:  25% (15114/60453), 14.33 MiB | 2.27 MiB/s
+packages/contracts build: Receiving objects:  26% (15718/60453), 14.33 MiB | 2.27 MiB/s
+packages/contracts build: Receiving objects:  27% (16323/60453), 14.33 MiB | 2.27 MiB/s
+packages/contracts build: Receiving objects:  27% (16542/60453), 15.34 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  28% (16927/60453), 15.34 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  29% (17532/60453), 15.34 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  30% (18136/60453), 15.34 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  31% (18741/60453), 16.29 MiB | 2.13 MiB/s
+packages/contracts build: Receiving objects:  32% (19345/60453), 16.29 MiB | 2.13 MiB/s
+packages/contracts build: Receiving objects:  32% (19854/60453), 17.27 MiB | 2.00 MiB/s
+packages/contracts build: Receiving objects:  33% (19950/60453), 17.27 MiB | 2.00 MiB/s
+packages/contracts build: Receiving objects:  34% (20555/60453), 18.36 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  35% (21159/60453), 18.36 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  35% (21602/60453), 18.36 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  36% (21764/60453), 18.36 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  37% (22368/60453), 19.39 MiB | 1.92 MiB/s
+packages/contracts build: Receiving objects:  38% (22973/60453), 19.39 MiB | 1.92 MiB/s
+packages/contracts build: Receiving objects:  39% (23577/60453), 20.44 MiB | 1.97 MiB/s
+packages/contracts build: Receiving objects:  39% (23980/60453), 20.44 MiB | 1.97 MiB/s
+packages/contracts build: Receiving objects:  40% (24182/60453), 21.40 MiB | 1.93 MiB/s
+packages/contracts build: Receiving objects:  41% (24786/60453), 21.40 MiB | 1.93 MiB/s
+packages/contracts build: Receiving objects:  42% (25391/60453), 21.40 MiB | 1.93 MiB/s
+packages/contracts build: Receiving objects:  43% (25995/60453), 21.40 MiB | 1.93 MiB/s
+packages/contracts build: Receiving objects:  44% (26600/60453), 22.39 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  44% (27168/60453), 22.39 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  45% (27204/60453), 22.39 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  46% (27809/60453), 23.41 MiB | 1.96 MiB/s
+packages/contracts build: Receiving objects:  46% (28269/60453), 24.51 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  47% (28413/60453), 24.51 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  48% (29018/60453), 24.51 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  49% (29622/60453), 25.50 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  50% (30227/60453), 25.50 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  51% (30832/60453), 26.47 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  52% (31436/60453), 26.47 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  53% (32041/60453), 26.47 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  53% (32069/60453), 26.47 MiB | 1.98 MiB/s
+packages/contracts build: Receiving objects:  54% (32645/60453), 27.63 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  55% (33250/60453), 27.63 MiB | 1.99 MiB/s
+packages/contracts build: Receiving objects:  55% (33741/60453), 28.80 MiB | 2.01 MiB/s
+packages/contracts build: Receiving objects:  56% (33854/60453), 28.80 MiB | 2.01 MiB/s
+packages/contracts build: Receiving objects:  57% (34459/60453), 29.92 MiB | 2.03 MiB/s
+packages/contracts build: Receiving objects:  58% (35063/60453), 31.06 MiB | 2.06 MiB/s
+packages/contracts build: Receiving objects:  58% (35175/60453), 31.06 MiB | 2.06 MiB/s
+packages/contracts build: Receiving objects:  59% (35668/60453), 31.06 MiB | 2.06 MiB/s
+packages/contracts build: Receiving objects:  60% (36272/60453), 31.06 MiB | 2.06 MiB/s
+packages/contracts build: Receiving objects:  61% (36877/60453), 32.50 MiB | 2.16 MiB/s
+packages/contracts build: Receiving objects:  62% (37481/60453), 32.50 MiB | 2.16 MiB/s
+packages/contracts build: Receiving objects:  63% (38086/60453), 33.75 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  63% (38114/60453), 33.75 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  64% (38690/60453), 33.75 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  65% (39295/60453), 34.72 MiB | 2.18 MiB/s
+packages/contracts build: Receiving objects:  66% (39899/60453), 35.89 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  66% (40211/60453), 35.89 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  67% (40504/60453), 35.89 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  68% (41109/60453), 35.89 MiB | 2.21 MiB/s
+packages/contracts build: Receiving objects:  69% (41713/60453), 37.07 MiB | 2.26 MiB/s
+packages/contracts build: Receiving objects:  70% (42318/60453), 37.07 MiB | 2.26 MiB/s
+packages/contracts build: Receiving objects:  71% (42922/60453), 37.07 MiB | 2.26 MiB/s
+packages/contracts build: Receiving objects:  72% (43527/60453), 37.07 MiB | 2.26 MiB/s
+packages/contracts build: Receiving objects:  73% (44131/60453), 37.07 MiB | 2.26 MiB/s
+packages/contracts build: Receiving objects:  74% (44736/60453), 38.33 MiB | 2.32 MiB/s
+packages/contracts build: Receiving objects:  74% (44834/60453), 38.33 MiB | 2.32 MiB/s
+packages/contracts build: Receiving objects:  75% (45340/60453), 39.64 MiB | 2.35 MiB/s
+packages/contracts build: Receiving objects:  75% (45929/60453), 40.68 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  76% (45945/60453), 40.68 MiB | 2.29 MiB/s
+packages/contracts build: Receiving objects:  76% (46532/60453), 42.39 MiB | 2.07 MiB/s
+packages/contracts build: Receiving objects:  77% (46549/60453), 42.39 MiB | 2.07 MiB/s
+packages/contracts build: Receiving objects:  78% (47154/60453), 43.25 MiB | 2.00 MiB/s
+packages/contracts build: Receiving objects:  78% (47631/60453), 43.93 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  79% (47758/60453), 43.93 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  80% (48363/60453), 43.93 MiB | 1.94 MiB/s
+packages/contracts build: Receiving objects:  80% (48586/60453), 45.58 MiB | 1.79 MiB/s
+packages/contracts build: Receiving objects:  80% (48586/60453), 47.28 MiB | 1.60 MiB/s
+packages/contracts build: Receiving objects:  80% (48659/60453), 48.04 MiB | 1.56 MiB/s
+packages/contracts build: Receiving objects:  81% (48967/60453), 48.97 MiB | 1.59 MiB/s
+packages/contracts build: Receiving objects:  82% (49572/60453), 48.97 MiB | 1.59 MiB/s
+packages/contracts build: Receiving objects:  83% (50176/60453), 48.97 MiB | 1.59 MiB/s
+packages/contracts build: Receiving objects:  84% (50781/60453), 49.73 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  85% (51386/60453), 49.73 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  85% (51727/60453), 49.73 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  86% (51990/60453), 49.73 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  87% (52595/60453), 49.73 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  88% (53199/60453), 50.57 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  89% (53804/60453), 50.57 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  90% (54408/60453), 50.57 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  91% (55013/60453), 50.57 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  92% (55617/60453), 50.57 MiB | 1.58 MiB/s
+packages/contracts build: Receiving objects:  93% (56222/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  94% (56826/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  95% (57431/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  95% (57738/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  96% (58035/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  97% (58640/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  98% (59244/60453), 51.45 MiB | 1.62 MiB/s
+packages/contracts build: Receiving objects:  99% (59849/60453), 52.25 MiB | 1.61 MiB/s
+packages/contracts build: remote: Total 60453 (delta 460), reused 243 (delta 216), pack-reused 59688 (from 4)        
+packages/contracts build: Receiving objects: 100% (60453/60453), 53.05 MiB | 1.61 MiB/s
+packages/contracts build: Receiving objects: 100% (60453/60453), 53.24 MiB | 1.98 MiB/s, done.
+packages/contracts build: Resolving deltas:   0% (0/38878)
+packages/contracts build: Resolving deltas:   1% (389/38878)
+packages/contracts build: Resolving deltas:   2% (778/38878)
+packages/contracts build: Resolving deltas:   3% (1168/38878)
+packages/contracts build: Resolving deltas:   4% (1556/38878)
+packages/contracts build: Resolving deltas:   5% (1944/38878)
+packages/contracts build: Resolving deltas:   6% (2333/38878)
+packages/contracts build: Resolving deltas:   7% (2722/38878)
+packages/contracts build: Resolving deltas:   8% (3111/38878)
+packages/contracts build: Resolving deltas:   9% (3501/38878)
+packages/contracts build: Resolving deltas:  10% (3888/38878)
+packages/contracts build: Resolving deltas:  11% (4278/38878)
+packages/contracts build: Resolving deltas:  12% (4666/38878)
+packages/contracts build: Resolving deltas:  13% (5055/38878)
+packages/contracts build: Resolving deltas:  14% (5443/38878)
+packages/contracts build: Resolving deltas:  15% (5832/38878)
+packages/contracts build: Resolving deltas:  16% (6221/38878)
+packages/contracts build: Resolving deltas:  17% (6611/38878)
+packages/contracts build: Resolving deltas:  18% (6999/38878)
+packages/contracts build: Resolving deltas:  19% (7387/38878)
+packages/contracts build: Resolving deltas:  20% (7777/38878)
+packages/contracts build: Resolving deltas:  21% (8165/38878)
+packages/contracts build: Resolving deltas:  22% (8556/38878)
+packages/contracts build: Resolving deltas:  23% (8942/38878)
+packages/contracts build: Resolving deltas:  24% (9332/38878)
+packages/contracts build: Resolving deltas:  25% (9720/38878)
+packages/contracts build: Resolving deltas:  26% (10109/38878)
+packages/contracts build: Resolving deltas:  27% (10499/38878)
+packages/contracts build: Resolving deltas:  28% (10886/38878)
+packages/contracts build: Resolving deltas:  29% (11275/38878)
+packages/contracts build: Resolving deltas:  30% (11664/38878)
+packages/contracts build: Resolving deltas:  31% (12053/38878)
+packages/contracts build: Resolving deltas:  32% (12441/38878)
+packages/contracts build: Resolving deltas:  33% (12831/38878)
+packages/contracts build: Resolving deltas:  34% (13219/38878)
+packages/contracts build: Resolving deltas:  35% (13608/38878)
+packages/contracts build: Resolving deltas:  36% (13997/38878)
+packages/contracts build: Resolving deltas:  37% (14385/38878)
+packages/contracts build: Resolving deltas:  38% (14775/38878)
+packages/contracts build: Resolving deltas:  39% (15164/38878)
+packages/contracts build: Resolving deltas:  40% (15552/38878)
+packages/contracts build: Resolving deltas:  41% (15940/38878)
+packages/contracts build: Resolving deltas:  42% (16330/38878)
+packages/contracts build: Resolving deltas:  43% (16718/38878)
+packages/contracts build: Resolving deltas:  44% (17107/38878)
+packages/contracts build: Resolving deltas:  45% (17496/38878)
+packages/contracts build: Resolving deltas:  46% (17884/38878)
+packages/contracts build: Resolving deltas:  47% (18273/38878)
+packages/contracts build: Resolving deltas:  48% (18662/38878)
+packages/contracts build: Resolving deltas:  49% (19053/38878)
+packages/contracts build: Resolving deltas:  50% (19439/38878)
+packages/contracts build: Resolving deltas:  51% (19828/38878)
+packages/contracts build: Resolving deltas:  52% (20217/38878)
+packages/contracts build: Resolving deltas:  53% (20606/38878)
+packages/contracts build: Resolving deltas:  54% (20995/38878)
+packages/contracts build: Resolving deltas:  55% (21383/38878)
+packages/contracts build: Resolving deltas:  56% (21773/38878)
+packages/contracts build: Resolving deltas:  57% (22161/38878)
+packages/contracts build: Resolving deltas:  58% (22550/38878)
+packages/contracts build: Resolving deltas:  59% (22939/38878)
+packages/contracts build: Resolving deltas:  60% (23327/38878)
+packages/contracts build: Resolving deltas:  61% (23716/38878)
+packages/contracts build: Resolving deltas:  62% (24105/38878)
+packages/contracts build: Resolving deltas:  63% (24494/38878)
+packages/contracts build: Resolving deltas:  64% (24882/38878)
+packages/contracts build: Resolving deltas:  65% (25271/38878)
+packages/contracts build: Resolving deltas:  66% (25660/38878)
+packages/contracts build: Resolving deltas:  67% (26049/38878)
+packages/contracts build: Resolving deltas:  68% (26438/38878)
+packages/contracts build: Resolving deltas:  69% (26828/38878)
+packages/contracts build: Resolving deltas:  70% (27215/38878)
+packages/contracts build: Resolving deltas:  71% (27606/38878)
+packages/contracts build: Resolving deltas:  72% (27994/38878)
+packages/contracts build: Resolving deltas:  73% (28381/38878)
+packages/contracts build: Resolving deltas:  74% (28770/38878)
+packages/contracts build: Resolving deltas:  75% (29159/38878)
+packages/contracts build: Resolving deltas:  76% (29549/38878)
+packages/contracts build: Resolving deltas:  77% (29937/38878)
+packages/contracts build: Resolving deltas:  78% (30326/38878)
+packages/contracts build: Resolving deltas:  79% (30714/38878)
+packages/contracts build: Resolving deltas:  80% (31104/38878)
+packages/contracts build: Resolving deltas:  81% (31492/38878)
+packages/contracts build: Resolving deltas:  82% (31880/38878)
+packages/contracts build: Resolving deltas:  83% (32270/38878)
+packages/contracts build: Resolving deltas:  84% (32658/38878)
+packages/contracts build: Resolving deltas:  85% (33047/38878)
+packages/contracts build: Resolving deltas:  86% (33436/38878)
+packages/contracts build: Resolving deltas:  87% (33824/38878)
+packages/contracts build: Resolving deltas:  88% (34213/38878)
+packages/contracts build: Resolving deltas:  89% (34602/38878)
+packages/contracts build: Resolving deltas:  90% (34991/38878)
+packages/contracts build: Resolving deltas:  91% (35379/38878)
+packages/contracts build: Resolving deltas:  92% (35768/38878)
+packages/contracts build: Resolving deltas:  93% (36157/38878)
+packages/contracts build: Resolving deltas:  94% (36546/38878)
+packages/contracts build: Resolving deltas:  95% (36935/38878)
+packages/contracts build: Resolving deltas:  96% (37324/38878)
+packages/contracts build: Resolving deltas:  97% (37713/38878)
+packages/contracts build: Resolving deltas:  98% (38101/38878)
+packages/contracts build: Resolving deltas:  99% (38490/38878)
+packages/contracts build: Resolving deltas: 100% (38878/38878)
+packages/contracts build: Resolving deltas: 100% (38878/38878), done.
+packages/contracts build: Submodule 'lib/erc4626-tests' (https://github.com/a16z/erc4626-tests.git) registered for path 'lib/openzeppelin-contracts/lib/erc4626-tests'
+packages/contracts build: Submodule 'lib/forge-std' (https://github.com/foundry-rs/forge-std) registered for path 'lib/openzeppelin-contracts/lib/forge-std'
+packages/contracts build: Submodule 'lib/halmos-cheatcodes' (https://github.com/a16z/halmos-cheatcodes) registered for path 'lib/openzeppelin-contracts/lib/halmos-cheatcodes'
+packages/contracts build: Cloning into '~/Developer/doorknock-run/.work/accrue/packages/contracts/lib/openzeppelin-contracts/lib/erc4626-tests'...
+packages/contracts build: remote: Enumerating objects: 32, done.        
+packages/contracts build: remote: Counting objects:   3% (1/26)        
+packages/contracts build: remote: Counting objects:   7% (2/26)        
+packages/contracts build: remote: Counting objects:  11% (3/26)        
+packages/contracts build: remote: Counting objects:  15% (4/26)        
+packages/contracts build: remote: Counting objects:  19% (5/26)        
+packages/contracts build: remote: Counting objects:  23% (6/26)        
+packages/contracts build: remote: Counting objects:  26% (7/26)        
+packages/contracts build: remote: Counting objects:  30% (8/26)        
+packages/contracts build: remote: Counting objects:  34% (9/26)        
+packages/contracts build: remote: Counting objects:  38% (10/26)        
+packages/contracts build: remote: Counting objects:  42% (11/26)        
+packages/contracts build: remote: Counting objects:  46% (12/26)        
+packages/contracts build: remote: Counting objects:  50% (13/26)        
+packages/contracts build: remote: Counting objects:  53% (14/26)        
+packages/contracts build: remote: Counting objects:  57% (15/26)        
+packages/contracts build: remote: Counting objects:  61% (16/26)        
+packages/contracts build: remote: Counting objects:  65% (17/26)        
+packages/contracts build: remote: Counting objects:  69% (18/26)        
+packages/contracts build: remote: Counting objects:  73% (19/26)        
+packages/contracts build: remote: Counting objects:  76% (20/26)        
+packages/contracts build: remote: Counting objects:  80% (21/26)        
+packages/contracts build: remote: Counting objects:  84% (22/26)        
+packages/contracts build: remote: Counting objects:  88% (23/26)        
+packages/contracts build: remote: Counting objects:  92% (24/26)        
+packages/contracts build: remote: Counting objects:  96% (25/26)        
+packages/contracts build: remote: Counting objects: 100% (26/26)        
+packages/contracts build: remote: Counting objects: 100% (26/26), done.        
+packages/contracts build: remote: Compressing objects:   5% (1/20)        
+packages/contracts build: remote: Compressing objects:  10% (2/20)        
+packages/contracts build: remote: Compressing objects:  15% (3/20)        
+packages/contracts build: remote: Compressing objects:  20% (4/20)        
+packages/contracts build: remote: Compressing objects:  25% (5/20)        
+packages/contracts build: remote: Compressing objects:  30% (6/20)        
+packages/contracts build: remote: Compressing objects:  35% (7/20)        
+packages/contracts build: remote: Compressing objects:  40% (8/20)        
+packages/contracts build: remote: Compressing objects:  45% (9/20)        
+packages/contracts build: remote: Compressing objects:  50% (10/20)        
+packages/contracts build: remote: Compressing objects:  55% (11/20)        
+packages/contracts build: remote: Compressing objects:  60% (12/20)        
+packages/contracts build: remote: Compressing objects:  65% (13/20)        
+packages/contracts build: remote: Compressing objects:  70% (14/20)        
+packages/contracts build: remote: Compressing objects:  75% (15/20)        
+packages/contracts build: remote: Compressing objects:  80% (16/20)        
+packages/contracts build: remote: Compressing objects:  85% (17/20)        
+packages/contracts build: remote: Compressing objects:  90% (18/20)        
+packages/contracts build: remote: Compressing objects:  95% (19/20)        
+packages/contracts build: remote: Compressing objects: 100% (20/20)        
+packages/contracts build: remote: Compressing objects: 100% (20/20), done.        
+packages/contracts build: Receiving objects:   3% (1/32)
+packages/contracts build: Receiving objects:   6% (2/32)
+packages/contracts build: Receiving objects:   9% (3/32)
+packages/contracts build: Receiving objects:  12% (4/32)
+packages/contracts build: Receiving objects:  15% (5/32)
+packages/contracts build: Receiving objects:  18% (6/32)
+packages/contracts build: Receiving objects:  21% (7/32)
+packages/contracts build: Receiving objects:  25% (8/32)
+packages/contracts build: Receiving objects:  28% (9/32)
+packages/contracts build: Receiving objects:  31% (10/32)
+packages/contracts build: Receiving objects:  34% (11/32)
+packages/contracts build: Receiving objects:  37% (12/32)
+packages/contracts build: Receiving objects:  40% (13/32)
+packages/contracts build: Receiving objects:  43% (14/32)
+packages/contracts build: Receiving objects:  46% (15/32)
+packages/contracts build: Receiving objects:  50% (16/32)
+packages/contracts build: Receiving objects:  53% (17/32)
+packages/contracts build: remote: Total 32 (delta 15), reused 10 (delta 4), pack-reused 6 (from 1)        
+packages/contracts build: Receiving objects:  56% (18/32)
+packages/contracts build: Receiving objects:  59% (19/32)
+packages/contracts build: Receiving objects:  62% (20/32)
+packages/contracts build: Receiving objects:  65% (21/32)
+packages/contracts build: Receiving objects:  68% (22/32)
+packages/contracts build: Receiving objects:  71% (23/32)
+packages/contracts build: Receiving objects:  75% (24/32)
+packages/contracts build: Receiving objects:  78% (25/32)
+packages/contracts build: Receiving objects:  81% (26/32)
+packages/contracts build: Receiving objects:  84% (27/32)
+packages/contracts build: Receiving objects:  87% (28/32)
+packages/contracts build: Receiving objects:  90% (29/32)
+packages/contracts build: Receiving objects:  93% (30/32)
+packages/contracts build: Receiving objects:  96% (31/32)
+packages/contracts build: Receiving objects: 100% (32/32)
+packages/contracts build: Receiving objects: 100% (32/32), 30.03 KiB | 215.00 KiB/s, done.
+packages/contracts build: Resolving deltas:   0% (0/15)
+packages/contracts build: Resolving deltas:   6% (1/15)
+packages/contracts build: Resolving deltas:  13% (2/15)
+packages/contracts build: Resolving deltas:  20% (3/15)
+packages/contracts build: Resolving deltas:  26% (4/15)
+packages/contracts build: Resolving deltas:  33% (5/15)
+packages/contracts build: Resolving deltas:  40% (6/15)
+packages/contracts build: Resolving deltas:  46% (7/15)
+packages/contracts build: Resolving deltas:  53% (8/15)
+packages/contracts build: Resolving deltas:  60% (9/15)
+packages/contracts build: Resolving deltas:  66% (10/15)
+packages/contracts build: Resolving deltas:  73% (11/15)
+packages/contracts build: Resolving deltas:  80% (12/15)
+packages/contracts build: Resolving deltas:  86% (13/15)
+packages/contracts build: Resolving deltas:  93% (14/15)
+packages/contracts build: Resolving deltas: 100% (15/15)
+packages/contracts build: Resolving deltas: 100% (15/15), done.
+packages/contracts build: Cloning into '~/Developer/doorknock-run/.work/accrue/packages/contracts/lib/openzeppelin-contracts/lib/forge-std'...
+packages/contracts build: remote: Enumerating objects: 3393, done.        
+packages/contracts build: remote: Counting objects:   0% (1/604)        
+packages/contracts build: remote: Counting objects:   1% (7/604)        
+packages/contracts build: remote: Counting objects:   2% (13/604)        
+packages/contracts build: remote: Counting objects:   3% (19/604)        
+packages/contracts build: remote: Counting objects:   4% (25/604)        
+packages/contracts build: remote: Counting objects:   5% (31/604)        
+packages/contracts build: remote: Counting objects:   6% (37/604)        
+packages/contracts build: remote: Counting objects:   7% (43/604)        
+packages/contracts build: remote: Counting objects:   8% (49/604)        
+packages/contracts build: remote: Counting objects:   9% (55/604)        
+packages/contracts build: remote: Counting objects:  10% (61/604)        
+packages/contracts build: remote: Counting objects:  11% (67/604)        
+packages/contracts build: remote: Counting objects:  12% (73/604)        
+packages/contracts build: remote: Counting objects:  13% (79/604)        
+packages/contracts build: remote: Counting objects:  14% (85/604)        
+packages/contracts build: remote: Counting objects:  15% (91/604)        
+packages/contracts build: remote: Counting objects:  16% (97/604)        
+packages/contracts build: remote: Counting objects:  17% (103/604)        
+packages/contracts build: remote: Counting objects:  18% (109/604)        
+packages/contracts build: remote: Counting objects:  19% (115/604)        
+packages/contracts build: remote: Counting objects:  20% (121/604)        
+packages/contracts build: remote: Counting objects:  21% (127/604)        
+packages/contracts build: remote: Counting objects:  22% (133/604)        
+packages/contracts build: remote: Counting objects:  23% (139/604)        
+packages/contracts build: remote: Counting objects:  24% (145/604)        
+packages/contracts build: remote: Counting objects:  25% (151/604)        
+packages/contracts build: remote: Counting objects:  26% (158/604)        
+packages/contracts build: remote: Counting objects:  27% (164/604)        
+packages/contracts build: remote: Counting objects:  28% (170/604)        
+packages/contracts build: remote: Counting objects:  29% (176/604)        
+packages/contracts build: remote: Counting objects:  30% (182/604)        
+packages/contracts build: remote: Counting objects:  31% (188/604)        
+packages/contracts build: remote: Counting objects:  32% (194/604)        
+packages/contracts build: remote: Counting objects:  33% (200/604)        
+packages/contracts build: remote: Counting objects:  34% (206/604)        
+packages/contracts build: remote: Counting objects:  35% (212/604)        
+packages/contracts build: remote: Counting objects:  36% (218/604)        
+packages/contracts build: remote: Counting objects:  37% (224/604)        
+packages/contracts build: remote: Counting objects:  38% (230/604)        
+packages/contracts build: remote: Counting objects:  39% (236/604)        
+packages/contracts build: remote: Counting objects:  40% (242/604)        
+packages/contracts build: remote: Counting objects:  41% (248/604)        
+packages/contracts build: remote: Counting objects:  42% (254/604)        
+packages/contracts build: remote: Counting objects:  43% (260/604)        
+packages/contracts build: remote: Counting objects:  44% (266/604)        
+packages/contracts build: remote: Counting objects:  45% (272/604)        
+packages/contracts build: remote: Counting objects:  46% (278/604)        
+packages/contracts build: remote: Counting objects:  47% (284/604)        
+packages/contracts build: remote: Counting objects:  48% (290/604)        
+packages/contracts build: remote: Counting objects:  49% (296/604)        
+packages/contracts build: remote: Counting objects:  50% (302/604)        
+packages/contracts build: remote: Counting objects:  51% (309/604)        
+packages/contracts build: remote: Counting objects:  52% (315/604)        
+packages/contracts build: remote: Counting objects:  53% (321/604)        
+packages/contracts build: remote: Counting objects:  54% (327/604)        
+packages/contracts build: remote: Counting objects:  55% (333/604)        
+packages/contracts build: remote: Counting objects:  56% (339/604)        
+packages/contracts build: remote: Counting objects:  57% (345/604)        
+packages/contracts build: remote: Counting objects:  58% (351/604)        
+packages/contracts build: remote: Counting objects:  59% (357/604)        
+packages/contracts build: remote: Counting objects:  60% (363/604)        
+packages/contracts build: remote: Counting objects:  61% (369/604)        
+packages/contracts build: remote: Counting objects:  62% (375/604)        
+packages/contracts build: remote: Counting objects:  63% (381/604)        
+packages/contracts build: remote: Counting objects:  64% (387/604)        
+packages/contracts build: remote: Counting objects:  65% (393/604)        
+packages/contracts build: remote: Counting objects:  66% (399/604)        
+packages/contracts build: remote: Counting objects:  67% (405/604)        
+packages/contracts build: remote: Counting objects:  68% (411/604)        
+packages/contracts build: remote: Counting objects:  69% (417/604)        
+packages/contracts build: remote: Counting objects:  70% (423/604)        
+packages/contracts build: remote: Counting objects:  71% (429/604)        
+packages/contracts build: remote: Counting objects:  72% (435/604)        
+packages/contracts build: remote: Counting objects:  73% (441/604)        
+packages/contracts build: remote: Counting objects:  74% (447/604)        
+packages/contracts build: remote: Counting objects:  75% (453/604)        
+packages/contracts build: remote: Counting objects:  76% (460/604)        
+packages/contracts build: remote: Counting objects:  77% (466/604)        
+packages/contracts build: remote: Counting objects:  78% (472/604)        
+packages/contracts build: remote: Counting objects:  79% (478/604)        
+packages/contracts build: remote: Counting objects:  80% (484/604)        
+packages/contracts build: remote: Counting objects:  81% (490/604)        
+packages/contracts build: remote: Counting objects:  82% (496/604)        
+packages/contracts build: remote: Counting objects:  83% (502/604)        
+packages/contracts build: remote: Counting objects:  84% (508/604)        
+packages/contracts build: remote: Counting objects:  85% (514/604)        
+packages/contracts build: remote: Counting objects:  86% (520/604)        
+packages/contracts build: remote: Counting objects:  87% (526/604)        
+packages/contracts build: remote: Counting objects:  88% (532/604)        
+packages/contracts build: remote: Counting objects:  89% (538/604)        
+packages/contracts build: remote: Counting objects:  90% (544/604)        
+packages/contracts build: remote: Counting objects:  91% (550/604)        
+packages/contracts build: remote: Counting objects:  92% (556/604)        
+packages/contracts build: remote: Counting objects:  93% (562/604)        
+packages/contracts build: remote: Counting objects:  94% (568/604)        
+packages/contracts build: remote: Counting objects:  95% (574/604)        
+packages/contracts build: remote: Counting objects:  96% (580/604)        
+packages/contracts build: remote: Counting objects:  97% (586/604)        
+packages/contracts build: remote: Counting objects:  98% (592/604)        
+packages/contracts build: remote: Counting objects:  99% (598/604)        
+packages/contracts build: remote: Counting objects: 100% (604/604)        
+packages/contracts build: remote: Counting objects: 100% (604/604), done.        
+packages/contracts build: remote: Compressing objects:   0% (1/283)        
+packages/contracts build: remote: Compressing objects:   1% (3/283)        
+packages/contracts build: remote: Compressing objects:   2% (6/283)        
+packages/contracts build: remote: Compressing objects:   3% (9/283)        
+packages/contracts build: remote: Compressing objects:   4% (12/283)        
+packages/contracts build: remote: Compressing objects:   5% (15/283)        
+packages/contracts build: remote: Compressing objects:   6% (17/283)        
+packages/contracts build: remote: Compressing objects:   7% (20/283)        
+packages/contracts build: remote: Compressing objects:   8% (23/283)        
+packages/contracts build: remote: Compressing objects:   9% (26/283)        
+packages/contracts build: remote: Compressing objects:  10% (29/283)        
+packages/contracts build: remote: Compressing objects:  11% (32/283)        
+packages/contracts build: remote: Compressing objects:  12% (34/283)        
+packages/contracts build: remote: Compressing objects:  13% (37/283)        
+packages/contracts build: remote: Compressing objects:  14% (40/283)        
+packages/contracts build: remote: Compressing objects:  15% (43/283)        
+packages/contracts build: remote: Compressing objects:  16% (46/283)        
+packages/contracts build: remote: Compressing objects:  17% (49/283)        
+packages/contracts build: remote: Compressing objects:  18% (51/283)        
+packages/contracts build: remote: Compressing objects:  19% (54/283)        
+packages/contracts build: remote: Compressing objects:  20% (57/283)        
+packages/contracts build: remote: Compressing objects:  21% (60/283)        
+packages/contracts build: remote: Compressing objects:  22% (63/283)        
+packages/contracts build: remote: Compressing objects:  23% (66/283)        
+packages/contracts build: remote: Compressing objects:  24% (68/283)        
+packages/contracts build: remote: Compressing objects:  25% (71/283)        
+packages/contracts build: remote: Compressing objects:  26% (74/283)        
+packages/contracts build: remote: Compressing objects:  27% (77/283)        
+packages/contracts build: remote: Compressing objects:  28% (80/283)        
+packages/contracts build: remote: Compressing objects:  29% (83/283)        
+packages/contracts build: remote: Compressing objects:  30% (85/283)        
+packages/contracts build: remote: Compressing objects:  31% (88/283)        
+packages/contracts build: remote: Compressing objects:  32% (91/283)        
+packages/contracts build: remote: Compressing objects:  33% (94/283)        
+packages/contracts build: remote: Compressing objects:  34% (97/283)        
+packages/contracts build: remote: Compressing objects:  35% (100/283)        
+packages/contracts build: remote: Compressing objects:  36% (102/283)        
+packages/contracts build: remote: Compressing objects:  37% (105/283)        
+packages/contracts build: remote: Compressing objects:  38% (108/283)        
+packages/contracts build: remote: Compressing objects:  39% (111/283)        
+packages/contracts build: remote: Compressing objects:  40% (114/283)        
+packages/contracts build: remote: Compressing objects:  41% (117/283)        
+packages/contracts build: remote: Compressing objects:  42% (119/283)        
+packages/contracts build: remote: Compressing objects:  43% (122/283)        
+packages/contracts build: remote: Compressing objects:  44% (125/283)        
+packages/contracts build: remote: Compressing objects:  45% (128/283)        
+packages/contracts build: remote: Compressing objects:  46% (131/283)        
+packages/contracts build: remote: Compressing objects:  47% (134/283)        
+packages/contracts build: remote: Compressing objects:  48% (136/283)        
+packages/contracts build: remote: Compressing objects:  49% (139/283)        
+packages/contracts build: remote: Compressing objects:  50% (142/283)        
+packages/contracts build: remote: Compressing objects:  51% (145/283)        
+packages/contracts build: remote: Compressing objects:  52% (148/283)        
+packages/contracts build: remote: Compressing objects:  53% (150/283)        
+packages/contracts build: remote: Compressing objects:  54% (153/283)        
+packages/contracts build: remote: Compressing objects:  55% (156/283)        
+packages/contracts build: remote: Compressing objects:  56% (159/283)        
+packages/contracts build: remote: Compressing objects:  57% (162/283)        
+packages/contracts build: remote: Compressing objects:  58% (165/283)        
+packages/contracts build: remote: Compressing objects:  59% (167/283)        
+packages/contracts build: remote: Compressing objects:  60% (170/283)        
+packages/contracts build: remote: Compressing objects:  61% (173/283)        
+packages/contracts build: remote: Compressing objects:  62% (176/283)        
+packages/contracts build: remote: Compressing objects:  63% (179/283)        
+packages/contracts build: remote: Compressing objects:  64% (182/283)        
+packages/contracts build: remote: Compressing objects:  65% (184/283)        
+packages/contracts build: remote: Compressing objects:  66% (187/283)        
+packages/contracts build: remote: Compressing objects:  67% (190/283)        
+packages/contracts build: remote: Compressing objects:  68% (193/283)        
+packages/contracts build: remote: Compressing objects:  69% (196/283)        
+packages/contracts build: remote: Compressing objects:  70% (199/283)        
+packages/contracts build: remote: Compressing objects:  71% (201/283)        
+packages/contracts build: remote: Compressing objects:  72% (204/283)        
+packages/contracts build: remote: Compressing objects:  73% (207/283)        
+packages/contracts build: remote: Compressing objects:  74% (210/283)        
+packages/contracts build: remote: Compressing objects:  75% (213/283)        
+packages/contracts build: remote: Compressing objects:  76% (216/283)        
+packages/contracts build: remote: Compressing objects:  77% (218/283)        
+packages/contracts build: remote: Compressing objects:  78% (221/283)        
+packages/contracts build: remote: Compressing objects:  79% (224/283)        
+packages/contracts build: remote: Compressing objects:  80% (227/283)        
+packages/contracts build: remote: Compressing objects:  81% (230/283)        
+packages/contracts build: remote: Compressing objects:  82% (233/283)        
+packages/contracts build: remote: Compressing objects:  83% (235/283)        
+packages/contracts build: remote: Compressing objects:  84% (238/283)        
+packages/contracts build: remote: Compressing objects:  85% (241/283)        
+packages/contracts build: remote: Compressing objects:  86% (244/283)        
+packages/contracts build: remote: Compressing objects:  87% (247/283)        
+packages/contracts build: remote: Compressing objects:  88% (250/283)        
+packages/contracts build: remote: Compressing objects:  89% (252/283)        
+packages/contracts build: remote: Compressing objects:  90% (255/283)        
+packages/contracts build: remote: Compressing objects:  91% (258/283)        
+packages/contracts build: remote: Compressing objects:  92% (261/283)        
+packages/contracts build: remote: Compressing objects:  93% (264/283)        
+packages/contracts build: remote: Compressing objects:  94% (267/283)        
+packages/contracts build: remote: Compressing objects:  95% (269/283)        
+packages/contracts build: remote: Compressing objects:  96% (272/283)        
+packages/contracts build: remote: Compressing objects:  97% (275/283)        
+packages/contracts build: remote: Compressing objects:  98% (278/283)        
+packages/contracts build: remote: Compressing objects:  99% (281/283)        
+packages/contracts build: remote: Compressing objects: 100% (283/283)        
+packages/contracts build: remote: Compressing objects: 100% (283/283), done.        
+packages/contracts build: Receiving objects:   0% (1/3393)
+packages/contracts build: Receiving objects:   1% (34/3393)
+packages/contracts build: Receiving objects:   2% (68/3393)
+packages/contracts build: Receiving objects:   3% (102/3393)
+packages/contracts build: Receiving objects:   4% (136/3393)
+packages/contracts build: Receiving objects:   5% (170/3393)
+packages/contracts build: Receiving objects:   6% (204/3393)
+packages/contracts build: Receiving objects:   7% (238/3393)
+packages/contracts build: Receiving objects:   8% (272/3393)
+packages/contracts build: Receiving objects:   9% (306/3393)
+packages/contracts build: Receiving objects:  10% (340/3393)
+packages/contracts build: Receiving objects:  11% (374/3393)
+packages/contracts build: Receiving objects:  12% (408/3393)
+packages/contracts build: Receiving objects:  13% (442/3393)
+packages/contracts build: Receiving objects:  14% (476/3393)
+packages/contracts build: Receiving objects:  15% (509/3393)
+packages/contracts build: Receiving objects:  16% (543/3393)
+packages/contracts build: Receiving objects:  17% (577/3393)
+packages/contracts build: Receiving objects:  18% (611/3393)
+packages/contracts build: Receiving objects:  19% (645/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  20% (679/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  21% (713/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  22% (747/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  23% (781/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  24% (815/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  25% (849/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  26% (883/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  27% (917/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  28% (951/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  29% (984/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  30% (1018/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  31% (1052/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  32% (1086/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  33% (1120/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  34% (1154/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  35% (1188/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  36% (1222/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  37% (1256/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  38% (1290/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  39% (1324/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  40% (1358/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  41% (1392/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  42% (1426/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  43% (1459/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  44% (1493/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  45% (1527/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  46% (1561/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  47% (1595/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  48% (1629/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  49% (1663/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  50% (1697/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  51% (1731/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  52% (1765/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  53% (1799/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  54% (1833/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  55% (1867/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  56% (1901/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  57% (1935/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  58% (1968/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  59% (2002/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  60% (2036/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  61% (2070/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  62% (2104/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  63% (2138/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  64% (2172/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  65% (2206/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  66% (2240/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  67% (2274/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  68% (2308/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  69% (2342/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  70% (2376/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  71% (2410/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  72% (2443/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  73% (2477/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  74% (2511/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  75% (2545/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  76% (2579/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  77% (2613/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  78% (2647/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  79% (2681/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  80% (2715/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  81% (2749/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  81% (2762/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  82% (2783/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  83% (2817/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  84% (2851/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  85% (2885/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  86% (2918/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  87% (2952/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  88% (2986/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  89% (3020/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  90% (3054/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  91% (3088/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  92% (3122/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  93% (3156/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  94% (3190/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  95% (3224/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  96% (3258/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  97% (3292/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects:  98% (3326/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: remote: Total 3393 (delta 507), reused 328 (delta 320), pack-reused 2789 (from 3)        
+packages/contracts build: Receiving objects:  99% (3360/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects: 100% (3393/3393), 396.00 KiB | 535.00 KiB/s
+packages/contracts build: Receiving objects: 100% (3393/3393), 1.36 MiB | 1.28 MiB/s, done.
+packages/contracts build: Resolving deltas:   0% (0/2268)
+packages/contracts build: Resolving deltas:   1% (23/2268)
+packages/contracts build: Resolving deltas:   2% (46/2268)
+packages/contracts build: Resolving deltas:   3% (69/2268)
+packages/contracts build: Resolving deltas:   4% (91/2268)
+packages/contracts build: Resolving deltas:   5% (114/2268)
+packages/contracts build: Resolving deltas:   6% (138/2268)
+packages/contracts build: Resolving deltas:   7% (159/2268)
+packages/contracts build: Resolving deltas:   8% (182/2268)
+packages/contracts build: Resolving deltas:   9% (205/2268)
+packages/contracts build: Resolving deltas:  10% (227/2268)
+packages/contracts build: Resolving deltas:  11% (250/2268)
+packages/contracts build: Resolving deltas:  12% (273/2268)
+packages/contracts build: Resolving deltas:  13% (295/2268)
+packages/contracts build: Resolving deltas:  14% (318/2268)
+packages/contracts build: Resolving deltas:  15% (341/2268)
+packages/contracts build: Resolving deltas:  16% (363/2268)
+packages/contracts build: Resolving deltas:  17% (386/2268)
+packages/contracts build: Resolving deltas:  18% (409/2268)
+packages/contracts build: Resolving deltas:  19% (431/2268)
+packages/contracts build: Resolving deltas:  20% (454/2268)
+packages/contracts build: Resolving deltas:  21% (477/2268)
+packages/contracts build: Resolving deltas:  22% (500/2268)
+packages/contracts build: Resolving deltas:  23% (523/2268)
+packages/contracts build: Resolving deltas:  24% (545/2268)
+packages/contracts build: Resolving deltas:  25% (567/2268)
+packages/contracts build: Resolving deltas:  26% (591/2268)
+packages/contracts build: Resolving deltas:  27% (613/2268)
+packages/contracts build: Resolving deltas:  28% (636/2268)
+packages/contracts build: Resolving deltas:  29% (658/2268)
+packages/contracts build: Resolving deltas:  30% (681/2268)
+packages/contracts build: Resolving deltas:  31% (704/2268)
+packages/contracts build: Resolving deltas:  32% (726/2268)
+packages/contracts build: Resolving deltas:  33% (749/2268)
+packages/contracts build: Resolving deltas:  34% (772/2268)
+packages/contracts build: Resolving deltas:  35% (794/2268)
+packages/contracts build: Resolving deltas:  36% (817/2268)
+packages/contracts build: Resolving deltas:  37% (841/2268)
+packages/contracts build: Resolving deltas:  38% (862/2268)
+packages/contracts build: Resolving deltas:  39% (885/2268)
+packages/contracts build: Resolving deltas:  40% (908/2268)
+packages/contracts build: Resolving deltas:  41% (930/2268)
+packages/contracts build: Resolving deltas:  42% (953/2268)
+packages/contracts build: Resolving deltas:  43% (976/2268)
+packages/contracts build: Resolving deltas:  44% (998/2268)
+packages/contracts build: Resolving deltas:  45% (1021/2268)
+packages/contracts build: Resolving deltas:  46% (1045/2268)
+packages/contracts build: Resolving deltas:  47% (1068/2268)
+packages/contracts build: Resolving deltas:  48% (1090/2268)
+packages/contracts build: Resolving deltas:  49% (1112/2268)
+packages/contracts build: Resolving deltas:  50% (1134/2268)
+packages/contracts build: Resolving deltas:  51% (1157/2268)
+packages/contracts build: Resolving deltas:  52% (1180/2268)
+packages/contracts build: Resolving deltas:  53% (1203/2268)
+packages/contracts build: Resolving deltas:  54% (1225/2268)
+packages/contracts build: Resolving deltas:  55% (1249/2268)
+packages/contracts build: Resolving deltas:  56% (1272/2268)
+packages/contracts build: Resolving deltas:  57% (1293/2268)
+packages/contracts build: Resolving deltas:  58% (1316/2268)
+packages/contracts build: Resolving deltas:  59% (1339/2268)
+packages/contracts build: Resolving deltas:  60% (1362/2268)
+packages/contracts build: Resolving deltas:  61% (1384/2268)
+packages/contracts build: Resolving deltas:  62% (1407/2268)
+packages/contracts build: Resolving deltas:  63% (1429/2268)
+packages/contracts build: Resolving deltas:  64% (1452/2268)
+packages/contracts build: Resolving deltas:  65% (1475/2268)
+packages/contracts build: Resolving deltas:  66% (1497/2268)
+packages/contracts build: Resolving deltas:  67% (1520/2268)
+packages/contracts build: Resolving deltas:  68% (1543/2268)
+packages/contracts build: Resolving deltas:  69% (1565/2268)
+packages/contracts build: Resolving deltas:  70% (1588/2268)
+packages/contracts build: Resolving deltas:  71% (1611/2268)
+packages/contracts build: Resolving deltas:  72% (1633/2268)
+packages/contracts build: Resolving deltas:  73% (1657/2268)
+packages/contracts build: Resolving deltas:  74% (1679/2268)
+packages/contracts build: Resolving deltas:  75% (1701/2268)
+packages/contracts build: Resolving deltas:  76% (1724/2268)
+packages/contracts build: Resolving deltas:  77% (1747/2268)
+packages/contracts build: Resolving deltas:  78% (1771/2268)
+packages/contracts build: Resolving deltas:  79% (1793/2268)
+packages/contracts build: Resolving deltas:  80% (1815/2268)
+packages/contracts build: Resolving deltas:  81% (1838/2268)
+packages/contracts build: Resolving deltas:  82% (1860/2268)
+packages/contracts build: Resolving deltas:  83% (1883/2268)
+packages/contracts build: Resolving deltas:  84% (1906/2268)
+packages/contracts build: Resolving deltas:  85% (1928/2268)
+packages/contracts build: Resolving deltas:  86% (1952/2268)
+packages/contracts build: Resolving deltas:  87% (1974/2268)
+packages/contracts build: Resolving deltas:  88% (1996/2268)
+packages/contracts build: Resolving deltas:  89% (2019/2268)
+packages/contracts build: Resolving deltas:  90% (2043/2268)
+packages/contracts build: Resolving deltas:  91% (2064/2268)
+packages/contracts build: Resolving deltas:  92% (2087/2268)
+packages/contracts build: Resolving deltas:  93% (2110/2268)
+packages/contracts build: Resolving deltas:  94% (2132/2268)
+packages/contracts build: Resolving deltas:  95% (2155/2268)
+packages/contracts build: Resolving deltas:  96% (2178/2268)
+packages/contracts build: Resolving deltas:  97% (2200/2268)
+packages/contracts build: Resolving deltas:  98% (2223/2268)
+packages/contracts build: Resolving deltas:  99% (2246/2268)
+packages/contracts build: Resolving deltas: 100% (2268/2268)
+packages/contracts build: Resolving deltas: 100% (2268/2268), done.
+packages/contracts build: Cloning into '~/Developer/doorknock-run/.work/accrue/packages/contracts/lib/openzeppelin-contracts/lib/halmos-cheatcodes'...
+packages/contracts build: remote: Enumerating objects: 47, done.        
+packages/contracts build: remote: Counting objects:   2% (1/47)        
+packages/contracts build: remote: Counting objects:   4% (2/47)        
+packages/contracts build: remote: Counting objects:   6% (3/47)        
+packages/contracts build: remote: Counting objects:   8% (4/47)        
+packages/contracts build: remote: Counting objects:  10% (5/47)        
+packages/contracts build: remote: Counting objects:  12% (6/47)        
+packages/contracts build: remote: Counting objects:  14% (7/47)        
+packages/contracts build: remote: Counting objects:  17% (8/47)        
+packages/contracts build: remote: Counting objects:  19% (9/47)        
+packages/contracts build: remote: Counting objects:  21% (10/47)        
+packages/contracts build: remote: Counting objects:  23% (11/47)        
+packages/contracts build: remote: Counting objects:  25% (12/47)        
+packages/contracts build: remote: Counting objects:  27% (13/47)        
+packages/contracts build: remote: Counting objects:  29% (14/47)        
+packages/contracts build: remote: Counting objects:  31% (15/47)        
+packages/contracts build: remote: Counting objects:  34% (16/47)        
+packages/contracts build: remote: Counting objects:  36% (17/47)        
+packages/contracts build: remote: Counting objects:  38% (18/47)        
+packages/contracts build: remote: Counting objects:  40% (19/47)        
+packages/contracts build: remote: Counting objects:  42% (20/47)        
+packages/contracts build: remote: Counting objects:  44% (21/47)        
+packages/contracts build: remote: Counting objects:  46% (22/47)        
+packages/contracts build: remote: Counting objects:  48% (23/47)        
+packages/contracts build: remote: Counting objects:  51% (24/47)        
+packages/contracts build: remote: Counting objects:  53% (25/47)        
+packages/contracts build: remote: Counting objects:  55% (26/47)        
+packages/contracts build: remote: Counting objects:  57% (27/47)        
+packages/contracts build: remote: Counting objects:  59% (28/47)        
+packages/contracts build: remote: Counting objects:  61% (29/47)        
+packages/contracts build: remote: Counting objects:  63% (30/47)        
+packages/contracts build: remote: Counting objects:  65% (31/47)        
+packages/contracts build: remote: Counting objects:  68% (32/47)        
+packages/contracts build: remote: Counting objects:  70% (33/47)        
+packages/contracts build: remote: Counting objects:  72% (34/47)        
+packages/contracts build: remote: Counting objects:  74% (35/47)        
+packages/contracts build: remote: Counting objects:  76% (36/47)        
+packages/contracts build: remote: Counting objects:  78% (37/47)        
+packages/contracts build: remote: Counting objects:  80% (38/47)        
+packages/contracts build: remote: Counting objects:  82% (39/47)        
+packages/contracts build: remote: Counting objects:  85% (40/47)        
+packages/contracts build: remote: Counting objects:  87% (41/47)        
+packages/contracts build: remote: Counting objects:  89% (42/47)        
+packages/contracts build: remote: Counting objects:  91% (43/47)        
+packages/contracts build: remote: Counting objects:  93% (44/47)        
+packages/contracts build: remote: Counting objects:  95% (45/47)        
+packages/contracts build: remote: Counting objects:  97% (46/47)        
+packages/contracts build: remote: Counting objects: 100% (47/47)        
+packages/contracts build: remote: Counting objects: 100% (47/47), done.        
+packages/contracts build: remote: Compressing objects:   2% (1/38)        
+packages/contracts build: remote: Compressing objects:   5% (2/38)        
+packages/contracts build: remote: Compressing objects:   7% (3/38)        
+packages/contracts build: remote: Compressing objects:  10% (4/38)        
+packages/contracts build: remote: Compressing objects:  13% (5/38)        
+packages/contracts build: remote: Compressing objects:  15% (6/38)        
+packages/contracts build: remote: Compressing objects:  18% (7/38)        
+packages/contracts build: remote: Compressing objects:  21% (8/38)        
+packages/contracts build: remote: Compressing objects:  23% (9/38)        
+packages/contracts build: remote: Compressing objects:  26% (10/38)        
+packages/contracts build: remote: Compressing objects:  28% (11/38)        
+packages/contracts build: remote: Compressing objects:  31% (12/38)        
+packages/contracts build: remote: Compressing objects:  34% (13/38)        
+packages/contracts build: remote: Compressing objects:  36% (14/38)        
+packages/contracts build: remote: Compressing objects:  39% (15/38)        
+packages/contracts build: remote: Compressing objects:  42% (16/38)        
+packages/contracts build: remote: Compressing objects:  44% (17/38)        
+packages/contracts build: remote: Compressing objects:  47% (18/38)        
+packages/contracts build: remote: Compressing objects:  50% (19/38)        
+packages/contracts build: remote: Compressing objects:  52% (20/38)        
+packages/contracts build: remote: Compressing objects:  55% (21/38)        
+packages/contracts build: remote: Compressing objects:  57% (22/38)        
+packages/contracts build: remote: Compressing objects:  60% (23/38)        
+packages/contracts build: remote: Compressing objects:  63% (24/38)        
+packages/contracts build: remote: Compressing objects:  65% (25/38)        
+packages/contracts build: remote: Compressing objects:  68% (26/38)        
+packages/contracts build: remote: Compressing objects:  71% (27/38)        
+packages/contracts build: remote: Compressing objects:  73% (28/38)        
+packages/contracts build: remote: Compressing objects:  76% (29/38)        
+packages/contracts build: remote: Compressing objects:  78% (30/38)        
+packages/contracts build: remote: Compressing objects:  81% (31/38)        
+packages/contracts build: remote: Compressing objects:  84% (32/38)        
+packages/contracts build: remote: Compressing objects:  86% (33/38)        
+packages/contracts build: remote: Compressing objects:  89% (34/38)        
+packages/contracts build: remote: Compressing objects:  92% (35/38)        
+packages/contracts build: remote: Compressing objects:  94% (36/38)        
+packages/contracts build: remote: Compressing objects:  97% (37/38)        
+packages/contracts build: remote: Compressing objects: 100% (38/38)        
+packages/contracts build: remote: Compressing objects: 100% (38/38), done.        
+packages/contracts build: remote: Total 47 (delta 19), reused 25 (delta 9), pack-reused 0 (from 0)        
+packages/contracts build: Receiving objects:   2% (1/47)
+packages/contracts build: Receiving objects:   4% (2/47)
+packages/contracts build: Receiving objects:   6% (3/47)
+packages/contracts build: Receiving objects:   8% (4/47)
+packages/contracts build: Receiving objects:  10% (5/47)
+packages/contracts build: Receiving objects:  12% (6/47)
+packages/contracts build: Receiving objects:  14% (7/47)
+packages/contracts build: Receiving objects:  17% (8/47)
+packages/contracts build: Receiving objects:  19% (9/47)
+packages/contracts build: Receiving objects:  21% (10/47)
+packages/contracts build: Receiving objects:  23% (11/47)
+packages/contracts build: Receiving objects:  25% (12/47)
+packages/contracts build: Receiving objects:  27% (13/47)
+packages/contracts build: Receiving objects:  29% (14/47)
+packages/contracts build: Receiving objects:  31% (15/47)
+packages/contracts build: Receiving objects:  34% (16/47)
+packages/contracts build: Receiving objects:  36% (17/47)
+packages/contracts build: Receiving objects:  38% (18/47)
+packages/contracts build: Receiving objects:  40% (19/47)
+packages/contracts build: Receiving objects:  42% (20/47)
+packages/contracts build: Receiving objects:  44% (21/47)
+packages/contracts build: Receiving objects:  46% (22/47)
+packages/contracts build: Receiving objects:  48% (23/47)
+packages/contracts build: Receiving objects:  51% (24/47)
+packages/contracts build: Receiving objects:  53% (25/47)
+packages/contracts build: Receiving objects:  55% (26/47)
+packages/contracts build: Receiving objects:  57% (27/47)
+packages/contracts build: Receiving objects:  59% (28/47)
+packages/contracts build: Receiving objects:  61% (29/47)
+packages/contracts build: Receiving objects:  63% (30/47)
+packages/contracts build: Receiving objects:  65% (31/47)
+packages/contracts build: Receiving objects:  68% (32/47)
+packages/contracts build: Receiving objects:  70% (33/47)
+packages/contracts build: Receiving objects:  72% (34/47)
+packages/contracts build: Receiving objects:  74% (35/47)
+packages/contracts build: Receiving objects:  76% (36/47)
+packages/contracts build: Receiving objects:  78% (37/47)
+packages/contracts build: Receiving objects:  80% (38/47)
+packages/contracts build: Receiving objects:  82% (39/47)
+packages/contracts build: Receiving objects:  85% (40/47)
+packages/contracts build: Receiving objects:  87% (41/47)
+packages/contracts build: Receiving objects:  89% (42/47)
+packages/contracts build: Receiving objects:  91% (43/47)
+packages/contracts build: Receiving objects:  93% (44/47)
+packages/contracts build: Receiving objects:  95% (45/47)
+packages/contracts build: Receiving objects:  97% (46/47)
+packages/contracts build: Receiving objects: 100% (47/47)
+packages/contracts build: Receiving objects: 100% (47/47), 24.40 KiB | 4.07 MiB/s, done.
+packages/contracts build: Resolving deltas:   0% (0/19)
+packages/contracts build: Resolving deltas:   5% (1/19)
+packages/contracts build: Resolving deltas:  10% (2/19)
+packages/contracts build: Resolving deltas:  15% (3/19)
+packages/contracts build: Resolving deltas:  21% (4/19)
+packages/contracts build: Resolving deltas:  26% (5/19)
+packages/contracts build: Resolving deltas:  31% (6/19)
+packages/contracts build: Resolving deltas:  36% (7/19)
+packages/contracts build: Resolving deltas:  42% (8/19)
+packages/contracts build: Resolving deltas:  47% (9/19)
+packages/contracts build: Resolving deltas:  52% (10/19)
+packages/contracts build: Resolving deltas:  57% (11/19)
+packages/contracts build: Resolving deltas:  63% (12/19)
+packages/contracts build: Resolving deltas:  68% (13/19)
+packages/contracts build: Resolving deltas:  73% (14/19)
+packages/contracts build: Resolving deltas:  78% (15/19)
+packages/contracts build: Resolving deltas:  84% (16/19)
+packages/contracts build: Resolving deltas:  89% (17/19)
+packages/contracts build: Resolving deltas:  94% (18/19)
+packages/contracts build: Resolving deltas: 100% (19/19)
+packages/contracts build: Resolving deltas: 100% (19/19), done.
+packages/contracts build: Updating dependencies in ~/Developer/doorknock-run/.work/accrue/packages/contracts/lib
+packages/contracts build: Compiling 72 files with Solc 0.8.28
+packages/contracts build: Solc 0.8.28 finished in 35.44s
+packages/contracts build: Compiler run successful with warnings:
+packages/contracts build: Warning (2018): Function state mutability can be restricted to pure
+packages/contracts build:    --> test/AccrueEscrow.t.sol:355:5:
+packages/contracts build:     |
+packages/contracts build: 355 |     function testFuzz_yieldSplitSumsExactly(uint16 c, uint16 p, uint256 yieldAmt) public {
+packages/contracts build:     |     ^ (Relevant source part starts here and spans across multiple lines).
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ test/Invariants.t.sol:65:13
+packages/contracts build:    │
+packages/contracts build: 65 │         if (block.timestamp > sla.deadlineOf(id)) return;
+packages/contracts build:    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ test/Invariants.t.sol:74:13
+packages/contracts build:    │
+packages/contracts build: 74 │         if (block.timestamp > sla.deadlineOf(id)) return;
+packages/contracts build:    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:147:13
+packages/contracts build:     │
+packages/contracts build: 147 │         if (expiredAt <= block.timestamp + MIN_EXPIRY_LEAD) revert ExpiryTooShort();
+packages/contracts build:     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ src/Evaluator.sol:130:30
+packages/contracts build:     │
+packages/contracts build: 130 │         escrow.reject(jobId, bytes32("sla:deadline"), "");
+packages/contracts build:     │                              ━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ src/hooks/SLAHook.sol:64:13
+packages/contracts build:    │
+packages/contracts build: 64 │         if (t.deadline <= block.timestamp) revert DeadlineInPast(t.deadline, block.timestamp);
+packages/contracts build:    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ src/AdvancePool.sol:203:24
+packages/contracts build:     │
+packages/contracts build: 203 │             principal: uint128(amount),
+packages/contracts build:     │                        ━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'uint128' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ src/mocks/MockERC8004.sol:127:24
+packages/contracts build:     │
+packages/contracts build: 127 │         summaryValue = int128(sum / int256(uint256(count)));
+packages/contracts build:     │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'int128' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ src/CredentialRegistry.sol:50:33
+packages/contracts build:    │
+packages/contracts build: 50 │         if (c.expiresAt != 0 && c.expiresAt <= block.timestamp) return false;
+packages/contracts build:    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Base.t.sol:183:55
+packages/contracts build:     │
+packages/contracts build: 183 │         evaluator.attest(jobId, deliverable, ok, ok ? bytes32("ok") : bytes32("hash-mismatch"));
+packages/contracts build:     │                                                       ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Base.t.sol:183:71
+packages/contracts build:     │
+packages/contracts build: 183 │         evaluator.attest(jobId, deliverable, ok, ok ? bytes32("ok") : bytes32("hash-mismatch"));
+packages/contracts build:     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Base.t.sol:189:55
+packages/contracts build:     │
+packages/contracts build: 189 │         evaluator.attest(jobId, deliverable, ok, ok ? bytes32("ok") : bytes32("hash-mismatch"));
+packages/contracts build:     │                                                       ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Base.t.sol:189:71
+packages/contracts build:     │
+packages/contracts build: 189 │         evaluator.attest(jobId, deliverable, ok, ok ? bytes32("ok") : bytes32("hash-mismatch"));
+packages/contracts build:     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Base.t.sol:202:54
+packages/contracts build:     │
+packages/contracts build: 202 │         return abi.encodePacked(bytes32(uint256(1)), bytes10("accrueeval"), owner, bytes2(0));
+packages/contracts build:     │                                                      ━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes10' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ src/hooks/SLAHook.sol:85:35
+packages/contracts build:    │
+packages/contracts build: 85 │         return hasTerms[jobId] && block.timestamp > _terms[jobId].deadline;
+packages/contracts build:    │                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ src/AdvancePool.sol:204:19
+packages/contracts build:     │
+packages/contracts build: 204 │             bond: uint128(bond),
+packages/contracts build:     │                   ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'uint128' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:174:13
+packages/contracts build:     │
+packages/contracts build: 174 │         if (block.timestamp >= job.expiredAt) revert WrongStatus();
+packages/contracts build:     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ src/hooks/SLAHook.sol:94:17
+packages/contracts build:    │
+packages/contracts build: 94 │             if (block.timestamp >= t.deadline) revert DeadlinePassed(t.deadline, block.timestamp);
+packages/contracts build:    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/AccrueEscrow.t.sol:442:63
+packages/contracts build:     │
+packages/contracts build: 442 │         assertEq(h.lastData(), abi.encode(address(evaluator), bytes32("ok"), hex"dd"));
+packages/contracts build:     │                                                               ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:    ╭▸ test/Evaluator.t.sol:76:55
+packages/contracts build:    │
+packages/contracts build: 76 │         bytes memory report = abi.encode(id, D, true, bytes32("cre:ok"));
+packages/contracts build:    │                                                       ━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:    │       
+packages/contracts build:    │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:    │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:    │       
+packages/contracts build:    │       
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:    ╭▸ test/Evaluator.t.sol:87:79
+packages/contracts build:    │
+packages/contracts build: 87 │         evaluator.onReport(_metadata(workflowOwner), abi.encode(id, D, false, bytes32("cre:mismatch")));
+packages/contracts build:    │                                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:    │       
+packages/contracts build:    │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:    │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:    │       
+packages/contracts build:    │       
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:234:13
+packages/contracts build:     │
+packages/contracts build: 234 │         if (block.timestamp >= job.expiredAt) revert WrongStatus();
+packages/contracts build:     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:    ╭▸ src/hooks/SLAHook.sol:99:17
+packages/contracts build:    │
+packages/contracts build: 99 │             if (block.timestamp > t.deadline) revert DeadlinePassed(t.deadline, block.timestamp);
+packages/contracts build:    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:261:13
+packages/contracts build:     │
+packages/contracts build: 261 │         if (block.timestamp >= job.expiredAt) revert WrongStatus();
+packages/contracts build:     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:    ╭▸ test/Evaluator.t.sol:95:78
+packages/contracts build:    │
+packages/contracts build: 95 │         evaluator.onReport(_metadata(workflowOwner), abi.encode(id, D, true, bytes32("ok")));
+packages/contracts build:    │                                                                              ━━━━━━━━━━━━━
+packages/contracts build:    │
+packages/contracts build:    ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:    │       
+packages/contracts build:    │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:    │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:    │       
+packages/contracts build:    │       
+packages/contracts build:    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:293:13
+packages/contracts build:     │
+packages/contracts build: 293 │         if (block.timestamp >= job.expiredAt) revert WrongStatus();
+packages/contracts build:     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Evaluator.t.sol:102:73
+packages/contracts build:     │
+packages/contracts build: 102 │         evaluator.onReport(_metadata(stranger), abi.encode(id, D, true, bytes32("ok")));
+packages/contracts build:     │                                                                         ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:384:17
+packages/contracts build:     │
+packages/contracts build: 384 │             if (block.timestamp < uint256(job.expiredAt) + EVALUATION_GRACE_PERIOD) revert GracePeriodActive();
+packages/contracts build:     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:385:20
+packages/contracts build:     │
+packages/contracts build: 385 │         } else if (block.timestamp < job.expiredAt) {
+packages/contracts build:     │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ test/Evaluator.t.sol:109:91
+packages/contracts build:     │
+packages/contracts build: 109 │         evaluator.onReport(_metadata(workflowOwner), abi.encode(id, keccak256("x"), true, bytes32("ok")));
+packages/contracts build:     │                                                                                           ━━━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'bytes32' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: warning[unsafe-typecast]: typecasts that can truncate values should be checked
+packages/contracts build:     ╭▸ src/AccrueEscrow.sol:165:53
+packages/contracts build:     │
+packages/contracts build: 165 │         job.yieldPolicy = YieldPolicy({toClientBps: uint16(BPS), toProviderBps: 0, toProtocolBps: 0});
+packages/contracts build:     │                                                     ━━━━━━━━━━━
+packages/contracts build:     │
+packages/contracts build:     ├ note: consider disabling this lint if you're certain the cast is safe
+packages/contracts build:     │       
+packages/contracts build:     │       // casting to 'uint16' is safe because [explain why]
+packages/contracts build:     │       // forge-lint: disable-next-line(unsafe-typecast)
+packages/contracts build:     │       
+packages/contracts build:     │       
+packages/contracts build:     ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+packages/contracts build: Done
+packages/providers build$ tsc -p tsconfig.json
+packages/providers build: Done

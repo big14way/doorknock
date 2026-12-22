@@ -1,0 +1,39 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +186
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 186, reused 67, downloaded 36, added 103
+ WARN  Tarball download average speed 11 KiB/s (size 15 KiB) is below 50 KiB/s: https://registry.npmjs.org/bigint-buffer/-/bigint-buffer-1.1.5.tgz (GET)
+Progress: resolved 186, reused 67, downloaded 100, added 165
+ WARN  Tarball download average speed 9 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/@solana/buffer-layout-utils/-/buffer-layout-utils-0.3.0.tgz (GET)
+ WARN  Tarball download average speed 18 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/ws/-/ws-7.5.14.tgz (GET)
+ WARN  Tarball download average speed 40 KiB/s (size 57 KiB) is below 50 KiB/s: https://registry.npmjs.org/@solana/codecs-numbers/-/codecs-numbers-5.5.1.tgz (GET)
+Progress: resolved 186, reused 67, downloaded 118, added 185
+Progress: resolved 186, reused 67, downloaded 119, added 186, done
+
+dependencies:
++ @anchor-lang/core 1.2.2
++ @solana/spl-token 0.4.15
++ bs58 6.0.0
++ dotenv 18.0.10
+
+devDependencies:
++ @types/bn.js 5.2.0
++ @types/chai 4.3.20
++ @types/mocha 10.0.10
++ chai 4.5.0
++ mocha 11.8.0
++ prettier 2.8.8
++ ts-mocha 11.1.0
++ tsx 4.23.15
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: bigint-buffer@1.1.5, bufferutil@4.2.0,              │
+│   esbuild@0.28.2, utf-8-validate@6.1.0.                                      │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 3.4s using pnpm v10.33.0

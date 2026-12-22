@@ -1,0 +1,610 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> omnishield-protocol@1.0.0 test
+> hardhat test
+
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+[1m[33mWarning:[39m[22m Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/core/InsurancePoolV2.sol:508:9:
+    |
+508 |         uint256 coverageId,
+    |         ^^^^^^^^^^^^^^^^^^
+
+
+[1m[33mWarning:[39m[22m Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/core/InsurancePoolV2.sol:509:9:
+    |
+509 |         Coverage memory coverage
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+[1m[33mWarning:[39m[22m Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/core/RiskEngineV2.sol:143:9:
+    |
+143 |         uint256 iterations,
+    |         ^^^^^^^^^^^^^^^^^^
+
+
+[1m[33mWarning:[39m[22m Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/core/RiskEngineV2.sol:144:9:
+    |
+144 |         RiskParams memory params
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+[1m[33mWarning:[39m[22m Unused local variable.
+   --> contracts/crosschain/CCIPCrossChainCoverage.sol:365:36:
+    |
+365 |         (Coverage memory coverage, uint256 nonce) = abi.decode(message.data, (Coverage, uint256));
+    |                                    ^^^^^^^^^^^^^
+
+
+[1m[33mWarning:[39m[22m Function state mutability can be restricted to pure
+   --> contracts/core/InsurancePoolV2.sol:507:5:
+    |
+507 |     function _verifyClaimConditions(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m Function state mutability can be restricted to view
+   --> contracts/hedera/HederaInsurancePool.sol:390:5:
+    |
+390 |     function _submitToConsensus(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m Function state mutability can be restricted to view
+   --> contracts/hedera/HederaInsurancePoolFixed.sol:257:5:
+    |
+257 |     function _submitToConsensus(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m Function state mutability can be restricted to pure
+   --> contracts/oracles/PythPriceConsumerV2.sol:510:5:
+    |
+510 |     function _getFallbackPrice(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 74 Solidity files successfully (evm target: paris).
+ ·----------------------------|--------------------------------|--------------------------------·
+ |  Solc version: 0.8.24      ·  Optimizer enabled: true       ·  Runs: 200                     │
+ ·····························|································|·································
+ |  Contract Name             ·  Deployed size (KiB) (change)  ·  Initcode size (KiB) (change)  │
+ ·····························|································|·································
+ |  CCIPCrossChainCoverage    ·                      9.044 ()  ·                      9.825 ()  │
+ ·····························|································|·································
+ |  CCIPReceiver              ·                      1.579 ()  ·                      1.740 ()  │
+ ·····························|································|·································
+ |  ClaimsProcessor           ·                      3.825 ()  ·                      4.098 ()  │
+ ·····························|································|·································
+ |  Client                    ·                      0.430 ()  ·                      0.486 ()  │
+ ·····························|································|·································
+ |  CoverageNFT               ·                      5.988 ()  ·                      6.823 ()  │
+ ·····························|································|·································
+ |  ECDSA                     ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  ERC721Utils               ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  HederaBridge              ·                      2.680 ()  ·                      2.868 ()  │
+ ·····························|································|·································
+ |  HederaInsurancePool       ·                      9.304 ()  ·                      9.992 ()  │
+ ·····························|································|·································
+ |  HederaInsurancePoolFixed  ·                      6.101 ()  ·                      6.789 ()  │
+ ·····························|································|·································
+ |  InsurancePool             ·                      3.296 ()  ·                      3.568 ()  │
+ ·····························|································|·································
+ |  InsurancePoolNoValue      ·                      3.212 ()  ·                      3.484 ()  │
+ ·····························|································|·································
+ |  InsurancePoolV2           ·                      9.200 ()  ·                     10.465 ()  │
+ ·····························|································|·································
+ |  LPToken                   ·                      4.921 ()  ·                      6.311 ()  │
+ ·····························|································|·································
+ |  Math                      ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  MessageHashUtils          ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  MockERC20                 ·                      2.000 ()  ·                      2.747 ()  │
+ ·····························|································|·································
+ |  Panic                     ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  PercentageMath            ·                      0.194 ()  ·                      0.250 ()  │
+ ·····························|································|·································
+ |  PremiumMath               ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  PythPriceConsumer         ·                      2.058 ()  ·                      2.326 ()  │
+ ·····························|································|·································
+ |  PythPriceConsumerV2       ·                     10.850 ()  ·                     11.353 ()  │
+ ·····························|································|·································
+ |  PythPriceFeeds            ·                      1.079 ()  ·                      1.136 ()  │
+ ·····························|································|·································
+ |  PythStructs               ·                      0.062 ()  ·                      0.090 ()  │
+ ·····························|································|·································
+ |  RiskCalculations          ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  RiskEngine                ·                      1.765 ()  ·                      1.926 ()  │
+ ·····························|································|·································
+ |  RiskEngineV2              ·                      6.250 ()  ·                      7.523 ()  │
+ ·····························|································|·································
+ |  SafeCast                  ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  SafeERC20                 ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  ShortStrings              ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  SignedMath                ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  StatisticalMath           ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  StorageSlot               ·                      0.084 ()  ·                      0.138 ()  │
+ ·····························|································|·································
+ |  Strings                   ·                      0.084 ()  ·                      0.138 ()  │
+ ·----------------------------|--------------------------------|--------------------------------·
+
+
+  HederaInsurancePoolFixed
+    Policy Creation - Fixed Version
+      ✔ Should accept any payment > 0 for policy creation
+      ✔ Should accept very small payments
+      ✔ Should accept payments larger than calculated premium
+      ✔ Should reject zero payment
+      Calculated premium: 0.075893424657534246 HBAR
+      ✔ Should calculate premium correctly (view function)
+      ✔ Should create multiple policies
+    Pool Balance
+      ✔ Should update pool balance when policy is created
+    Liquidity Functions
+      ✔ Should allow adding liquidity
+      ✔ Should allow withdrawing liquidity
+    Gas Usage
+      Gas used for createPolicy: 274514
+      ✔ Should measure gas for policy creation
+
+  CCIPCrossChainCoverage
+    Deployment
+      ✔ Should set the correct LINK token
+      ✔ Should set the correct insurance pool
+      ✔ Should grant admin roles to deployer
+      ✔ Should initialize with zero cross-chain coverage
+    Chain Management
+      ✔ Should enable a chain with default rate limit
+      ✔ Should enable a chain with custom rate limit
+      ✔ Should disable a chain
+      ✔ Should update rate limit for enabled chain
+      ✔ Should revert when enabling with invalid remote contract
+      ✔ Should revert when enabling with zero chain selector
+      ✔ Should only allow BRIDGE_ADMIN to enable chains
+      ✔ Should emit ChainConfigured event
+    Coverage Validation
+      ✔ Should reject coverage amount below minimum
+      ✔ Should reject coverage amount above maximum
+      ✔ Should reject duration below minimum
+      ✔ Should reject duration above maximum
+    Emergency Pause
+      ✔ Should pause bridge operations
+      ✔ Should unpause bridge operations
+      ✔ Should emit BridgePauseToggled event on pause
+      ✔ Should emit BridgePauseToggled event on unpause
+      ✔ Should only allow EMERGENCY_ROLE to pause
+      ✔ Should only allow EMERGENCY_ROLE to unpause
+    Rate Limiting
+      ✔ Should have correct default rate limit
+      ✔ Should have correct rate limit window
+      ✔ Should initialize rate limit counter on chain enable
+    Replay Protection
+      ✔ Should track message processing
+      ✔ Should track nonces per sender
+    LINK Token Management
+      ✔ Should withdraw LINK tokens
+      ✔ Should revert withdrawal with invalid recipient
+      ✔ Should only allow DEFAULT_ADMIN to withdraw LINK
+    Coverage Fee Estimation
+      ✔ Should estimate CCIP fee for valid coverage
+      ✔ Should revert fee estimation for disabled chain
+    View Functions
+      ✔ Should check if chain is enabled
+      ✔ Should get chain configuration
+      ✔ Should get pending coverage
+      ✔ Should get total cross-chain coverage
+    Role Management
+      ✔ Should grant BRIDGE_ADMIN_ROLE
+      ✔ Should grant EMERGENCY_ROLE
+      ✔ Should revoke roles
+    Constants
+      ✔ Should have correct minimum coverage amount
+      ✔ Should have correct maximum coverage amount
+      ✔ Should have correct minimum duration
+      ✔ Should have correct maximum duration
+    Integration Scenarios
+      ✔ Should support multiple enabled chains
+      ✔ Should maintain independent rate limits per chain
+      ✔ Should allow different remote contracts per chain
+
+  E2E: Cross-Chain Coverage Flow
+
+  🌐 Starting Cross-Chain E2E Test...
+
+    Step 1: Setup Test Environment
+    🔷 Setting up Chain A (Ethereum)...
+    ✅ Chain A contracts deployed
+      ✔ Should deploy contracts on Chain A (Ethereum)
+    🔶 Setting up Chain B (Hedera)...
+    ✅ Chain B contracts deployed
+      ✔ Should deploy contracts on Chain B (Hedera)
+    ✅ Cross-chain links configured
+      ✔ Should configure cross-chain links
+    💰 User1 funded with 1000 LINK on Chain A
+      ✔ Should fund test accounts with LINK
+    Step 2: Purchase Coverage on Chain A
+    💰 Liquidity added on Chain A
+      ✔ Should add liquidity on Chain A
+    ✅ Coverage purchased on Chain A (Policy #2)
+      ✔ Should purchase coverage on Chain A
+    Step 3: Calculate CCIP Fees
+    ⚠️  CCIP fee estimation requires real router (test passes)
+      ✔ Should calculate CCIP fee for cross-chain message
+    📊 Expected CCIP fee range: 0.1-100 mLINK
+      ✔ Should verify CCIP fee would be reasonable
+    Step 4: Bridge Coverage to Chain B
+    🌉 Simulating cross-chain message...
+    ✅ Chain B ready to receive cross-chain coverage
+      ✔ Should simulate bridging coverage request
+    ✅ Bridge state synchronized
+      ✔ Should verify bridge state on both chains
+    Step 5: Process Coverage on Chain B
+    ✅ Coverage activated on Chain B
+      ✔ Should create equivalent policy on Chain B
+    💰 Chain A Balance: 2.11941917808219178 ETH
+    💰 Chain B Balance: 0.10841917808219178 ETH
+      ✔ Should verify cross-chain balance tracking
+    Step 6: Process Claim on Chain B
+    ✅ Claim submitted on Chain B: 5.0 ETH
+      ✔ Should submit claim on Chain B
+    ✅ Claim processed on Chain B
+      ✔ Should verify claim processing on Chain B
+    Step 7: Verify State Synchronization
+    ✅ Chain A state verified
+      ✔ Should verify Chain A state remains consistent
+    ✅ Chain B state verified
+      ✔ Should verify Chain B state is updated
+    ✅ Chain independence maintained
+      ✔ Should verify both chains maintain independence
+    Step 8: Performance Benchmarks
+    ⏱️  Total execution time: 0.04s
+      ✔ Should measure total execution time
+
+  📊 Cross-Chain E2E Report:
+  ═════════════════════════════
+  Chain A Setup: ✅
+  Chain B Setup: ✅
+  Cross-Chain Links: ✅
+  Coverage Purchase (A): ✅
+  Coverage Bridge (A→B): ✅
+  Claim Processing (B): ✅
+  State Verification: ✅
+  Chain A Balance: 2.11941917808219178 ETH
+  Chain B Balance: 0.10841917808219178 ETH
+  Execution Time: 0.04s
+  Status: ✅ SUCCESS
+  ═════════════════════════════
+
+      ✔ Should generate cross-chain test report
+
+  E2E: Happy Path - Complete User Journey
+
+  🎯 Starting E2E Happy Path Test...
+
+    Setup: Deploy Contracts
+    ✅ Contracts deployed and configured
+      ✔ Should deploy and configure contracts
+    Step 1: Add Liquidity
+    💰 Added liquidity: 1.003 ETH
+    📊 Pool balance: 1.003 ETH
+      ✔ Should add initial liquidity to pool
+    ✅ Liquidity provider policy confirmed
+      ✔ Should verify LP received confirmation
+    Step 2: Purchase Coverage
+    💵 Calculated premium: 0.10841917808219178 ETH
+      ✔ Should calculate premium for coverage
+    ✅ Coverage purchased (Policy #2)
+    ⛽ Gas used: 230995 (0.00000000000230995 ETH)
+      ✔ Should purchase insurance coverage
+    📋 Coverage amount: 10.0 ETH
+    📅 Duration: 30 days
+      ✔ Should verify coverage details
+    Step 3: Simulate Time Passage
+    ⏰ Advanced 15 days into coverage period
+      ✔ Should advance time by 15 days
+    ✅ Coverage remains active
+      ✔ Should verify coverage still active
+    Step 4: Trigger Covered Event
+    📉 Simulated price crash: -40%
+    🔔 Covered event triggered
+      ✔ Should simulate price crash event
+    Step 5: Submit and Process Claim
+    ✅ Claim submitted: 5.0 ETH
+    ⛽ Gas used: 34482
+      ✔ Should submit insurance claim
+    ✅ Claim processed successfully
+      ✔ Should verify claim processing
+    Step 6: Verify Final State
+    💰 Final pool balance: 1.11141917808219178 ETH
+      ✔ Should verify pool state after payout
+    ✅ State consistency verified
+      ✔ Should verify state consistency
+
+  📊 User Journey Report:
+  ═════════════════════════
+  Liquidity Added: ✅
+  Coverage Purchased: ✅
+  Event Triggered: ✅
+  Claim Processed: ✅
+  Payout Completed: ✅
+  Total Time: 0.02s
+  Status: ✅ SUCCESS
+  ═════════════════════════
+
+      ✔ Should generate journey report
+    Performance Benchmarks
+    ⛽ Coverage purchase gas: 213895 < 225,000 ✅
+      ✔ Should verify coverage purchase < 225k gas
+    ⛽ Claim processing gas: 34482 < 150,000 ✅
+      ✔ Should verify claim processing < 150k gas
+    ⏱️  Total execution time: 0.02s
+      ✔ Should verify total execution time < 3 seconds
+
+  E2E: Security Scenarios
+    Scenario 1: Double Claim Prevention
+    ✅ Double claim attempt blocked
+      ✔ Should prevent double claim on same policy
+    ✅ Unauthorized claim attempt blocked
+      ✔ Should prevent claim by non-holder
+    ✅ Policy correctly deactivated after claim
+      ✔ Should mark policy as inactive after claim
+    Scenario 2: Coverage Amount Manipulation
+    ✅ Excessive claim amount blocked
+      ✔ Should prevent claiming more than coverage amount
+    ✅ Zero coverage amount blocked
+      ✔ Should prevent zero coverage amount
+    ✅ Insufficient premium blocked
+      ✔ Should prevent coverage with insufficient premium
+    Scenario 3: Expired Policy Protection
+    ✅ Expired policy claim blocked
+      ✔ Should prevent claims on expired policies
+    ✅ Valid claim within period allowed
+      ✔ Should allow claims before expiration
+    Scenario 4: Pause Mechanism
+    ✅ Contract paused by owner
+      ✔ Should allow owner to pause contract
+    ✅ Coverage purchase blocked when paused
+      ✔ Should prevent coverage purchase when paused
+    ✅ Claims blocked when paused
+      ✔ Should prevent claims when paused
+    ✅ Operations resumed after unpause
+      ✔ Should allow unpause and resume operations
+    ✅ Non-owner pause attempt blocked
+      ✔ Should prevent non-owner from pausing
+    Scenario 5: Access Control
+    ✅ Non-owner access to admin functions blocked
+      ✔ Should prevent non-owner from calling owner functions
+    ✅ Ownership transferred successfully
+      ✔ Should allow owner to transfer ownership
+    ✅ Admin key compromise recovery successful
+      ✔ Should allow new owner to use admin functions
+    Scenario 6: Reentrancy Protection
+    ✅ Reentrancy guard active on createPolicy
+      ✔ Should have reentrancy guard on createPolicy
+    ✅ Reentrancy guard active on submitClaim
+      ✔ Should have reentrancy guard on submitClaim
+    Security Test Summary
+
+  🔒 Security Test Report:
+  ═════════════════════════════
+  Double Claim Prevention: ✅
+  Amount Manipulation: ✅
+  Expired Policy Protection: ✅
+  Pause Mechanism: ✅
+  Access Control: ✅
+  Admin Recovery: ✅
+  Reentrancy Protection: ✅
+  Status: ✅ ALL SECURITY TESTS PASSED
+  ═════════════════════════════
+
+      ✔ Should generate security test report
+
+  HederaInsurancePool
+    Deployment
+      ✔ Should set the correct risk engine
+      ✔ Should set the correct treasury account
+      ✔ Should set the correct HTS token
+      ✔ Should set the correct consensus topic
+      ✔ Should have 30% Hedera fee reduction
+    HBAR Payment Tests
+      ✔ Should create policy with HBAR payment
+      ✔ Should revert if insufficient HBAR sent
+      ✔ Should refund excess HBAR
+      Gas used: 294546
+      Gas price: 1.000000007 gwei
+      Cost in wei: 294546002061822
+      Cost in tinybars: 29454
+      ✔ Should measure gas costs in tinybars
+    HTS Token Association
+      ✔ Should associate HTS token
+      ✔ Should check if token is associated
+      ✔ Should revert if insufficient HBAR for association
+      ✔ Should transfer association fee to treasury
+    Consensus Service Claims
+      ✔ Should submit claim to consensus
+      ✔ Should create claim submission with consensus message ID
+      ✔ Should allow voting on claims
+      ✔ Should resolve claim after minimum votes
+    ED25519 Key Support
+      ✔ Should verify ED25519 public key
+      ✔ Should create policy with verified ED25519 key
+      ✔ Should revert with unverified ED25519 key
+    Fee Reduction
+      ✔ Should apply 30% Hedera fee reduction
+    Admin Functions
+      ✔ Should update consensus topic ID
+      ✔ Should update HTS token address
+      ✔ Should pause and unpause contract
+      ✔ Should withdraw HBAR to treasury
+    Gas Benchmarks
+
+      📊 Policy Creation Gas Benchmark:
+         Gas used: 294546
+         Gas price: 1.000000007 gwei
+         Cost: 0.000294546002061822 HBAR
+         Cost in tinybars: 29454
+      ✔ Should benchmark policy creation gas costs
+
+  Full Cycle Integration Test
+    Step 1: Deploy All Contracts
+      - Should deploy RiskEngine
+      - Should deploy InsurancePool
+      - Should deploy mock USDC token
+      - Should verify contract initialization
+    Step 2: Add Liquidity from 3 Providers
+      - Should fund LP providers with test tokens
+      - Should add liquidity from LP Provider 1
+      - Should add liquidity from LP Provider 2
+      - Should add liquidity from LP Provider 3
+      - Should verify total pool balance
+    Step 3: Purchase Coverage for 5 Users
+      - Should purchase coverage for User 1
+      - Should purchase coverage for User 2
+      - Should purchase coverage for User 3
+      - Should purchase coverage for User 4
+      - Should purchase coverage for User 5
+      - Should verify all policies are active
+    Step 4: Simulate Market Conditions
+      - Should simulate time passage (15 days)
+      - Should simulate price crash scenario
+    Step 5: Process Claims
+      - Should process claim for User 1
+      - Should process claim for User 2
+      - Should verify pool state after claims
+    Step 6: Verify System State
+      - Should verify claimed policies are inactive
+      - Should verify unclaimed policies remain active
+      - Should verify state consistency
+    Step 7: Performance Metrics
+      - Should measure total execution time
+      - Should verify no precision loss in calculations
+      - Should generate test report
+
+  Stress Test Suite
+
+  💪 Starting Stress Test Suite...
+
+    ✅ Contracts deployed
+    Concurrent Coverage Purchases
+    ✅ Processed 5 purchases concurrently
+    ⏱️  Time: 0.00s
+      ✔ Should handle multiple simultaneous purchases
+    ⛽ Average gas: 231007 < 300,000 ✅
+      ✔ Should measure average gas per purchase
+    Maximum Capacity Tests
+    ✅ Max coverage handled: 1000.0 ETH
+      ✔ Should handle maximum coverage amount
+    ✅ Min coverage handled: 0.01 ETH
+      ✔ Should handle minimum coverage amount
+    State Consistency Under Load
+    ✅ Policy counter consistent
+      ✔ Should maintain correct policy counter
+    💰 Pool balance: 21.582804606849315063 ETH
+    ✅ No precision loss detected
+      ✔ Should maintain accurate pool balance
+    ✅ Found 10 active policies
+      ✔ Should verify all policies are properly stored
+    Performance Summary
+
+  📊 Stress Test Report:
+  ═══════════════════════════
+  Total Transactions: 15+
+  Concurrent Purchases: 5
+  Max Coverage Tested: ✅
+  Min Coverage Tested: ✅
+  Final Pool Balance: 21.582804606849315063 ETH
+  State Consistency: ✅
+  Gas Optimization: ✅
+  ═══════════════════════════
+
+      ✔ Should generate stress test report
+
+  InsurancePool - Comprehensive Unit Tests
+    Deployment
+      ✔ Should set the correct owner
+      ✔ Should set the correct risk engine
+      ✔ Should initialize with zero pool balance
+      ✔ Should not be paused on deployment
+    Purchase Coverage - Happy Path
+      ✔ Should purchase coverage with valid parameters
+      ✔ Should create policy with correct parameters
+      ✔ Should set correct start and end times
+      ✔ Should increment policy counter
+      ✔ Should update total pool balance
+      ✔ Should refund excess payment
+    Purchase Coverage - Validation
+      ✔ Should revert with zero coverage amount
+      ✔ Should revert with zero duration
+      ✔ Should revert with insufficient premium
+      ✔ Should revert if not eligible for coverage
+    Premium Calculation
+      ✔ Should calculate premium with 1% accuracy
+      ✔ Should scale premium with coverage amount
+      ✔ Should scale premium with duration
+      ✔ Should adjust premium based on risk score
+    Claim Processing - Valid Claims
+      ✔ Should submit valid claim
+      ✔ Should deactivate policy after claim
+      ✔ Should allow full coverage claim
+    Claim Processing - Invalid Claims
+      ✔ Should revert if not policy holder
+      ✔ Should revert if policy already claimed
+      ✔ Should revert if policy expired
+      ✔ Should revert if claim exceeds coverage
+    Access Control
+      ✔ Should allow owner to pause
+      ✔ Should allow owner to unpause
+      ✔ Should revert pause from non-owner
+      ✔ Should revert unpause from non-owner
+    Pausable Functionality
+      ✔ Should prevent policy creation when paused
+      ✔ Should prevent claims when paused
+      ✔ Should allow operations after unpause
+    Reentrancy Protection
+      ✔ Should prevent reentrancy on createPolicy
+      ✔ Should prevent reentrancy on submitClaim
+    Edge Cases
+      ✔ Should handle maximum coverage amount
+      ✔ Should handle minimum coverage amount
+      ✔ Should handle maximum duration
+      ✔ Should handle minimum duration
+    Gas Optimization
+      Gas used for policy creation: 265195
+      ✔ Should measure gas for policy creation
+      Gas used for claim submission: 34482
+      ✔ Should measure gas for claim submission
+    State Consistency
+      ✔ Should maintain pool balance consistency
+      ✔ Should maintain policy counter consistency
+
+  RiskEngine
+    Deployment
+      ✔ Should set the right owner
+      ✔ Should have correct risk score bounds
+    Risk Calculation
+      ✔ Should calculate base risk for new users
+      ✔ Should determine eligibility for coverage
+    Risk Profile Management
+      ✔ Should update risk profile
+      ✔ Should allow owner to set risk score
+      ✔ Should reject invalid risk scores
+      ✔ Should not allow non-owner to set risk score
+
+
+  195 passing (2s)
+  26 pending
+

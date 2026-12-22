@@ -1,0 +1,30 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mezo-crashtest@0.1.0 test
+> npm run build && node --test --test-concurrency=1 dist/test/e2e.test.js
+
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mezo-crashtest@0.1.0 build
+> tsc -p tsconfig.json
+
+▶ crashtest on a copy of Mezo mainnet
+  ✔ serves the price through MUSD's own PriceFeed (14.801584ms)
+  ✔ opens the anchor loan so other loans can be liquidated (2157.314125ms)
+  ✔ opens a loan at a target ratio (5116.303542ms)
+  ✔ refuses to liquidate a safe loan, with the protocol's own message (2196.238291ms)
+  ✔ liquidates the loan after the price falls (6807.271541ms)
+  ✔ goes stale when the feed is frozen and recovers (22.79825ms)
+  ✔ accrues interest when the clock moves (12.618875ms)
+  ✔ funds an address with BTC and MUSD (510.151167ms)
+  ✔ reports liquidated and safe loans after a staged crash (16159.00875ms)
+  ✔ reports a loan as rescued when its owner adds collateral in time (7136.968417ms)
+✔ crashtest on a copy of Mezo mainnet (74727.295584ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75042.187666

@@ -1,0 +1,45 @@
+
+> vouch@0.1.0 test ~/Developer/doorknock-run/.work/vouch
+> pnpm -r test
+
+Scope: 6 of 7 workspace projects
+packages/abi test$ echo skip
+packages/shared test$ vitest run
+packages/abi test: skip
+packages/abi test: Done
+packages/shared test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m~/Developer/doorknock-run/.work/vouch/packages/shared[39m
+packages/shared test:  [32m✓[39m src/zone.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+packages/shared test:  [32m✓[39m src/commit.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+packages/shared test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+packages/shared test: [2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+packages/shared test: [2m   Start at [22m 07:51:22
+packages/shared test: [2m   Duration [22m 285ms[2m (transform 56ms, setup 0ms, import 226ms, tests 78ms, environment 0ms)[22m
+packages/shared test: Done
+apps/web test$ vitest run
+packages/mcp test$ vitest run
+apps/web test: [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+apps/web test:   - `__dirname` (vitest.config.ts:4:41). Use `import.meta.dirname` instead
+apps/web test: Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+packages/mcp test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m~/Developer/doorknock-run/.work/vouch/packages/mcp[39m
+apps/web test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m~/Developer/doorknock-run/.work/vouch/apps/web[39m
+apps/web test:  [32m✓[39m src/lib/verifier/rules.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+apps/web test:  [32m✓[39m src/lib/secrets.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+apps/web test:  [32m✓[39m src/lib/verifier/content.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+apps/web test:  [32m✓[39m src/lib/openapi.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+apps/web test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+apps/web test: [2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+apps/web test: [2m   Start at [22m 07:51:23
+apps/web test: [2m   Duration [22m 396ms[2m (transform 147ms, setup 0ms, import 516ms, tests 15ms, environment 0ms)[22m
+apps/web test: Done
+packages/mcp test:  [32m✓[39m src/client.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+packages/mcp test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/mcp test: [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+packages/mcp test: [2m   Start at [22m 07:51:23
+packages/mcp test: [2m   Duration [22m 638ms[2m (transform 58ms, setup 0ms, import 525ms, tests 21ms, environment 0ms)[22m
+packages/mcp test: Done
+examples/claude-code-payer test$ echo skip
+examples/moderato-e2e test$ echo skip
+examples/claude-code-payer test: skip
+examples/moderato-e2e test: skip
+examples/claude-code-payer test: Done
+examples/moderato-e2e test: Done

@@ -1,0 +1,58 @@
+
+> tilldawn@0.1.0 test ~/Developer/doorknock-run/.work/tilldawn
+> node --test core/ lib/
+
+✔ parseHousehold keeps stated hours and drops entries without a name (1.063541ms)
+✔ a parsed household becomes loads: two fans and a 1 hp air conditioner at 3 a.m. (0.488417ms)
+✔ a reply without a list gives no appliances (0.088958ms)
+✔ a freezer cycles: 150 W running, 60 W on average, all day (2.641125ms)
+✔ the more specific name wins: a small freezer is not a plain freezer (0.204208ms)
+✔ air conditioner size and type set the watts; unstated size is 1 hp (0.270667ms)
+✔ an air conditioner runs 9 p.m. to 1 a.m. only (1.028458ms)
+✔ "lights" with no count stands for five bulbs; a stated count is kept (0.600625ms)
+✔ a wattage the seller states replaces the table figure (0.125959ms)
+✔ stated hours replace the usual ones, and an off-table appliance needs a wattage (0.411875ms)
+✔ watts a person states for a table appliance are used (0.076041ms)
+✔ names the table does not know are returned, not guessed (0.098917ms)
+✔ daytime appliances do not overlap each other (0.246ms)
+✔ ad A from the gate test: 5 kWh lithium with a 1 hp air conditioner runs out; without it, it lasts (1.294ms)
+✔ the builder's own wall: four bulbs and fans in three rooms from 8 p.m. on one 2.56 kWh lithium battery (0.362333ms)
+✔ extractJson reads JSON inside a code fence and after reasoning text (2.93375ms)
+✔ battery energy is volts x amp-hours x count when kWh is not stated (0.426458ms)
+✔ stated kWh is per unit: two 10 kWh batteries are 20 kWh (0.146375ms)
+✔ an unstated battery type is assumed: 12 V blocks lead-acid, anything else lithium (0.215417ms)
+✔ toSystem converts kVA to kW and keeps a kW rating as it is (0.1535ms)
+✔ a battery count without a capacity is flagged by the check (0.126209ms)
+✔ the check does not repeat a flag the model already raised (0.12725ms)
+✔ a stated panel total that disagrees with count x watts is flagged (0.088333ms)
+✔ wrong types in the reply become null instead of passing through (0.134041ms)
+✔ readAd sends the ad, retries without response_format on HTTP 400, and reports the serving model (16.451875ms)
+✔ readAd says so when the model spends its whole limit on reasoning (0.388375ms)
+✔ kVA and battery conversions (0.600958ms)
+✔ a load that wraps past midnight is on at 2 a.m. and off at noon (0.119709ms)
+✔ panel output over a day adds up to rating x derate x peak sun hours (1.128625ms)
+✔ no panels: a steady 300 W load empties a 2.5 kWh lithium battery when hand arithmetic says it should (0.8185ms)
+✔ startFull: false with no panels means nothing ever charges the battery (0.358708ms)
+✔ the same load lasts on a battery four times the size with panels to refill it (0.316708ms)
+✔ panels too small to refill the battery: the night starts below full and the power goes off (0.334042ms)
+✔ lead-acid gives half its nameplate: 4 x 12 V 200 Ah is 9.6 kWh on paper, 4.8 kWh usable (0.276792ms)
+✔ running load above the inverter rating is an overload (0.460667ms)
+✔ a start-up surge above twice the rating is an overload even when the running load fits (0.33875ms)
+✔ a quote with no battery size cannot be judged, and says why (0.253041ms)
+✔ the 24 reported hours start at 6 p.m. and the battery never goes below zero or above usable (0.412417ms)
+✔ isJijiAdUrl accepts a jiji.ng ad page and rejects other hosts, plain http and non-ad paths (0.604958ms)
+✔ parseAd pulls the title, price, place and description out of the page (0.804333ms)
+✔ fetchAd asks for the pasted text when Jiji answers 403 and no saved copy exists (16.831834ms)
+✔ allow accepts up to the per-window limit and refuses the next request for the same address (19.302958ms)
+✔ isReaderError recognises reader failures and leaves other errors alone (0.495208ms)
+✔ ask throws a reader error for an HTTP error, a network error and a timeout (19.690917ms)
+✔ storedRead returns null for an unknown url (0.586959ms)
+﹣ storedRead returns the first stored reading with its inverter, battery and appliances (0.075958ms) # dev/readings.json is not on this machine
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 149.268958

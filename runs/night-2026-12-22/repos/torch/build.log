@@ -1,0 +1,269 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> torch@0.1.0 build
+> npm run build -w contracts && npm run build -w agent && npm run build -w web
+
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @torch/contracts@0.1.0 build
+> hardhat compile
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVault.sol:269:9:
+    |
+269 |         int256 equityUsd6 = int256(_fxrpToUsd6(p.marginFxrp)) + pnlUsd6;
+    |         ^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVault.sol:366:5:
+    |
+366 |     function equityUsd6(uint256 id) external view returns (int256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVault.sol:263:36:
+    |
+263 |     function liquidate(uint256 id, uint256 markPrice6) external onlyExecutor nonReentrant {
+    |                                    ^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVault.sol:358:5:
+    |
+358 |     function markPrice6(bytes32 market) external view returns (uint256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVaultV2.sol:431:9:
+    |
+431 |         int256 equityUsd6 = int256(_fxrpToUsd6(p.marginFxrp)) + pnlUsd6;
+    |         ^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVaultV2.sol:568:5:
+    |
+568 |     function equityUsd6(uint256 id) external view returns (int256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVaultV2.sol:421:36:
+    |
+421 |     function liquidate(uint256 id, uint256 markPrice6) external onlyExecutor nonReentrant {
+    |                                    ^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVaultV2.sol:560:5:
+    |
+560 |     function markPrice6(bytes32 market) external view returns (uint256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVaultV3.sol:456:9:
+    |
+456 |         int256 equityUsd6 = int256(_fxrpToUsd6(p.marginFxrp)) + pnlUsd6;
+    |         ^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVaultV3.sol:606:5:
+    |
+606 |     function equityUsd6(uint256 id) external view returns (int256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+[1m[33mWarning:[39m[22m This declaration has the same name as another declaration.
+   --> contracts/TorchVaultV3.sol:446:36:
+    |
+446 |     function liquidate(uint256 id, uint256 markPrice6) external onlyExecutor nonReentrant {
+    |                                    ^^^^^^^^^^^^^^^^^^
+Note: The other declaration is here:
+   --> contracts/TorchVaultV3.sol:598:5:
+    |
+598 |     function markPrice6(bytes32 market) external view returns (uint256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Generating typings for: 150 artifacts in dir: typechain-types for target: ethers-v6
+Successfully generated 324 typings!
+Compiled 148 Solidity files successfully (evm target: cancun).
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @torch/agent@0.1.0 build
+> tsc --noEmit
+
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @torch/web@0.1.0 prebuild
+> node scripts/vendor-xrpl-connect.mjs
+
+vendored xrpl-connect -> ~/Developer/doorknock-run/.work/torch/web/src/vendor/xrpl-connect.js
+
+> @torch/web@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+../node_modules/@base-org/account/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@base-org/account/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@base-org/account/node_modules/ox/_esm/core/Base64.js (6:27): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@base-org/account/node_modules/ox/_esm/core/Base64.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/Base64.js (6:27): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/Base64.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@wagmi/connectors/node_modules/ox/_esm/core/Base64.js (6:27): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@wagmi/connectors/node_modules/ox/_esm/core/Base64.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/ripple-address-codec/node_modules/@scure/base/index.js (2:0): A comment
+
+"// Freeze the result of a thunk. `/* @__PURE__ */ freeze(() => expr)` keeps the whole"
+
+in "../node_modules/ripple-address-codec/node_modules/@scure/base/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@base-org/account/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@base-org/account/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@coinbase/wallet-sdk/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@walletconnect/utils/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@walletconnect/utils/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@walletconnect/utils/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@walletconnect/utils/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@reown/appkit/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@reown/appkit/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@reown/appkit/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@reown/appkit/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@reown/appkit-controllers/node_modules/ox/_esm/core/Address.js (6:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@reown/appkit-controllers/node_modules/ox/_esm/core/Address.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../node_modules/@reown/appkit-controllers/node_modules/ox/_esm/core/internal/cursor.js (2:21): A comment
+
+"/*#__PURE__*/"
+
+in "../node_modules/@reown/appkit-controllers/node_modules/ox/_esm/core/internal/cursor.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[32m✓[39m 5611 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                    [39m[1m[2m    2.10 kB[22m[1m[22m[2m │ gzip:   0.86 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-vkEXSESi.css                     [39m[1m[2m   24.54 kB[22m[1m[22m[2m │ gzip:   5.76 kB[22m
+[2mdist/[22m[2massets/[22m[36mcursor-BhQ7-euk.js                     [39m[1m[2m    0.26 kB[22m[1m[22m[2m │ gzip:   0.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-left-Bty43y69.js               [39m[1m[2m    0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-top-BXXNDZNW.js                [39m[1m[2m    0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mexternal-link-TVvYMLjw.js              [39m[1m[2m    0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-bottom-COQdAVvY.js             [39m[1m[2m    0.40 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mchevron-right-X3guZYXg.js              [39m[1m[2m    0.40 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-top-CsnmFZtm.js                  [39m[1m[2m    0.41 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-bottom-WceVXey0.js               [39m[1m[2m    0.41 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-left-BiCTF9lh.js                 [39m[1m[2m    0.41 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-right-D4k6IiQf.js                [39m[1m[2m    0.42 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36moff-Ce8rOjnC.js                        [39m[1m[2m    0.43 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36msearch-WkycViei.js                     [39m[1m[2m    0.44 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2mdist/[22m[2massets/[22m[36mclose-EVTaQKDw.js                      [39m[1m[2m    0.44 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mall-wallets-5t0Fh3Am.js                [39m[1m[2m    0.45 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[2massets/[22m[36mfilters-BUk65bvy.js                    [39m[1m[2m    0.45 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[2massets/[22m[36minfo-circle-ChYIh7NV.js                [39m[1m[2m    0.47 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2mdist/[22m[2massets/[22m[36mmore-EP8dO1MF.js                       [39m[1m[2m    0.49 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+[2mdist/[22m[2massets/[22m[36mrefresh--ptuH-tW.js                    [39m[1m[2m    0.49 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+[2mdist/[22m[2massets/[22m[36mwarning-circle-D91cZPW8.js             [39m[1m[2m    0.50 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mcoinPlaceholder-dLJQm24k.js            [39m[1m[2m    0.50 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+[2mdist/[22m[2massets/[22m[36mcompass-BCjJmvu3.js                    [39m[1m[2m    0.52 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapVertical-Cbalf7Z-.js               [39m[1m[2m    0.55 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontal-DezhLr7s.js             [39m[1m[2m    0.55 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[36mx-CvXyEqMi.js                          [39m[1m[2m    0.57 kB[22m[1m[22m[2m │ gzip:   0.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mcursor-transparent-DW2J2BWL.js         [39m[1m[2m    0.58 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2mdist/[22m[2massets/[22m[36mtwitterIcon-8zDhMQpJ.js                [39m[1m[2m    0.58 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+[2mdist/[22m[2massets/[22m[36mmobile-CRlZT4px.js                     [39m[1m[2m    0.59 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mcheckmark-bold-CG095r60.js             [39m[1m[2m    0.65 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[2massets/[22m[36metherscan-BvcUl6kQ.js                  [39m[1m[2m    0.70 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m
+[2mdist/[22m[2massets/[22m[36mcheckmark-Dho7hgSU.js                  [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2mdist/[22m[2massets/[22m[36mhelp-circle-EFlUJ4v0.js                [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mwallet-X9IK5ZE2.js                     [39m[1m[2m    0.72 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mplus-CxwIzbxz.js                       [39m[1m[2m    0.76 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+[2mdist/[22m[2massets/[22m[36mverify-filled-BfQGprE2.js              [39m[1m[2m    0.77 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2mdist/[22m[2massets/[22m[36madd-CvzSUEt_.js                        [39m[1m[2m    0.77 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[36mgoogle-CO8ju1N2.js                     [39m[1m[2m    0.81 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+[2mdist/[22m[2massets/[22m[36mthree-dots-58mj2Osa.js                 [39m[1m[2m    0.84 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[2massets/[22m[36mclock-CKYnwgPI.js                      [39m[1m[2m    0.84 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+[2mdist/[22m[2massets/[22m[36mdisconnect-2cIqCeqr.js                 [39m[1m[2m    0.89 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+[2mdist/[22m[2massets/[22m[36mtwitch-Dp8h7xtZ.js                     [39m[1m[2m    0.90 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+[2mdist/[22m[2massets/[22m[36mbank-CH8HyBEK.js                       [39m[1m[2m    0.94 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mapple-Bt4y1ENc.js                      [39m[1m[2m    0.96 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36mplay-store-DOWmrKUl.js                 [39m[1m[2m    1.01 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mfarcaster-Z3r7V-Uq.js                  [39m[1m[2m    1.02 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36marrow-bottom-circle-Si388gP3.js        [39m[1m[2m    1.13 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36mgithub-Bfm_oQCp.js                     [39m[1m[2m    1.13 kB[22m[1m[22m[2m │ gzip:   0.60 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalBold-DR5arpOg.js         [39m[1m[2m    1.16 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m
+[2mdist/[22m[2massets/[22m[36mapp-store-CoSr9Rbv.js                  [39m[1m[2m    1.20 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+[2mdist/[22m[2massets/[22m[36mmail-CAQNzVc_.js                       [39m[1m[2m    1.21 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[2massets/[22m[36mfacebook-CQbs2A3O.js                   [39m[1m[2m    1.23 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mwallet-placeholder-CEG_E6M-.js         [39m[1m[2m    1.26 kB[22m[1m[22m[2m │ gzip:   0.60 kB[22m
+[2mdist/[22m[2massets/[22m[36mdesktop-B20DAA4X.js                    [39m[1m[2m    1.27 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+[2mdist/[22m[2massets/[22m[36mdiscord-CwfEElxy.js                    [39m[1m[2m    1.30 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalMedium-B5ecfLxY.js       [39m[1m[2m    1.30 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+[2mdist/[22m[2massets/[22m[36mrecycle-horizontal-BOLr8-uI.js         [39m[1m[2m    1.35 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+[2mdist/[22m[2massets/[22m[36mextension-CU-IFs4v.js                  [39m[1m[2m    1.43 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+[2mdist/[22m[2massets/[22m[36mtelegram-DFLOxo5J.js                   [39m[1m[2m    1.45 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+[2mdist/[22m[2massets/[22m[36mswapHorizontalRoundedBold-DbC57GvV.js  [39m[1m[2m    1.46 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[2massets/[22m[36mverify-Cd3pyBKT.js                     [39m[1m[2m    1.47 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+[2mdist/[22m[2massets/[22m[36mqr-code-ntsgldLW.js                    [39m[1m[2m    1.52 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2mdist/[22m[2massets/[22m[36mbrowser-CpKliwnW.js                    [39m[1m[2m    1.58 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m
+[2mdist/[22m[2massets/[22m[36mnetwork-placeholder-BUfOtMin.js        [39m[1m[2m    1.65 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mid-DSDHdUkW.js                         [39m[1m[2m    1.75 kB[22m[1m[22m[2m │ gzip:   0.81 kB[22m
+[2mdist/[22m[2massets/[22m[36mnftPlaceholder-B_YnsulT.js             [39m[1m[2m    1.75 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+[2mdist/[22m[2massets/[22m[36minfo-B4Sf3yoN.js                       [39m[1m[2m    2.26 kB[22m[1m[22m[2m │ gzip:   1.14 kB[22m
+[2mdist/[22m[2massets/[22m[36mexclamation-triangle-Bse0f4dn.js       [39m[1m[2m    2.42 kB[22m[1m[22m[2m │ gzip:   1.14 kB[22m
+[2mdist/[22m[2massets/[22m[36msend-gVwIVBnQ.js                       [39m[1m[2m    2.42 kB[22m[1m[22m[2m │ gzip:   1.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mcard-BJZY1cni.js                       [39m[1m[2m    2.59 kB[22m[1m[22m[2m │ gzip:   1.17 kB[22m
+[2mdist/[22m[2massets/[22m[36mchrome-store-D0lAQ96e.js               [39m[1m[2m    2.59 kB[22m[1m[22m[2m │ gzip:   1.01 kB[22m
+[2mdist/[22m[2massets/[22m[36mreown-logo-j3gxEXcG.js                 [39m[1m[2m    2.60 kB[22m[1m[22m[2m │ gzip:   1.07 kB[22m
+[2mdist/[22m[2massets/[22m[36mlightbulb-B8WSTi3j.js                  [39m[1m[2m    2.72 kB[22m[1m[22m[2m │ gzip:   1.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mccip-B1U5eWJw.js                       [39m[1m[2m    3.04 kB[22m[1m[22m[2m │ gzip:   1.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mimage-CL-rgyrm.js                      [39m[1m[2m    3.49 kB[22m[1m[22m[2m │ gzip:   1.51 kB[22m
+[2mdist/[22m[2massets/[22m[36mcopy-DUOljzpm.js                       [39m[1m[2m    3.82 kB[22m[1m[22m[2m │ gzip:   1.48 kB[22m
+[2mdist/[22m[2massets/[22m[36mwalletconnect-3wg-uNtD.js              [39m[1m[2m    4.06 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m
+[2mdist/[22m[2massets/[22m[36mWavesPage-BBvlOVs-.js                  [39m[1m[2m   19.01 kB[22m[1m[22m[2m │ gzip:   7.36 kB[22m
+[2mdist/[22m[2massets/[22m[36msecp256k1-B8ZkHVQJ.js                  [39m[1m[2m   31.40 kB[22m[1m[22m[2m │ gzip:  12.56 kB[22m
+[2mdist/[22m[2massets/[22m[36msecp256k1-mLBVw2ef.js                  [39m[1m[2m   31.43 kB[22m[1m[22m[2m │ gzip:  12.57 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-DlWK4Bw1.js                      [39m[1m[2m   38.52 kB[22m[1m[22m[2m │ gzip:   9.37 kB[22m
+[2mdist/[22m[2massets/[22m[36mw3m-modal-CSiBq8Fi.js                  [39m[1m[2m   40.06 kB[22m[1m[22m[2m │ gzip:   9.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mbasic-CFLXQGwP.js                      [39m[1m[2m  142.97 kB[22m[1m[22m[2m │ gzip:  33.11 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex.es-C3VDXAKP.js                   [39m[1m[2m  421.97 kB[22m[1m[22m[2m │ gzip: 122.32 kB[22m
+[2mdist/[22m[2massets/[22m[36mcore-YAtbkvn3.js                       [39m[1m[2m  499.70 kB[22m[1m[22m[2m │ gzip: 136.17 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-DW-4BM1B.js                      [39m[1m[33m  592.77 kB[39m[22m[2m │ gzip: 182.29 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-y_2EcETd.js                      [39m[1m[33m  774.63 kB[39m[22m[2m │ gzip: 239.49 kB[22m
+[2mdist/[22m[2massets/[22m[36mxrpl-connect-D3v7ZT6t.js               [39m[1m[33m1,086.48 kB[39m[22m[2m │ gzip: 312.91 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 7.17s[39m

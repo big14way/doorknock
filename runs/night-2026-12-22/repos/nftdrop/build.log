@@ -1,0 +1,117 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> base-nft-dropper@1.0.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.33
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write
+ ⚠ Compiled with warnings
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/nftdrop/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/utils/helpers.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/client.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/index.js
+./src/providers/Web3Provider.tsx
+
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+Module not found: Can't resolve '@react-native-async-storage/async-storage' in '~/Developer/doorknock-run/.work/nftdrop/node_modules/@metamask/sdk/dist/browser/es'
+
+Import trace for requested module:
+./node_modules/@metamask/sdk/dist/browser/es/metamask-sdk.js
+./node_modules/@wagmi/connectors/dist/esm/metaMask.js
+./node_modules/@wagmi/connectors/dist/esm/exports/index.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/utils/helpers.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/client.js
+./node_modules/@reown/appkit-adapter-wagmi/dist/esm/src/index.js
+./src/providers/Web3Provider.tsx
+
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+(node:36969) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Error: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID is not set
+    at 73960 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/page.js:1:45109)
+    at t (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at 84525 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/page.js:1:8479)
+    at Object.t [as require] (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at require (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:18839)
+    at i (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:88296)
+    at ~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:98819
+    at ~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:98906
+    at t (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:99109)
+    at runNextTicks (node:internal/process/task_queues:65:5) {
+  digest: '2489580286'
+}
+Error: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID is not set
+    at 73960 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/_not-found/page.js:1:3654)
+    at t (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at 67236 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/_not-found/page.js:1:3975)
+    at Object.t [as require] (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at require (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:18839)
+    at I (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:94364)
+    at C (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:92915)
+    at rR (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:33975)
+    at nN (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:62305)
+    at nB (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:67539) {
+  digest: '2052749229'
+}
+(node:36968) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID is not set
+    at 73960 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/page.js:1:45109)
+    at t (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at 84525 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/page.js:1:8479)
+    at Object.t [as require] (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at require (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:18839)
+    at i (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:88296)
+    at ~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:98819
+    at ~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:98906
+    at t (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:99109)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+   Generating static pages (3/4) 
+
+Error occurred prerendering page "/_not-found". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID is not set
+    at 73960 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/_not-found/page.js:1:3654)
+    at t (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at 67236 (~/Developer/doorknock-run/.work/nftdrop/.next/server/app/_not-found/page.js:1:3975)
+    at Object.t [as require] (~/Developer/doorknock-run/.work/nftdrop/.next/server/webpack-runtime.js:1:128)
+    at require (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:16:18839)
+    at I (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:94364)
+    at C (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:92915)
+    at rR (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:33975)
+    at nN (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:62305)
+    at nB (~/Developer/doorknock-run/.work/nftdrop/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:12:67539)
+ ✓ Generating static pages (4/4)
+
+> Export encountered errors on following paths:
+	/_not-found/page: /_not-found
+	/page: /

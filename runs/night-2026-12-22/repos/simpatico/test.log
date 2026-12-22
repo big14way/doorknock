@@ -1,0 +1,34 @@
+
+> simpatico@ test ~/Developer/doorknock-run/.work/simpatico
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m~/Developer/doorknock-run/.work/simpatico[39m
+
+ [32m✓[39m packages/engine/test/resolve.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m packages/qloo/test/normalize.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m packages/core/test/decision.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m packages/qloo/test/client.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m packages/core/test/metrics.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m packages/core/test/stats.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstderr[2m | packages/agents/test/claude.test.ts[2m > [22m[2mstored answers[2m > [22m[2mignores a stored answer that no longer fits the schema, and survives a broken cache
+[22m[39mllm cache read failed: db down
+
+[90mstderr[2m | packages/agents/test/claude.test.ts[2m > [22m[2mstored answers[2m > [22m[2mignores a stored answer that no longer fits the schema, and survives a broken cache
+[22m[39mllm cache write failed: db down
+
+ [32m✓[39m apps/web/test/format.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m packages/agents/test/claude.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m apps/web/test/drafts.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m packages/engine/test/memo.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m packages/store/test/store.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1853[2mms[22m[39m
+ [32m✓[39m packages/engine/test/act.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1957[2mms[22m[39m
+ [32m✓[39m packages/actions/test/actions.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2118[2mms[22m[39m
+ [32m✓[39m packages/engine/test/monitor-ablation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2172[2mms[22m[39m
+ [32m✓[39m packages/engine/test/pipeline.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2308[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m134 passed[39m[22m[90m (134)[39m
+[2m   Start at [22m 07:54:35
+[2m   Duration [22m 2.88s[2m (tests 77%, transform 13%, import 9%, worker 1%)[22m
+

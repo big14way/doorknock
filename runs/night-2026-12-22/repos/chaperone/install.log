@@ -1,0 +1,40 @@
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +382
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 382, reused 189, downloaded 67, added 252
+Progress: resolved 382, reused 189, downloaded 97, added 285
+ WARN  Tarball download average speed 20 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/magic-string/-/magic-string-1.4.5.tgz (GET)
+ WARN  Tarball download average speed 8 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/obug/-/obug-3.0.0.tgz (GET)
+ WARN  Tarball download average speed 6 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz (GET)
+ WARN  Tarball download average speed 44 KiB/s (size 60 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.0.tgz (GET)
+ WARN  Tarball download average speed 4 KiB/s (size 6 KiB) is below 50 KiB/s: https://registry.npmjs.org/hash-base/-/hash-base-3.1.2.tgz (GET)
+Progress: resolved 382, reused 189, downloaded 151, added 340
+Progress: resolved 382, reused 189, downloaded 183, added 373
+Progress: resolved 382, reused 189, downloaded 189, added 379
+Progress: resolved 382, reused 189, downloaded 190, added 380
+Progress: resolved 382, reused 189, downloaded 191, added 380
+Progress: resolved 382, reused 189, downloaded 191, added 381
+Progress: resolved 382, reused 189, downloaded 192, added 382, done
+
+dependencies:
++ bs58 6.0.0
++ near-api-js 7.4.0
++ near-sandbox 0.3.5
++ tweetnacl 1.0.3
+
+devDependencies:
++ @types/node 26.6.6
++ tsx 4.23.15
++ typescript 7.0.2
++ vitest 5.1.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: secp256k1@5.0.1.                                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 9.3s using pnpm v10.33.0

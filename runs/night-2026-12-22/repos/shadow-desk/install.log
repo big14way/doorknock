@@ -1,0 +1,42 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +109
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 109, reused 63, downloaded 9, added 72
+ WARN  Tarball download average speed 16 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz (GET)
+ WARN  Tarball download average speed 8 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/shell-quote/-/shell-quote-1.9.0.tgz (GET)
+ WARN  Tarball download average speed 33 KiB/s (size 39 KiB) is below 50 KiB/s: https://registry.npmjs.org/@scure/base/-/base-2.4.0.tgz (GET)
+ WARN  Tarball download average speed 34 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.5.29.tgz (GET)
+Progress: resolved 109, reused 63, downloaded 43, added 106
+Progress: resolved 109, reused 63, downloaded 44, added 107
+Progress: resolved 109, reused 63, downloaded 45, added 107
+Progress: resolved 109, reused 63, downloaded 45, added 108
+Progress: resolved 109, reused 63, downloaded 46, added 109, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+dependencies:
++ @hono/node-server 2.1.3
++ @noble/hashes 2.4.0
++ @scure/base 2.4.0
++ hono 4.13.13
++ libsodium-wrappers 0.8.4
++ qrcode 1.5.4
++ react 19.3.0
++ react-dom 19.3.0
++ react-router 8.4.0
+
+devDependencies:
++ @types/libsodium-wrappers 0.8.2
++ @types/node 26.6.4
++ @types/qrcode 1.5.6
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ @vitejs/plugin-react 6.1.2
++ concurrently 10.0.5
++ tsx 4.23.15
++ typescript 7.0.2
++ vite 8.3.3
++ vitest 5.0.3
+
+Done in 6.2s using pnpm v10.33.0

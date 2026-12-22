@@ -1,0 +1,8 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@sap/xsenv@6.2.2',
+npm warn EBADENGINE   required: { node: '^20.0.0  || ^22.0.0 || ^24.0.0' },
+npm warn EBADENGINE   current: { node: 'v26.8.1', npm: '11.19.0' }
+npm warn EBADENGINE }
+
+added 83 packages in 4s

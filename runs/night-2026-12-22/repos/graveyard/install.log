@@ -1,0 +1,42 @@
+Scope: all 5 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +228
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 228, reused 113, downloaded 28, added 141
+ WARN  Tarball download average speed 21 KiB/s (size 23 KiB) is below 50 KiB/s: https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.7.3.tgz (GET)
+Progress: resolved 228, reused 113, downloaded 84, added 197
+ WARN  Tarball download average speed 29 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz (GET)
+ WARN  Tarball download average speed 25 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/@octokit/types/-/types-16.0.0.tgz (GET)
+ WARN  Tarball download average speed 32 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/colord/-/colord-2.14.0.tgz (GET)
+Progress: resolved 228, reused 113, downloaded 106, added 219
+Progress: resolved 228, reused 113, downloaded 107, added 220
+Progress: resolved 228, reused 113, downloaded 108, added 221
+Progress: resolved 228, reused 113, downloaded 110, added 223
+ WARN  Tarball download average speed 2 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/tiny-lru/-/tiny-lru-11.4.7.tgz (GET)
+Progress: resolved 228, reused 113, downloaded 111, added 224
+Progress: resolved 228, reused 113, downloaded 112, added 224
+Progress: resolved 228, reused 113, downloaded 113, added 225
+Progress: resolved 228, reused 113, downloaded 113, added 226
+Progress: resolved 228, reused 113, downloaded 114, added 227
+Progress: resolved 228, reused 113, downloaded 115, added 227
+Progress: resolved 228, reused 113, downloaded 115, added 228
+Progress: resolved 228, reused 113, downloaded 115, added 228, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ @typescript-eslint/eslint-plugin 8.73.0
++ @typescript-eslint/parser 8.73.0
++ eslint 10.15.0
++ prettier 3.10.1
++ typescript 5.9.3
++ vitest 5.1.1
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.25.12.                                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 26s using pnpm v10.33.0

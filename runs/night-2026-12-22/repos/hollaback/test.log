@@ -1,0 +1,55 @@
+
+> hollaback@0.1.0 test ~/Developer/doorknock-run/.work/hollaback
+> pnpm -r test
+
+Scope: 4 of 5 workspace projects
+dashboard test$ vitest run
+demo-store test$ node --test test/render.test.mjs
+server test$ vitest run
+snippet test$ vitest run
+demo-store test: ✔ injects the Hollaback API origin into the snippet tag (0.568167ms)
+demo-store test: ✔ loads the PayPal JS SDK v6 sandbox core with an onLoad hook (0.083916ms)
+demo-store test: ✔ has PayPal, Pay Later and Pay Later messaging elements (0.223084ms)
+demo-store test: ✔ leaves non-HTML files untouched (0.079292ms)
+demo-store test: ℹ tests 4
+demo-store test: ℹ suites 0
+demo-store test: ℹ pass 4
+demo-store test: ℹ fail 0
+demo-store test: ℹ cancelled 0
+demo-store test: ℹ skipped 0
+demo-store test: ℹ todo 0
+demo-store test: ℹ duration_ms 58.991625
+demo-store test: Done
+snippet test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/hollaback/snippet[39m
+dashboard test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/hollaback/dashboard[39m
+server test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/hollaback/server[39m
+snippet test:  [32m✓[39m test/detect.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+snippet test:  [32m✓[39m test/triggers.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+snippet test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+snippet test: [2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+snippet test: [2m   Start at [22m 07:57:22
+snippet test: [2m   Duration [22m 516ms[2m (transform 96ms, setup 0ms, collect 152ms, tests 13ms, environment 0ms, prepare 266ms)[22m
+dashboard test:  [32m✓[39m lib/export.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+snippet test: Done
+dashboard test:  [32m✓[39m lib/grouping.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+dashboard test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+dashboard test: [2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+dashboard test: [2m   Start at [22m 07:57:22
+dashboard test: [2m   Duration [22m 648ms[2m (transform 81ms, setup 0ms, collect 103ms, tests 29ms, environment 0ms, prepare 211ms)[22m
+server test:  [32m✓[39m test/config.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+server test:  [32m✓[39m test/guardrails.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+server test:  [32m✓[39m test/paypal-client.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+server test:  [32m✓[39m test/abandonment.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+dashboard test: Done
+server test:  [32m✓[39m test/stream.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 156[2mms[22m[39m
+server test:  [32m✓[39m test/claude-agent.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 280[2mms[22m[39m
+server test:  [32m✓[39m test/channels.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 496[2mms[22m[39m
+server test:  [32m✓[39m test/recovery-flow.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 712[2mms[22m[39m
+server test:  [32m✓[39m test/toolkit.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 768[2mms[22m[39m
+server test:  [32m✓[39m test/snapshot.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1107[2mms[22m[39m
+server test:    [33m[2m✓[22m[39m Postgres snapshot of the memory store[2m > [22msaves the whole store once per burst of writes, about a debounce window later [33m 873[2mms[22m[39m
+server test: [2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+server test: [2m      Tests [22m [1m[32m67 passed[39m[22m[90m (67)[39m
+server test: [2m   Start at [22m 07:57:22
+server test: [2m   Duration [22m 2.49s[2m (transform 462ms, setup 0ms, collect 5.48s, tests 3.58s, environment 1ms, prepare 1.11s)[22m
+server test: Done
