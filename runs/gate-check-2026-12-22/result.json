@@ -1,0 +1,16 @@
+{
+ "ok": false,
+ "status": "failed",
+ "detail": "the quality gate refused this change",
+ "url": "https://sonarcloud.io/dashboard?id=big14way_raise3personal&pullRequest=gate-check-bad-1",
+ "conditions": [
+  { "metricKey": "new_reliability_rating", "actualValue": "3", "errorThreshold": "1" }
+ ],
+ "issues": [
+  { "rule": "typescript:S6679", "file": "src/lib/planted.ts", "line": 3, "message": "Use 'Number.isNaN()' to check for 'NaN' value" },
+  { "rule": "typescript:S2688", "file": "src/lib/planted.ts", "line": 6, "message": "Use the isNaN function to compare with NaN." },
+  { "rule": "typescript:S7773", "file": "src/lib/planted.ts", "line": 6, "message": "Prefer `Number.NaN` over `NaN`." },
+  { "rule": "typescript:S2688", "file": "src/lib/planted.ts", "line": 9, "message": "Use the isNaN function to compare with NaN." },
+  { "rule": "typescript:S7773", "file": "src/lib/planted.ts", "line": 9, "message": "Prefer `Number.NaN` over `NaN`." }
+ ]
+}
