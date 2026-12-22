@@ -539,10 +539,23 @@ const setArg = (args: NightArgs, flag: string, value: string): boolean => {
     args.only = value.split(",").filter((name) => name !== "");
     return true;
   }
-  const number = Number(value);
-  if (!Number.isFinite(number) || number <= 0) return false;
-  if (flag === "--min-hours") args.minHours = number;
-  else args.limit = Math.floor(number);
+  if (flag === "--min-hours") return setMinHours(args, value);
+  return setLimit(args, value);
+};
+
+/** --min-hours takes 0 (no follow-up rounds) or any positive number of hours. */
+const setMinHours = (args: NightArgs, value: string): boolean => {
+  const hours = Number(value);
+  if (!Number.isFinite(hours) || hours < 0) return false;
+  args.minHours = hours;
+  return true;
+};
+
+/** --limit still needs a positive number of repositories. */
+const setLimit = (args: NightArgs, value: string): boolean => {
+  const limit = Number(value);
+  if (!Number.isFinite(limit) || limit <= 0) return false;
+  args.limit = Math.floor(limit);
   return true;
 };
 

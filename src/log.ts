@@ -46,6 +46,14 @@ const runDirOf = (runId: string, dir: string): string => {
 };
 
 /**
+ * Replaces one absolute folder wherever it appears at a folder boundary —
+ * followed by a separator or the end of the text — so a longer path that
+ * merely starts the same way is left as it is. An empty folder changes nothing.
+ */
+export const replaceFolder = (text: string, folder: string, withText: string): string =>
+  folder === "" ? text : text.replaceAll(new RegExp(`${escapeForRegex(folder)}(?=/|$)`, "g"), withText);
+
+/**
  * The one place every run-artifact writer funnels text through: the value of
  * HOME becomes "~", so no saved log or event data carries a private path. A
  * longer path that merely starts like HOME (another user's folder) is left as it is.
@@ -53,7 +61,7 @@ const runDirOf = (runId: string, dir: string): string => {
 export const redactPaths = (text: string): string => {
   const home = process.env.HOME;
   if (home === undefined || home === "") return text;
-  return text.replaceAll(new RegExp(`${escapeForRegex(home)}(?=/|$)`, "g"), "~");
+  return replaceFolder(text, home, "~");
 };
 
 const escapeForRegex = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

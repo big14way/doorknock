@@ -6,13 +6,12 @@ import { changedFiles, openPullRequest, runCommand, startBranch, type CommandRun
 import type { DoorknockConfig } from "./config.ts";
 import type { Diagnosis } from "./diagnose.ts";
 import { gateLine, noGate, sonarGate, type Gate, type GateCondition, type GateResult } from "./gate.ts";
-import type { RunLog } from "./log.ts";
+import { redactPaths, replaceFolder, type RunLog } from "./log.ts";
 import { repoName, runStep, safeEnv, headOf, tailOf, type RepoCheck, type StepReport } from "./scout.ts";
 import { runTirion as runTirionLive, type TirionResult } from "./tirion.ts";
 import type { Target } from "./targets.ts";
 
 const TIRION_MS = 30 * 60_000;
-const COMMIT_MESSAGE = "Doorknock: overnight repair";
 const FAILING_TAIL_LINES = 15;
 const SOURCE_ONLY_LINE =
   "Commit only source changes. Never commit build output or installed packages (build/, dist/, out/, .next/, coverage/, node_modules/).";
@@ -174,7 +173,7 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
       continue;
     }
     ctx.files.push(...attempt.files);
-    await commitChange(ctx, attempts);
+    await commitChange(ctx);
     const generated = await addedGeneratedFiles(ctx);
     if (generated.length > 0) {
       hint = generatedHint(generated);
@@ -239,10 +238,16 @@ const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): st
     "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
 
+/** The pull request title and the commit's first line: "Fix <step> from a fresh clone". */
+const fixTitle = (ctx: RepairContext): string => `Fix ${ctx.broke.name} from a fresh clone`;
+
+/** The commit message: the title, an empty line, then the diagnosis cause as the body. */
+const commitMessage = (ctx: RepairContext): string => `${fixTitle(ctx)}\n\n${ctx.request.diagnosis.cause}`;
+
 /** Commit Tirion's change on the branch, whatever it changed. */
-const commitChange = async (ctx: RepairContext, attempt: number): Promise<void> => {
+const commitChange = async (ctx: RepairContext): Promise<void> => {
   await ctx.git({ command: "git", args: ["add", "--all"], cwd: ctx.cloneRoot });
-  await ctx.git({ command: "git", args: ["commit", "-m", `${COMMIT_MESSAGE} (attempt ${attempt})`], cwd: ctx.cloneRoot });
+  await ctx.git({ command: "git", args: ["commit", "-m", redactPaths(commitMessage(ctx))], cwd: ctx.cloneRoot });
   note(ctx, "commit", `${ctx.request.check.repo} committed on ${ctx.branch}`);
 };
 
@@ -379,7 +384,7 @@ const retryAfterGate = async (
     return refusedResult(ctx, gate, patchPath, attempts + 1, "the follow-up attempt changed no file");
   }
   ctx.files.push(...attempt.files);
-  await commitChange(ctx, attempts + 1);
+  await commitChange(ctx);
   const generated = await addedGeneratedFiles(ctx);
   if (generated.length > 0) {
     return refusedResult(ctx, gate, patchPath, attempts + 1, generatedReason(generated));
@@ -438,7 +443,7 @@ const finishWithPullRequest = async (
       dir: ctx.cloneRoot,
       repo: ctx.request.check.repo,
       branch: ctx.branch,
-      title: `Doorknock: repair ${ctx.request.check.repo}`,
+      title: redactPaths(fixTitle(ctx)),
       body: pullRequestBody(ctx, verification, gate)
     },
     ctx.git
@@ -452,24 +457,27 @@ const finishWithPullRequest = async (
   });
 };
 
+/** The pull request body: the clone's own folder reads "." first, then no private path survives. */
 const pullRequestBody = (ctx: RepairContext, verification: Verification, gate: GateResult): string =>
-  [
-    "## What broke",
-    `The overnight check failed at step ${ctx.broke.name} (\`${ctx.broke.command}\`), exit code ${ctx.broke.exitCode}:`,
-    "```",
-    ctx.broke.tail,
-    "```",
-    "## Cause",
-    ctx.request.diagnosis.cause,
-    "## What changed",
-    ...[...new Set(ctx.files)].map((file) => `- ${file}`),
-    "## Proof, from a fresh clone of this branch",
-    ...verification.steps.map((step) => `- \`${step.command}\` (${step.name}): passed in ${step.seconds.toFixed(1)}s`),
-    "",
-    "Made by Doorknock's overnight run.",
-    "",
-    gateLine(gate)
-  ].join("\n");
+  redactPaths(replaceFolder(bodySections(ctx, verification, gate).join("\n"), ctx.cloneRoot, "."));
+
+const bodySections = (ctx: RepairContext, verification: Verification, gate: GateResult): string[] => [
+  "## What broke",
+  `The overnight check failed at step ${ctx.broke.name} (\`${ctx.broke.command}\`), exit code ${ctx.broke.exitCode}:`,
+  "```",
+  ctx.broke.tail,
+  "```",
+  "## Cause",
+  ctx.request.diagnosis.cause,
+  "## What changed",
+  ...[...new Set(ctx.files)].map((file) => `- ${file}`),
+  "## Proof, from a fresh clone of this branch",
+  ...verification.steps.map((step) => `- \`${step.command}\` (${step.name}): passed in ${step.seconds.toFixed(1)}s`),
+  "",
+  "Opened by Doorknock, an overnight check that clones this repository fresh and runs install, build and test: https://github.com/big14way/doorknock",
+  "",
+  gateLine(gate)
+];
 
 
 /** The follow-up brief when SonarQube refused the verified change. */

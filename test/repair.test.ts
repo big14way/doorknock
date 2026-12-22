@@ -270,7 +270,20 @@ test("a repair verified on the first attempt opens a pull request, patch written
     assert.ok(body.includes(DIAGNOSIS.cause), "the cause");
     assert.ok(body.includes("- src/a.ts"), "the changed files");
     assert.ok(body.includes("passed in 12.3s"), "the proof");
-    assert.ok(body.includes("Made by Doorknock's overnight run"), "the signature");
+    assert.ok(
+      body.includes(
+        "Opened by Doorknock, an overnight check that clones this repository fresh and runs install, build and test"
+      ),
+      "the signature"
+    );
+    const title = created.args[created.args.indexOf("--title") + 1];
+    assert.equal(title, "Fix test from a fresh clone", "the pull request title");
+    const commit = kit.git.seen.find((request) => request.args[0] === "commit");
+    assert.equal(
+      commit?.args[commit.args.indexOf("-m") + 1],
+      `Fix test from a fresh clone\n\n${DIAGNOSIS.cause}`,
+      "the commit message: title, empty line, cause"
+    );
     assert.ok(
       body.endsWith(`SonarQube: passed (${passedGate().url})`),
       "the body ends with the gate line and its link"
@@ -291,6 +304,41 @@ test("a repair verified on the first attempt opens a pull request, patch written
     assert.equal(kit.tirion.cwds[0], kit.projectDir, "Tirion runs in the kept clone");
   } finally {
     kit.cleanUp();
+  }
+});
+
+test("the pull request and the commit message carry no private path", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  const home = mkdtempSync(join(tmpdir(), "doorknock-home-"));
+  const prior = process.env.HOME;
+  process.env.HOME = home;
+  const tail = [
+    "Error: cannot resolve module",
+    `    at run (${join(kit.work, "name", "node_modules/webpack/lib/index.js")}:10:5)`,
+    `    at load (${join(home, "Developer/other/src/main.ts")}:3:1)`
+  ].join("\n");
+  try {
+    kit.request.check.steps[1].tail = tail;
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
+    const body = created?.args[(created?.args.indexOf("--body") ?? -1) + 1] ?? "";
+    assert.ok(body.includes("./node_modules/webpack/lib/index.js"), "the clone's own folder reads as .");
+    assert.ok(body.includes("~/Developer/other/src/main.ts"), "the home folder reads as ~");
+    assert.equal(body.includes(kit.work), false, "the work folder never appears");
+    assert.equal(body.includes(home), false, "the home folder never appears");
+
+    const commit = kit.git.seen.find((request) => request.args[0] === "commit");
+    const message = commit?.args[(commit?.args.indexOf("-m") ?? -1) + 1] ?? "";
+    assert.equal(message.includes("attempt"), false, "no attempt count in the commit message");
+    assert.equal(message.includes("Doorknock"), false, "no tool name in the commit message");
+  } finally {
+    if (prior === undefined) delete process.env.HOME;
+    else process.env.HOME = prior;
+    kit.cleanUp();
+    rmSync(home, { recursive: true, force: true });
   }
 });
 

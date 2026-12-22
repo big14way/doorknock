@@ -690,6 +690,16 @@ test("a --run value that is not one plain name is refused with the usage message
   assert.match(child.stderr, /usage: node src\/night\.ts --run <runId>/, "the usage message is shown");
 });
 
+test("--min-hours 0 is accepted (no follow-up rounds) while --limit still needs a positive number", () => {
+  assert.deepEqual(parseArgs(["--run", "night-1", "--min-hours", "0"]), { runId: "night-1", minHours: 0 });
+  assert.deepEqual(parseArgs(["--run", "night-1", "--min-hours", "1.5"]), { runId: "night-1", minHours: 1.5 });
+  assert.equal(parseArgs(["--run", "night-1", "--min-hours", "-1"]), null);
+  assert.equal(parseArgs(["--run", "night-1", "--min-hours", "x"]), null);
+  assert.deepEqual(parseArgs(["--run", "night-1", "--limit", "3"]), { runId: "night-1", limit: 3 });
+  assert.equal(parseArgs(["--run", "night-1", "--limit", "0"]), null);
+  assert.equal(parseArgs(["--run", "night-1", "--limit", "-2"]), null);
+});
+
 test("the Tirion budget stops repairs but not checks, and the reason reaches the results and the report", async () => {
   const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
   try {
