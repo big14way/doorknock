@@ -1,6 +1,6 @@
 # Doorknock
 
-Doorknock is a night shift for a developer's old repositories: every night it clones each public repo fresh, runs install, build and test, and when one no longer works an Omega crew names the cause, has Tirion repair it, checks the repair from a second fresh clone and through SonarQube, and leaves a patch or a pull request plus a morning report.
+Doorknock is a night shift for the repositories you or your team own: every night an Omega crew clones each one fresh and runs install, build and test (38 of the 118 it was first pointed at no longer worked); Tirion writes each repair, and a pull request opens only after the repair passes in a second fresh clone and through SonarQube. A morning report says what happened, including what went wrong.
 
 - The unattended run: [`runs/night-2026-12-22/night-shift.log`](runs/night-2026-12-22/night-shift.log), 7 hours 12 minutes over all 118 repositories (04:10 to 11:22 UTC on 22 December 2026, every line timestamped), and its [morning report](runs/night-2026-12-22/morning-report.md).
 - A repair that passed the SonarQube gate: https://sonarcloud.io/dashboard?id=big14way_reactpractice2&pullRequest=night-2026-12-22
