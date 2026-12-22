@@ -2,11 +2,11 @@
 
 Doorknock is a night shift for the repositories you or your team own: every night an Omega crew clones each one fresh and runs install, build and test (38 of the 118 it was first pointed at no longer worked); Tirion writes each repair, and a pull request opens only after the repair passes in a second fresh clone and through SonarQube. A morning report says what happened, including what went wrong.
 
+- Demo video (2:50): https://youtu.be/h6gZ-9BJk90 shows Tirion building it, a real night, a repair becoming a pull request, pull the plug and the morning report. What is said and shown, line by line: [`docs/video/NARRATION.md`](docs/video/NARRATION.md).
 - Two unattended nights over all 118 repositories, every line timestamped: [`runs/night-2026-12-22`](runs/night-2026-12-22/night-shift.log) (7 h 12 min, patches only) and [`runs/night-2026-12-22-b`](runs/night-2026-12-22-b/night-shift.log) (6 h 4 min, pull requests on), with their morning reports ([first](runs/night-2026-12-22/morning-report.md), [second](runs/night-2026-12-22-b/morning-report.md)).
 - A pull request Doorknock opened by itself: https://github.com/big14way/flareshield/pull/1 (three lines of a lock file, after a second fresh clone and SonarQube passed). The first one it ever opened, https://github.com/big14way/raise3personal/pull/1, should not be merged; "Not done / limits" says why.
 - Pull the plug: [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log), killed twice with `kill -9`, once in the middle of a repair. You can do it yourself in ten minutes with no keys: see "Pull the plug yourself".
 - SonarQube Cloud, this repository: https://sonarcloud.io/project/overview?id=big14way_doorknock (quality gate passed, 0 open issues).
-- Demo video: TODO
 
 ## Why
 
@@ -139,6 +139,7 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 | Pull-the-plug test | [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log): two `kill -9`, two `watchdog` lines, two `restart: picking up at …` lines, and the repair still ends verified and passed by SonarQube. To do it yourself, see "Pull the plug yourself" above |
 | Omega agents hand every code change to Tirion, and nothing gets merged until SonarQube passes it | `src/repair.ts`: the only way a target repository changes is a Tirion run started by the workflow; `src/gate.ts` decides whether a pull request may open; Doorknock has no merge code at all |
 | Morning report | [`runs/night-2026-12-22-b/morning-report.md`](runs/night-2026-12-22-b/morning-report.md) |
+| Demo video of 3 minutes or less showing Tirion building, the agents at work and the pull-the-plug test | https://youtu.be/h6gZ-9BJk90 (2:50): Tirion from 0:53, the agents from 1:16, pull the plug from 2:00 |
 | Public repo, licence, README | MIT, this file |
 
 ## Tools and who did what
