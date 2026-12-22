@@ -17,6 +17,14 @@ const SOURCE_ONLY_LINE =
   "Commit only source changes. Never commit build output or installed packages (build/, dist/, out/, .next/, coverage/, node_modules/).";
 const GENERATED_SEGMENTS = ["build", "dist", "out", ".next", "coverage", "node_modules"];
 const MANAGER_SETTINGS_FILES = [".npmrc", ".yarnrc", ".yarnrc.yml", ".pnpmfile.cjs"];
+/** Path segments, and file-name marks, that say a file holds tests. */
+const TEST_SEGMENTS = ["test", "tests", "__tests__"];
+const TEST_NAME_MARKS = [".test.", ".spec."];
+/** What a line that loosens package.json's test script, or skips a test, carries. */
+const LOOSE_TEST_FLAGS = ["--passWithNoTests", "|| true"];
+const SKIPPED_TEST_MARKS = [".skip(", "xit(", "xdescribe(", ".todo("];
+/** The failing step's tail holds at most this many lines; its excerpt keeps the same cap. */
+const BROKE_LINES = 60;
 
 /** Runs Tirion headlessly; injectable so tests never start the real CLI. */
 export type TirionRunner = (request: {
@@ -196,6 +204,11 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
       hint = settingsHint(settings);
       continue;
     }
+    const weakened = await weakenedTests(ctx);
+    if (weakened.length > 0) {
+      hint = weakenedHint(weakened);
+      continue;
+    }
     const verification = await verifyChange(ctx, attempts);
     if (verification.ok) return finishRepair(ctx, verification, attempts);
     verifyFailed += 1;
@@ -244,8 +257,25 @@ const tirionEventData = (result: TirionResult): Record<string, unknown> => ({
   ...(result.ok ? {} : { outputTail: lastLines(result.output, FAILING_TAIL_LINES) })
 });
 
-const lastLines = (output: string, count: number): string =>
-  output.replace(/\r?\n$/, "").split(/\r?\n/).slice(-count).join("\n");
+/**
+ * The last lines of a failing output — or, when npm printed its error code, the
+ * lines from there on without npm's usage help, which otherwise fills the tail.
+ */
+const lastLines = (output: string, count: number): string => {
+  const lines = output.replace(/\r?\n$/, "").split(/\r?\n/);
+  const at = lines.findIndex((line) => line.startsWith("npm error code") || line.startsWith("npm ERR! code"));
+  if (at < 0) return lines.slice(-count).join("\n");
+  return withoutUsageHelp(lines.slice(at)).slice(0, count).join("\n");
+};
+
+/** npm's usage help cut out: from its "Usage" header up to, but not including, the line naming the complete log. */
+const withoutUsageHelp = (lines: string[]): string[] => {
+  const usageAt = lines.findIndex((line) => line.startsWith("npm error Usage"));
+  if (usageAt < 0) return lines;
+  const logAt = lines.findIndex((line) => line.startsWith("npm error A complete log"));
+  const end = logAt > usageAt ? logAt : lines.length;
+  return [...lines.slice(0, usageAt), ...lines.slice(end)];
+};
 
 const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): string =>
   [
@@ -260,6 +290,7 @@ const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): st
     "Make the smallest change that makes install, build and test pass from a fresh clone.",
     "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
     "Do not add or change package manager settings files.",
+    "Do not delete, skip or bypass tests (no --passWithNoTests, no `|| true`).",
     SOURCE_ONLY_LINE,
     "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
@@ -349,6 +380,71 @@ const settingsReason = (paths: string[]): string =>
 const settingsHint = (paths: string[]): string =>
   `The previous attempt failed: ${settingsReason(paths)}. Undo that change and leave every package manager settings file as it was.`;
 
+/**
+ * The ways the branch's diff against the base commit weakens the tests: a
+ * deleted test file, a loosened package.json script, or a skipped test — a
+ * repair must never make the tests pass by weakening them.
+ */
+const weakenedTests = async (ctx: RepairContext): Promise<string[]> => {
+  const diff = await ctx.git({ command: "git", args: ["diff", ctx.baseSha, "HEAD"], cwd: ctx.cloneRoot });
+  return weakeningFindings(diff);
+};
+
+/** Every finding the diff's lines carry, in the file each hunk belongs to. */
+const weakeningFindings = (diff: string): string[] => {
+  let path = "";
+  const findings: string[] = [];
+  for (const line of diff.split("\n")) {
+    const header = diffPathOf(line);
+    if (header === null) {
+      findings.push(...lineFindings(line, path));
+      continue;
+    }
+    path = header;
+  }
+  return findings;
+};
+
+/** The path a "diff --git" header names, or null on any other diff line. */
+const diffPathOf = (line: string): string | null => {
+  if (!line.startsWith("diff --git a/")) return null;
+  const at = line.indexOf(" b/");
+  return at < 0 ? line.slice("diff --git a/".length) : line.slice(at + " b/".length);
+};
+
+/** One diff line's findings, in the file the diff is currently in. */
+const lineFindings = (line: string, path: string): string[] => {
+  if (line.startsWith("deleted file mode")) return isTestPath(path) ? [`${path}: deleted`] : [];
+  if (!line.startsWith("+") || line.startsWith("+++")) return [];
+  return addedLineFindings(line, path);
+};
+
+/** An added line's findings: a loosened package.json script, or a skipped test. */
+const addedLineFindings = (line: string, path: string): string[] => {
+  if (isPackageJsonPath(path)) {
+    return LOOSE_TEST_FLAGS.filter((mark) => line.includes(mark)).map((mark) => `${path}: ${mark}`);
+  }
+  if (!isTestPath(path)) return [];
+  return SKIPPED_TEST_MARKS.filter((mark) => line.includes(mark)).map((mark) => `${path}: ${mark}`);
+};
+
+/** True for a path that holds tests: a test folder segment, or a .test./.spec. file name. */
+const isTestPath = (path: string): boolean =>
+  path !== ""
+  && (path.split("/").some((segment) => TEST_SEGMENTS.includes(segment))
+    || TEST_NAME_MARKS.some((mark) => (path.split("/").pop() ?? "").includes(mark)));
+
+/** True for a package.json, at any depth. */
+const isPackageJsonPath = (path: string): boolean => path !== "" && path.split("/").pop() === "package.json";
+
+/** Why an attempt that weakened the tests failed. */
+const weakenedReason = (findings: string[]): string =>
+  `the change weakened the tests (${findings.slice(0, 3).join(", ")})`;
+
+/** The next attempt's brief after the change weakened the tests. */
+const weakenedHint = (findings: string[]): string =>
+  `The previous attempt failed: ${weakenedReason(findings)}. Undo that and make the tests pass for real, or stop if they cannot.`;
+
 /** Why an attempt that committed generated files failed. */
 const generatedReason = (paths: string[]): string =>
   `the change committed generated files (${paths.slice(0, 3).join(", ")})`;
@@ -410,8 +506,9 @@ const runPlannedStep = async (projectDir: string, step: PlannedStep, workDir: st
 
 /**
  * A verified repair, gated: the patch is always written first, then the gate
- * decides — a refusal gets one follow-up Tirion round, an unreachable gate
- * means patch only, and a pass means the pull request when one is allowed.
+ * decides — a refusal gets one follow-up Tirion round, an unreachable or
+ * unconfigured gate means patch only, and a pass means the pull request when
+ * one is allowed.
  */
 const finishRepair = async (
   ctx: RepairContext,
@@ -437,6 +534,13 @@ const decideAfterGate = async (
       patchPath,
       gate,
       reason: "SonarQube could not be reached, so no pull request was opened"
+    });
+  }
+  if (gate.status === "not-configured") {
+    return repairResult(ctx, "patch-only", attempts, {
+      patchPath,
+      gate,
+      reason: "SonarQube is not configured, so no pull request was opened"
     });
   }
   if (ctx.request.noPullRequests !== true && ctx.request.target.pullRequestAllowed) {
@@ -473,6 +577,10 @@ const retryAfterGate = async (
   const settings = await changedManagerSettings(ctx);
   if (settings.length > 0) {
     return refusedResult(ctx, gate, patchPath, attempts + 1, settingsReason(settings));
+  }
+  const weakened = await weakenedTests(ctx);
+  if (weakened.length > 0) {
+    return refusedResult(ctx, gate, patchPath, attempts + 1, weakenedReason(weakened));
   }
   const verification = await verifyChange(ctx, attempts + 1);
   if (!verification.ok) {
@@ -550,7 +658,7 @@ const bodySections = (ctx: RepairContext, verification: Verification, gate: Gate
   "## What broke",
   `The overnight check failed at step ${ctx.broke.name} (\`${ctx.broke.command}\`), exit code ${ctx.broke.exitCode}:`,
   "```",
-  ctx.broke.tail,
+  lastLines(ctx.broke.tail, BROKE_LINES),
   "```",
   "## Cause",
   ctx.request.diagnosis.cause,

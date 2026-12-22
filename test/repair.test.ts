@@ -360,6 +360,57 @@ test("the pull request and the commit message carry no private path", async () =
   }
 });
 
+/** The tail of a failed `npm ci` whose lock file is out of sync: the reason first, then npm's usage help. */
+const NPM_CI_TAIL = [
+  "npm error code EUSAGE",
+  "npm error",
+  "npm error The `npm ci` command can only install packages when your package.json and",
+  "npm error package-lock.json or npm-shrinkwrap.json are in sync.",
+  "npm error Invalid: lock file's react@18.2.0 does not satisfy react@^18.3.1",
+  "npm error",
+  "npm error Usage:",
+  "npm error ci",
+  "npm error install a package with a lockfile, updating it where needed",
+  "npm error (use -f to force an install even when the lock file is out of sync)",
+  "npm error A complete log of this run can be found in: /home/example/.npm/_logs/2026-01-01T22-30-00-000Z-debug-0.log"
+].join("\n");
+
+test("the pull request keeps a failed npm ci's reason and drops its usage help", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  kit.request.check.steps[1].tail = NPM_CI_TAIL;
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
+    const body = created?.args[(created?.args.indexOf("--body") ?? -1) + 1] ?? "";
+    assert.ok(body.includes("npm error code EUSAGE"), "the excerpt starts at npm's error code");
+    assert.ok(body.includes("Invalid: lock file's react@18.2.0"), "the reason is kept");
+    assert.equal(body.includes("npm error Usage"), false, "the usage help header is dropped");
+    assert.equal(body.includes("npm error install a package"), false, "the help lines are dropped");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a failing output with no npm error code is shown as its last lines, as before", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  kit.request.check.steps[1].tail = "AssertionError: expected 3 to equal 4\n    at Object.<anonymous> (src/calc.test.js:4:12)";
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
+    const body = created?.args[(created?.args.indexOf("--body") ?? -1) + 1] ?? "";
+    assert.ok(body.includes("AssertionError: expected 3 to equal 4"), "the whole tail is kept");
+    assert.ok(body.includes("src/calc.test.js:4:12"), "the tail's last line is kept too");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
 test("a failed verification gets a second attempt with the new failing tail", async () => {
   const id = runId();
   const kit = repairKit({
@@ -460,6 +511,161 @@ test("a follow-up round that edits package manager settings is refused", async (
     assert.equal(result.outcome, "refused");
     assert.equal(result.reason, "the change edited package manager settings (.pnpmfile.cjs)");
     assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+/** A diff that deletes a test file: a repair must not make the tests pass by deleting them. */
+const DELETED_TEST_DIFF = [
+  "diff --git a/test/app.test.ts b/test/app.test.ts",
+  "deleted file mode 100644",
+  "--- a/test/app.test.ts",
+  "+++ /dev/null",
+  "@@ -1,2 +0,0 @@",
+  "-import { app } from \"../src/app.js\";"
+].join("\n");
+
+/** A diff that loosens package.json's test script, so failing tests stop failing the run. */
+const LOOSE_PACKAGE_DIFF = [
+  "diff --git a/package.json b/package.json",
+  "--- a/package.json",
+  "+++ b/package.json",
+  "@@ -12,3 +12,4 @@",
+  "+    \"test\": \"vitest run --passWithNoTests\"",
+  "+    \"check\": \"vitest run || true\""
+].join("\n");
+
+/** A diff that skips a test instead of fixing what it checks. */
+const SKIPPED_TEST_DIFF = [
+  "diff --git a/src/calc.test.ts b/src/calc.test.ts",
+  "--- a/src/calc.test.ts",
+  "+++ b/src/calc.test.ts",
+  "@@ -5,3 +5,4 @@",
+  "+  it.skip(\"checks the sum\", () => {"
+].join("\n");
+
+/** A diff that adds a new test file: allowed, the tests were weakened by nothing. */
+const NEW_TEST_DIFF = [
+  "diff --git a/src/sum.test.ts b/src/sum.test.ts",
+  "new file mode 100644",
+  "--- /dev/null",
+  "+++ b/src/sum.test.ts",
+  "@@ -0,0 +1,2 @@",
+  "+import { sum } from \"./sum.js\";",
+  "+test(\"adds\", () => { expect(sum(1, 2)).toBe(3); });"
+].join("\n");
+
+/** A repair whose first attempt weakens the tests: rejected, then the clean second attempt goes through. */
+const weakeningKit = (id: string, weakDiff: string) => {
+  const diffs = [weakDiff];
+  return repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification()],
+    gitOverrides: [[/^git diff abc123 HEAD$/, (): string => diffs.shift() ?? PATCH]]
+  });
+};
+
+test("a change that deletes a test file fails the attempt, and the next brief asks to undo it", async () => {
+  const id = runId();
+  const kit = weakeningKit(id, DELETED_TEST_DIFF);
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2, "the first attempt is rejected, the second verifies");
+    assert.ok(
+      kit.tirion.prompts[0].includes("Do not delete, skip or bypass tests (no --passWithNoTests, no `|| true`)."),
+      "the prompt forbids weakening the tests"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes("the change weakened the tests (test/app.test.ts: deleted)"),
+      "the next brief says which test file was deleted"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes("Undo that and make the tests pass for real, or stop if they cannot."),
+      "the next brief asks Tirion to undo it"
+    );
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the clean second attempt is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a change that loosens package.json's test script fails the attempt", async () => {
+  const id = runId();
+  const kit = weakeningKit(id, LOOSE_PACKAGE_DIFF);
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2, "the first attempt is rejected, the second verifies");
+    assert.ok(
+      kit.tirion.prompts[1].includes(
+        "the change weakened the tests (package.json: --passWithNoTests, package.json: || true)"
+      ),
+      "the next brief names both loosened lines"
+    );
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a change that skips a test fails the attempt", async () => {
+  const id = runId();
+  const kit = weakeningKit(id, SKIPPED_TEST_DIFF);
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2, "the first attempt is rejected, the second verifies");
+    assert.ok(
+      kit.tirion.prompts[1].includes("the change weakened the tests (src/calc.test.ts: .skip()"),
+      "the next brief names the skipped test's file and mark"
+    );
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a change that adds a new test file is allowed", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion()],
+    verifications: [okVerification()],
+    gitOverrides: [[/^git diff abc123 HEAD$/, NEW_TEST_DIFF]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 1, "a new test file weakens nothing, so the attempt verifies");
+    assert.ok(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8").includes("src/sum.test.ts"));
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the branch is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a follow-up round that weakens the tests is refused", async () => {
+  const id = runId();
+  const diffs = [PATCH, PATCH, SKIPPED_TEST_DIFF];
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification()],
+    gateResults: [refusedGate(), refusedGate()],
+    gitOverrides: [[/^git diff abc123 HEAD$/, (): string => diffs.shift() ?? PATCH]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "refused");
+    assert.equal(result.reason, "the change weakened the tests (src/calc.test.ts: .skip()");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+    assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request is opened");
   } finally {
     kit.cleanUp();
   }
@@ -652,17 +858,37 @@ test("a change that adds generated files fails the attempt, and the next brief a
   }
 });
 
-test("a repair with no gate configured still opens the pull request", async () => {
+test("a repair with no gate configured is kept as a patch only, and nothing is pushed", async () => {
   const id = runId();
   const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
   kit.request.gate = undefined;
   try {
     const result = await repairRepo(kit.request);
-    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.outcome, "patch-only");
+    assert.equal(result.reason, "SonarQube is not configured, so no pull request was opened");
     assert.equal(result.gate?.status, "not-configured");
-    const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
-    const body = created?.args[(created?.args.indexOf("--body") ?? -1) + 1] ?? "";
-    assert.ok(body.endsWith("SonarQube: not configured"), "the body ends with the gate line");
+    assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH, "the patch is written");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+    assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request is opened");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a repair whose gate passed still opens the pull request", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion()],
+    verifications: [okVerification()],
+    gateResults: [passedGate()]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.gate?.status, "passed");
+    assert.equal(result.pullRequestUrl, PR_URL);
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the branch is pushed");
   } finally {
     kit.cleanUp();
   }

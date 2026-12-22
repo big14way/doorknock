@@ -190,6 +190,29 @@ test("Stopped working lists each broken repository with the cause and why it was
   ));
 });
 
+test("a checks-only night's stopped lines say no repair was attempted", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/plain broken", result("owner/plain", {
+      status: "broken",
+      cause: "not diagnosed (checks only)",
+      outcome: "no-repair",
+      reason: "checks only"
+    }))
+  ];
+  const report = morningReport(events);
+
+  assert.ok(
+    report.includes("- owner/plain: not diagnosed (checks only) — checks only: no repair was attempted"),
+    "the line ends with the checks-only reason"
+  );
+  assert.equal(
+    report.includes("the diagnosis said it was not repairable overnight"),
+    false,
+    "a checks-only night makes no diagnosis verdict"
+  );
+});
+
 test("a repository whose attempts all failed verification reads as a fresh-clone check failure", () => {
   const events = [
     event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
@@ -231,6 +254,43 @@ test("Went wrong lists every stop, disk and watchdog event too", () => {
   assert.ok(report.includes("- 06:40:00 — low disk (3.0 GB free): cleared this run's package caches"));
   assert.ok(report.includes("- 06:45:00 — the watchdog restarted a stuck crew"));
   assert.ok(report.includes("- 06:50:00 — stopped: low disk (1.5 GB free)"));
+});
+
+/** A night that hit low disk five times, with other trouble between the clearings. */
+const LOW_DISK_NIGHT: RunEvent[] = [
+  event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+  event("2026-01-01T22:30:00.000Z", "disk", "low disk (1.9 GB free): cleared this run's package caches"),
+  event("2026-01-01T23:00:00.000Z", "disk", "low disk (1.8 GB free): cleared this run's package caches"),
+  event("2026-01-01T23:10:00.000Z", "paused", "owner/offline paused 5 minutes: network"),
+  event("2026-01-02T00:00:00.000Z", "disk", "low disk (1.7 GB free): cleared this run's package caches"),
+  event("2026-01-02T00:30:00.000Z", "disk", "low disk (1.6 GB free): cleared this run's package caches"),
+  event("2026-01-02T00:40:00.000Z", "disk", "low disk (1.5 GB free): cleared this run's package caches"),
+  event("2026-01-02T01:00:00.000Z", "error", "the SonarQube check failed")
+];
+
+test("more than three low-disk events fold into one line in the first one's place", () => {
+  const report = morningReport(LOW_DISK_NIGHT);
+
+  assert.ok(report.includes(
+    "- 22:30:00 to 00:40:00 — low disk 5 times: cleared this run's package caches each time"
+  ), "the disk events fold into one line, from the first time to the last");
+  assert.equal(report.includes("low disk (1.8 GB free)"), false, "no single low-disk line survives");
+  assert.ok(report.includes("- 23:10:00 — owner/offline paused 5 minutes: network"), "the other lines stay");
+  assert.ok(report.includes("- 01:00:00 — the SonarQube check failed"), "the later lines stay");
+  assert.ok(
+    report.indexOf("low disk 5 times") < report.indexOf("paused 5 minutes"),
+    "the folded line sits in the first disk event's place"
+  );
+});
+
+test("three or fewer low-disk events stay one line each", () => {
+  const events = LOW_DISK_NIGHT.slice(0, 5);
+  const report = morningReport(events);
+
+  assert.ok(report.includes("- 22:30:00 — low disk (1.9 GB free): cleared this run's package caches"));
+  assert.ok(report.includes("- 23:00:00 — low disk (1.8 GB free): cleared this run's package caches"));
+  assert.ok(report.includes("- 00:00:00 — low disk (1.7 GB free): cleared this run's package caches"));
+  assert.equal(report.includes("low disk 3 times"), false, "three events do not fold");
 });
 
 /** A run that stopped on low disk before its queue was finished. */

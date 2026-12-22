@@ -15,6 +15,11 @@ export type RunEvent = {
 type UsageData = { runs: number; inputTokens: number; outputTokens: number; costUsd: number };
 
 const BAD_KINDS = ["error", "restart", "paused", "stopped", "disk", "watchdog"];
+/** More "disk" events than this fold into the one line that counts them. */
+const FOLDED_DISK_EVENTS = 3;
+/** Why a checks-only night records no repair for a broken repository. */
+const CHECKS_ONLY_REASON = "checks only";
+const CHECKS_ONLY_WHY = "checks only: no repair was attempted";
 /** The reason a repair records when every attempt failed the fresh-clone verification. */
 const FRESH_CLONE_CHECK = "the repair did not pass the fresh-clone check";
 
@@ -214,6 +219,7 @@ const stoppedLines = (results: CrewResult[]): string[] =>
 const whyNotRepaired = (result: CrewResult): string => {
   if (result.reason === "setup") return "not repaired: Tirion was not set up";
   if (result.reason === BUDGET_USED_UP) return `not repaired: ${BUDGET_USED_UP}`;
+  if (result.reason === CHECKS_ONLY_REASON) return CHECKS_ONLY_WHY;
   if (result.outcome === "not-repaired") return unfinishedWhy(result.reason);
   return "the diagnosis said it was not repairable overnight";
 };
@@ -227,10 +233,32 @@ const unfinishedWhy = (reason: string | null): string =>
     ? reason
     : `the repair did not finish (${reason ?? "no reason recorded"})`;
 
+/**
+ * The night's own bad events as report lines, in order — with more than three
+ * "disk" events folded into the one line that sits in the first one's place.
+ */
+const badEventLines = (events: RunEvent[]): string[] => {
+  const bad = events.filter((event) => BAD_KINDS.includes(event.kind));
+  const disks = bad.filter((event) => event.kind === "disk");
+  if (disks.length <= FOLDED_DISK_EVENTS) return bad.map(badEventLine);
+  let folded = false;
+  return bad.flatMap((event) => {
+    if (event.kind !== "disk") return [badEventLine(event)];
+    if (folded) return [];
+    folded = true;
+    return [foldedDiskLine(disks)];
+  });
+};
+
+const badEventLine = (event: RunEvent): string => `- ${hhmmss(event.time)} — ${event.message}`;
+
+/** The one line for a night that cleared its package caches many times over. */
+const foldedDiskLine = (disks: RunEvent[]): string =>
+  `- ${hhmmss(disks[0].time)} to ${hhmmss(disks[disks.length - 1].time)} — `
+  + `low disk ${disks.length} times: cleared this run's package caches each time`;
+
 const wentWrongLines = (events: RunEvent[], results: CrewResult[]): string[] => [
-  ...events
-    .filter((event) => BAD_KINDS.includes(event.kind))
-    .map((event) => `- ${hhmmss(event.time)} — ${event.message}`),
+  ...badEventLines(events),
   ...results
     .filter((result) => result.failedOnce)
     .map((result) => `- ${result.repo} failed once and passed on the second try`)
