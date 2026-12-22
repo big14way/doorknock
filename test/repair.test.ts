@@ -134,6 +134,7 @@ const passedGate = (): GateResult => ({
   status: "passed",
   detail: "every quality gate condition passed",
   url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=run",
+  verdictUrl: "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_name&pullRequest=run",
   conditions: [],
   issues: []
 });
@@ -247,6 +248,7 @@ test("noGate reports not-configured", async () => {
     status: "not-configured",
     detail: "no gate is configured for this run",
     url: "",
+    verdictUrl: "",
     conditions: [],
     issues: []
   });
@@ -299,8 +301,10 @@ test("a repair verified on the first attempt opens a pull request, patch written
       "the commit message: title, empty line, cause"
     );
     assert.ok(
-      body.endsWith(`SonarQube: passed (${passedGate().url})`),
-      "the body ends with the gate line and its link"
+      body.endsWith(
+        `SonarQube quality gate: passed (verdict: ${passedGate().verdictUrl}, analysis: ${passedGate().url})`
+      ),
+      "the body ends with the gate line and both its links"
     );
 
     assert.equal(existsSync(join(kit.projectDir, "node_modules")), false, "node_modules is deleted");
@@ -682,6 +686,7 @@ const refusedGate = (): GateResult => ({
   status: "failed",
   detail: "the quality gate refused this change",
   url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=refused",
+  verdictUrl: "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_name&pullRequest=refused",
   conditions: [{ metricKey: "coverage", actualValue: "12.5", errorThreshold: "80" }],
   issues: [{ rule: "typescript:S123", file: "src/a.ts", line: 5, message: "do not use console.log" }]
 });
@@ -748,6 +753,7 @@ test("a gate that cannot be reached means patch only, with the reason", async ()
       status: "unavailable",
       detail: "the SonarQube task did not finish in time",
       url: "",
+      verdictUrl: "",
       conditions: [],
       issues: []
     }]

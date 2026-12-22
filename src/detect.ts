@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { closeSync, existsSync, openSync, readSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** The package manager that installs a project and runs its scripts. */
@@ -31,6 +31,8 @@ const INSTALL_MS = 8 * 60_000;
 const BUILD_MS = 5 * 60_000;
 const TEST_MS = 5 * 60_000;
 const YARN_V1_LOCK = "# yarn lockfile v1";
+/** How much of a lock file to read when looking for its header; lock files are large. */
+const LOCK_HEAD_BYTES = 512;
 const CLASSIC_YARN = ["--yes", "yarn@1.22.22"];
 
 /**
@@ -135,11 +137,25 @@ const npxYarnStep = (name: string, args: string[], timeoutMs: number): PlannedSt
 const usesClassicYarn = (projectDir: string): boolean =>
   readPackageJson(projectDir)?.packageManager === undefined
   && existsSync(join(projectDir, "yarn.lock"))
-  && lockStartsWithV1(projectDir);
+  && lockHasV1Header(projectDir);
 
-/** True when the project's yarn.lock opens with the version 1 comment. */
-const lockStartsWithV1 = (projectDir: string): boolean =>
-  readFileSync(join(projectDir, "yarn.lock"), "utf8").startsWith(YARN_V1_LOCK);
+/** True when the version 1 comment is among the lock file's first five lines. */
+const lockHasV1Header = (projectDir: string): boolean =>
+  fileHead(join(projectDir, "yarn.lock"), LOCK_HEAD_BYTES)
+    .split(/\r?\n/)
+    .slice(0, 5)
+    .includes(YARN_V1_LOCK);
+
+/** The first `bytes` of a file, so a large lock file is never read whole. */
+const fileHead = (file: string, bytes: number): string => {
+  const fd = openSync(file, "r");
+  try {
+    const buffer = Buffer.alloc(bytes);
+    return buffer.toString("utf8", 0, readSync(fd, buffer, 0, bytes, 0));
+  } finally {
+    closeSync(fd);
+  }
+};
 
 const installArgs = (manager: PackageManager, projectDir: string): string[] => {
   switch (manager) {

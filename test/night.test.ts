@@ -278,6 +278,7 @@ test("follow-up rounds re-check the broken repositories and read the pull reques
           status: "passed",
           detail: "every quality gate condition passed",
           url: "https://sonar.example.test/dashboard?id=big14way_a&pullRequest=night-rounds",
+          verdictUrl: "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_a&pullRequest=night-rounds",
           conditions: [],
           issues: []
         }

@@ -41,6 +41,8 @@ export type GateResult = {
   status: "passed" | "failed" | "unavailable" | "not-configured";
   detail: string;
   url: string;
+  /** The API's verdict, which shows on every plan, unlike the analysis page. */
+  verdictUrl: string;
   conditions: GateCondition[];
   issues: GateIssue[];
 };
@@ -52,10 +54,18 @@ export type Gate = (input: GateInput) => Promise<GateResult>;
 export const noGate: Gate = async () =>
   gateResult({ ok: true, status: "not-configured", detail: "no gate is configured for this run" });
 
-/** The one line the report and the pull request end with: the verdict, and its link when there is one. */
-export const gateLine = (gate: GateResult): string => {
-  const status = gate.status === "not-configured" ? "not configured" : gate.status;
-  return gate.url === "" ? `SonarQube: ${status}` : `SonarQube: ${status} (${gate.url})`;
+/** The one line the report and the pull request end with: the verdict, and its links when there are any. */
+export const gateLine = (gate: GateResult): string =>
+  gate.url === "" ? `SonarQube: ${plainStatus(gate.status)}` : linkedGateLine(gate);
+
+/** The status as a plain word: "not configured" for a gate that was never set up. */
+const plainStatus = (status: GateResult["status"]): string =>
+  status === "not-configured" ? "not configured" : status;
+
+/** The line for a real verdict, with both links: the free plan's web page says "Not analyzed". */
+const linkedGateLine = (gate: GateResult): string => {
+  const verdict = gate.status === "failed" ? "refused" : gate.status;
+  return `SonarQube quality gate: ${verdict} (verdict: ${gate.verdictUrl}, analysis: ${gate.url})`;
 };
 
 /** Runs the scanner binary; injectable so tests never spawn it. */
@@ -225,9 +235,9 @@ const waitForTask = async (deps: GateDeps, id: string): Promise<void> => {
 /** Read the quality gate's verdict for the pull request. */
 const verdict = async (deps: GateDeps, input: GateInput): Promise<GateResult> => {
   const gate = await deps.client.pullRequestStatus(deps.projectKey, input.pullRequestKey);
-  const url = `${deps.host}/dashboard?id=${deps.projectKey}&pullRequest=${input.pullRequestKey}`;
+  const urls = gateUrls(deps, input);
   if (gate.status === "OK") {
-    return gateResult({ ok: true, status: "passed", detail: "every quality gate condition passed", url });
+    return gateResult({ ok: true, status: "passed", detail: "every quality gate condition passed", ...urls });
   }
   if (gate.status !== "ERROR") {
     throw new Error(`the quality gate status ${gate.status} is not a verdict`);
@@ -237,7 +247,7 @@ const verdict = async (deps: GateDeps, input: GateInput): Promise<GateResult> =>
     ok: false,
     status: "failed",
     detail: "the quality gate refused this change",
-    url,
+    ...urls,
     conditions: gate.conditions.filter((condition) => condition.status === "ERROR").map(toGateCondition),
     issues: issues.map(toGateIssue)
   });
@@ -257,6 +267,12 @@ const toGateIssue = (issue: SonarIssue): GateIssue => ({
   message: issue.message
 });
 
+/** The gate's two links: the API verdict, which works on every plan, and the analysis page. */
+const gateUrls = (deps: GateDeps, input: GateInput): { url: string; verdictUrl: string } => ({
+  url: `${deps.host}/dashboard?id=${deps.projectKey}&pullRequest=${input.pullRequestKey}`,
+  verdictUrl: `${deps.host}/api/qualitygates/project_status?projectKey=${deps.projectKey}&pullRequest=${input.pullRequestKey}`
+});
+
 const notConfigured = (): GateResult =>
   gateResult({ ok: true, status: "not-configured", detail: "no SonarQube organization or token is configured" });
 
@@ -266,6 +282,7 @@ const gateResult = (fields: Partial<GateResult>): GateResult => ({
   status: "unavailable",
   detail: "",
   url: "",
+  verdictUrl: "",
   conditions: [],
   issues: [],
   ...fields

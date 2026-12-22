@@ -9,15 +9,17 @@ import { morningReport, writeMorningReport, type RunEvent } from "../src/report.
 const PR_12 = "https://github.com/owner/name/pull/12";
 const PATCH_PATH = "runs/night-1/repos/patchy/fix.patch";
 const GATE_URL = "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=night-1";
+const GATE_VERDICT_URL = "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_name&pullRequest=night-1";
 
 /** A gate verdict every passing repair can use. */
-const passedGate = { status: "passed" as const, url: GATE_URL };
-const notConfiguredGate = { status: "not-configured" as const, url: "" };
+const passedGate = { status: "passed" as const, url: GATE_URL, verdictUrl: GATE_VERDICT_URL };
+const notConfiguredGate = { status: "not-configured" as const, url: "", verdictUrl: "" };
 const refusedGate = {
   ok: false,
   status: "failed" as const,
   detail: "the quality gate refused this change",
   url: GATE_URL,
+  verdictUrl: GATE_VERDICT_URL,
   conditions: [{ metricKey: "coverage", actualValue: "12.5", errorThreshold: "80" }],
   issues: [{ rule: "typescript:S123", file: "src/a.ts", line: 5, message: "do not use console.log" }]
 };
@@ -140,7 +142,7 @@ test("Repaired lists each repair with its cause, change and SonarQube line", () 
   const report = morningReport(NIGHT);
 
   assert.ok(report.includes(
-    `- owner/name: the test expects a value the code no longer returns — [pull request](${PR_12}) · SonarQube: passed (${GATE_URL})`
+    `- owner/name: the test expects a value the code no longer returns — [pull request](${PR_12}) · SonarQube quality gate: passed (verdict: ${GATE_VERDICT_URL}, analysis: ${GATE_URL})`
   ));
   assert.ok(report.includes(
     `- owner/patchy: a dependency stopped installing — patch \`${PATCH_PATH}\` · SonarQube: not configured`

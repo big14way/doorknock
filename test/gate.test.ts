@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { sonarGate, type Gate, type GateInput, type Scanner } from "../src/gate.ts";
+import { gateLine, sonarGate, type Gate, type GateInput, type GateResult, type Scanner } from "../src/gate.ts";
 import type { CommandRequest, CommandRunner } from "../src/github.ts";
 import type { SonarFetch } from "../src/sonar.ts";
 
@@ -20,6 +20,19 @@ const INPUT: GateInput = {
 };
 
 const DASHBOARD = "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=night-1";
+const VERDICT_URL = "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_name&pullRequest=night-1";
+
+/** A gate result with every field, so the line tests stay short. */
+const gateWith = (over: Partial<GateResult>): GateResult => ({
+  ok: true,
+  status: "passed",
+  detail: "",
+  url: DASHBOARD,
+  verdictUrl: VERDICT_URL,
+  conditions: [],
+  issues: [],
+  ...over
+});
 const SCAN_ARGS = [
   "-Dsonar.organization=big14way",
   "-Dsonar.projectKey=big14way_name",
@@ -97,6 +110,7 @@ test("a passing gate scans the repair as a pull request and reports passed", asy
   assert.equal(result.status, "passed");
   assert.equal(result.detail, "every quality gate condition passed");
   assert.equal(result.url, DASHBOARD);
+  assert.equal(result.verdictUrl, VERDICT_URL);
   assert.deepEqual(result.conditions, []);
   assert.deepEqual(result.issues, []);
   assert.deepEqual(kit.sleeps, [], "a finished task needs no polling wait");
@@ -190,6 +204,7 @@ test("an ERROR verdict fails with the failing conditions and the pull request's 
   assert.equal(result.status, "failed");
   assert.equal(result.detail, "the quality gate refused this change");
   assert.equal(result.url, DASHBOARD);
+  assert.equal(result.verdictUrl, VERDICT_URL);
   assert.deepEqual(result.conditions, [{ metricKey: "coverage", actualValue: "12.5", errorThreshold: "80" }]);
   assert.deepEqual(result.issues, [
     { rule: "typescript:S123", file: "src/a.ts", line: 5, message: "do not use console.log" }
@@ -234,6 +249,7 @@ test("without an organization or a token the gate is not configured", async () =
     assert.equal(result.status, "not-configured");
     assert.equal(result.detail, "no SonarQube organization or token is configured");
     assert.equal(result.url, "");
+    assert.equal(result.verdictUrl, "");
   }
 });
 
@@ -261,6 +277,19 @@ test("an HTTP error makes the gate unavailable with the reason", async () => {
 
   assert.equal(result.status, "unavailable");
   assert.equal(result.detail, "SonarQube request to /api/projects/search failed with HTTP 500");
+});
+
+test("gateLine shows both links for a verdict, plain words otherwise", () => {
+  assert.equal(
+    gateLine(gateWith({ status: "passed" })),
+    `SonarQube quality gate: passed (verdict: ${VERDICT_URL}, analysis: ${DASHBOARD})`
+  );
+  assert.equal(
+    gateLine(gateWith({ ok: false, status: "failed" })),
+    `SonarQube quality gate: refused (verdict: ${VERDICT_URL}, analysis: ${DASHBOARD})`
+  );
+  assert.equal(gateLine(gateWith({ status: "unavailable", url: "", verdictUrl: "" })), "SonarQube: unavailable");
+  assert.equal(gateLine(gateWith({ status: "not-configured", url: "", verdictUrl: "" })), "SonarQube: not configured");
 });
 
 test("a scanner that reports no task id makes the gate unavailable", async () => {

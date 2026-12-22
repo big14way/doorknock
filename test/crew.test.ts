@@ -72,6 +72,7 @@ const repaired = (): RepairResult => ({
     status: "passed",
     detail: "every quality gate condition passed",
     url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=crew-broken",
+    verdictUrl: "https://sonar.example.test/api/qualitygates/project_status?projectKey=big14way_name&pullRequest=crew-broken",
     conditions: [],
     issues: []
   }
