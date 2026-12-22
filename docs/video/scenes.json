@@ -1,0 +1,258 @@
+{
+ "base": "https://github.com",
+ "viewport": [
+  1440,
+  810
+ ],
+ "window": [
+  1440,
+  900
+ ],
+ "video": [
+  1920,
+  1080
+ ],
+ "out": "clips",
+ "accent": "#F2B544",
+ "colorScheme": "light",
+ "scenes": [
+  {
+   "name": "t-tirion",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "doorknock \u00b7 Tirion on task 12 \u00b7 its own output, replayed",
+    "schedule": "schedules/t-tirion.json",
+    "end": 22
+   }
+  },
+  {
+   "name": "t-night",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "runs/night-2026-12-22/night-shift.log \u00b7 replayed",
+    "schedule": "schedules/t-night.json",
+    "end": 23.5
+   }
+  },
+  {
+   "name": "t-plug",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "runs/plug-2026-12-22-b \u00b7 operator.log + night-shift.log \u00b7 replayed",
+    "schedule": "schedules/t-plug.json",
+    "end": 31.5
+   }
+  },
+  {
+   "name": "t-pr",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "runs/repairs-2026-12-22/night-shift.log \u00b7 replayed",
+    "schedule": "schedules/t-pr.json",
+    "end": 20.6
+   }
+  },
+  {
+   "name": "c-build",
+   "steps": [
+    [
+     "goto",
+     "file://<video-folder>/viewer.html?img=prompts&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "wait",
+     1200
+    ],
+    [
+     "zoomPoint",
+     800,
+     420,
+     1.45,
+     900,
+     4200
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     300
+    ],
+    [
+     "goto",
+     "file://<video-folder>/viewer.html?img=sonar&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "wait",
+     1000
+    ],
+    [
+     "zoomPoint",
+     470,
+     175,
+     1.9,
+     900,
+     2600
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "zoomPoint",
+     840,
+     450,
+     1.45,
+     900,
+     3200
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     500
+    ]
+   ]
+  },
+  {
+   "name": "c-pr",
+   "steps": [
+    [
+     "goto",
+     "file://<video-folder>/viewer.html?img=prfiles&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "wait",
+     1200
+    ],
+    [
+     "zoomPoint",
+     430,
+     130,
+     1.5,
+     900,
+     5200
+    ],
+    [
+     "unzoom",
+     600
+    ],
+    [
+     "goto",
+     "file://<video-folder>/viewer.html?img=pr&y=1130",
+     "body[data-ready]"
+    ],
+    [
+     "wait",
+     900
+    ],
+    [
+     "zoomPoint",
+     520,
+     330,
+     1.45,
+     900,
+     7000
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     400
+    ]
+   ]
+  },
+  {
+   "name": "c-report",
+   "steps": [
+    [
+     "goto",
+     "file://<video-folder>/viewer.html?img=report2&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "wait",
+     1500
+    ],
+    [
+     "zoomPoint",
+     700,
+     300,
+     1.4,
+     900,
+     4200
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "scrollBy",
+     2610,
+     2200
+    ],
+    [
+     "wait",
+     600
+    ],
+    [
+     "zoomPoint",
+     700,
+     420,
+     1.4,
+     900,
+     6000
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "scrollBy",
+     644,
+     1200
+    ],
+    [
+     "wait",
+     500
+    ],
+    [
+     "zoomPoint",
+     620,
+     600,
+     1.5,
+     900,
+     4200
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     400
+    ]
+   ]
+  }
+ ]
+}

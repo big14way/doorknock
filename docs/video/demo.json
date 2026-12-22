@@ -1,0 +1,322 @@
+{
+ "clips_dir": "clips",
+ "work_dir": "build/cut",
+ "output": "out/doorknock-demo.mp4",
+ "captions": true,
+ "crossfade": 0.5,
+ "voice": "en-US-AndrewMultilingualNeural",
+ "voice_rate": "+12%",
+ "brand": {
+  "name": "Doorknock",
+  "domain": "github.com/big14way/doorknock",
+  "paper": "#0B0D12",
+  "paper_deep": "#171B24",
+  "ink": "#F4F5F7",
+  "ink_soft": "#B4BAC6",
+  "ink_faint": "#5D6472",
+  "accent": "#F2B544",
+  "accent_soft": "#F7D694",
+  "card": "#12151C"
+ },
+ "scenes": [
+  {
+   "id": "s0",
+   "kind": "title",
+   "tagline": "Every night, knock on every\nrepository you own",
+   "vo": "This is Doorknock. Every night an Omega crew clones each repository you or your team own, fresh, and runs install, build and test, to find the ones that quietly stopped working. Tirion writes each repair, and a pull request opens only after the repair passes in a second fresh clone, and in SonarQube."
+  },
+  {
+   "id": "s1",
+   "kind": "slide",
+   "label": "The problem",
+   "head": "Code rots while nobody is looking",
+   "bullets": [
+    "118 public repositories on one account",
+    "38 no longer install, build or pass their tests from a fresh clone",
+    "None of them said so"
+   ],
+   "vo": "I have a hundred and eighteen public repositories. Every one of them worked on the day I pushed it. From a fresh clone this week, thirty-eight no longer install, build or pass their tests. A lock file drifted. A tool moved on. Nothing told me."
+  },
+  {
+   "id": "s2",
+   "kind": "slide",
+   "label": "How a night goes",
+   "head": "One crew per repository,\nrun by Omega",
+   "bullets": [
+    "A failure counts only if it happens twice",
+    "Every step is a checkpoint in Omega's journal",
+    "No pull request until both checks pass"
+   ],
+   "diagram": {
+    "boxes": [
+     {
+      "id": "a",
+      "box": [
+       120,
+       28,
+       590,
+       112
+      ],
+      "title": "Scout",
+      "sub": "fresh clone: install, build, test"
+     },
+     {
+      "id": "b",
+      "box": [
+       120,
+       140,
+       590,
+       224
+      ],
+      "title": "Diagnoser",
+      "sub": "an Omega agent names the cause"
+     },
+     {
+      "id": "c",
+      "box": [
+       120,
+       252,
+       590,
+       336
+      ],
+      "title": "Fixer",
+      "sub": "Tirion writes the change",
+      "accent": true
+     },
+     {
+      "id": "d",
+      "box": [
+       120,
+       364,
+       590,
+       448
+      ],
+      "title": "Second fresh clone",
+      "sub": "the fix must pass here"
+     },
+     {
+      "id": "e",
+      "box": [
+       120,
+       476,
+       590,
+       560
+      ],
+      "title": "SonarQube gate",
+      "sub": "the change is scanned as a pull request",
+      "accent": true
+     },
+     {
+      "id": "f",
+      "box": [
+       120,
+       588,
+       590,
+       672
+      ],
+      "title": "Pull request",
+      "sub": "what broke, the cause, the proof"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "a",
+      "from_side": "bottom",
+      "to": "b",
+      "to_side": "top"
+     },
+     {
+      "from": "b",
+      "from_side": "bottom",
+      "to": "c",
+      "to_side": "top"
+     },
+     {
+      "from": "c",
+      "from_side": "bottom",
+      "to": "d",
+      "to_side": "top"
+     },
+     {
+      "from": "d",
+      "from_side": "bottom",
+      "to": "e",
+      "to_side": "top"
+     },
+     {
+      "from": "e",
+      "from_side": "bottom",
+      "to": "f",
+      "to_side": "top"
+     }
+    ]
+   },
+   "vo": "An Omega workflow sends a small crew to each repository. The scout clones it and runs it, and a failure only counts if it happens twice. An Omega agent names the cause. Tirion writes the fix. The fix must pass in a second fresh clone, and then pass SonarQube. Only then does Doorknock open a pull request."
+  },
+  {
+   "id": "s3",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-tirion.webm",
+   "cut": [
+    0.3,
+    21.5
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.6,
+   "head": "Tirion wrote the code",
+   "sub": "Tirion's own output on task 12, replayed and sped up. All fifteen prompts are in the repository.",
+   "vo": "Tirion wrote all of the source and all of the tests, from fifteen prompts that are kept in the repository. This is its real output on task twelve. It reads the code, patches eight files, runs the tests, and commits."
+  },
+  {
+   "id": "s4",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "c-build.webm",
+   "cut": [
+    [
+     0.6,
+     7.6
+    ],
+    [
+     9.2,
+     18.0
+    ]
+   ],
+   "crop": [
+    1920,
+    1080,
+    0,
+    0
+   ],
+   "max_speed": 1.6,
+   "head": "SonarQube checks every push",
+   "sub": "The prompts folder, then the project's page on SonarQube Cloud: quality gate passed, no open issues.",
+   "vo": "SonarQube Cloud analyses every push to the main branch. The quality gate passes, with no open issues."
+  },
+  {
+   "id": "s5",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-night.webm",
+   "cut": [
+    0.3,
+    23.2
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.7,
+   "head": "A real night, unattended",
+   "sub": "Lines of runs/night-2026-12-22/night-shift.log, replayed and sped up. The run lasted 7 hours 12 minutes.",
+   "vo": "Here is a real night, replayed from its own log. Seven hours, with nobody touching it. The scout knocks on each repository. One fix fails in the fresh clone, so it is thrown away. The next one passes, and passes SonarQube."
+  },
+  {
+   "id": "s6",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-pr.webm",
+   "cut": [
+    0.3,
+    20.4
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.8,
+   "head": "From failure to pull request",
+   "sub": "Lines of runs/repairs-2026-12-22/night-shift.log for two repositories, replayed and sped up.",
+   "vo": "Pull requests are switched on only for repositories nobody has pushed to in months. Here, one repair fails its tests in the fresh clone, twice, so it is thrown away. The next one passes both checks, the branch is pushed, and the pull request opens by itself."
+  },
+  {
+   "id": "s7",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "c-pr.webm",
+   "cut": [
+    0.8,
+    17.5
+   ],
+   "crop": [
+    1920,
+    1080,
+    0,
+    0
+   ],
+   "max_speed": 1.8,
+   "head": "The pull request explains itself",
+   "sub": "Pull request 1 on big14way/flareshield, opened by Doorknock: three lines of a lock file.",
+   "vo": "Three lines of a lock file. It gives the cause, what changed, the proof from a fresh clone, and SonarQube's verdict. The first pull request Doorknock ever opened was not this clean, and the readme says so."
+  },
+  {
+   "id": "s8",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-plug.webm",
+   "cut": [
+    0.3,
+    31.2
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.7,
+   "head": "Pull the plug",
+   "sub": "runs/plug-2026-12-22-b: the operator's kills merged into the night's own log, replayed and sped up.",
+   "vo": "Now, pull the plug. Kill minus nine, in the middle of a repair. The watchdog starts the night again, and Omega's journal knows what was finished. It picks up at the same repository, skips the checks it already ran, and goes straight back to the repair. A second kill, later, ends the same way. No finished work is repeated."
+  },
+  {
+   "id": "s9",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "c-report.webm",
+   "cut": [
+    0.8,
+    29.5
+   ],
+   "crop": [
+    1920,
+    1080,
+    0,
+    0
+   ],
+   "max_speed": 1.6,
+   "head": "The morning report",
+   "sub": "runs/night-2026-12-22-b/morning-report.md, as GitHub shows it.",
+   "vo": "Every morning there is a report: what still works, what broke and why, what was repaired, and what the night cost. It is honest about what went wrong. The disk ran low, again and again. Two clones failed. And the repair budget ran out early, so most broken repositories were diagnosed but not attempted."
+  },
+  {
+   "id": "s10",
+   "kind": "end",
+   "lines": [
+    "Built with Tirion. Runs on Omega.",
+    "Gated by SonarQube."
+   ],
+   "links": [
+    [
+     "Repository",
+     "github.com/big14way/doorknock"
+    ],
+    [
+     "Author",
+     "Godswill Idolor"
+    ]
+   ],
+   "vo": "Doorknock. Built with Tirion, running on Omega, gated by SonarQube. The code, the prompts and every run log are in the repository, and you can pull the plug yourself in ten minutes, with no keys."
+  }
+ ]
+}
