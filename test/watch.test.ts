@@ -95,6 +95,20 @@ test("a night that never exits cleanly is started at most 20 times again", async
   assert.deepEqual(waits, Array(20).fill(30_000));
 });
 
+test("a checks-only night's arguments reach the night process unchanged, and a kill is restarted", async () => {
+  const night = fakeNight([{ exitCode: null, signal: "SIGKILL" }, { exitCode: 0, signal: null }]);
+  const { log, events } = recordingLog();
+  const { sleep } = recordingSleep();
+  const argv = ["--run", "watch-2", "--checks-only", "--only", "a,b"];
+
+  await watchNight({ argv, start: night.start, log, sleep });
+
+  assert.deepEqual(night.args, [argv, argv], "every start gets the same arguments, checks-only included");
+  assert.deepEqual(events.map((event) => event.message), [
+    "the night process ended (signal SIGKILL); starting it again in 30 seconds"
+  ]);
+});
+
 test("a --run value that is not one plain name is refused with the usage message", () => {
   const child = spawnSync(process.execPath, ["src/watch.ts", "--run", "../x"], { encoding: "utf8" });
   assert.equal(child.status, 1, "the watch refuses to start");

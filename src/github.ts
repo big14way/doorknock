@@ -20,6 +20,7 @@ export type PullRequestState = { state: string; merged: boolean };
 
 const DEFAULT_WORK = ".work";
 const DEFAULT_BRANCHES = ["main", "master"];
+const GITHUB_PREFIX = "https://github.com/";
 const PR_NUMBER = /\/pull\/(\d+)/;
 
 /** The real runner: spawn the command and collect its output. */
@@ -48,12 +49,39 @@ export async function cloneFresh(
   request: { repo: string; dir: string },
   run: CommandRunner = runCommand
 ): Promise<void> {
+  await cloneInto(request, { command: "gh", args: ["repo", "clone", request.repo, request.dir, "--", "--depth", "1"] }, run);
+}
+
+/**
+ * Shallow clone `owner/name` into `dir` with plain git over https — the same
+ * clone `npm run check` makes, so no login and no token — under the same guard
+ * as cloneFresh: the destination is cleared first and must sit inside the work
+ * folder.
+ */
+export async function cloneAnonymously(
+  request: { repo: string; dir: string },
+  run: CommandRunner = runCommand
+): Promise<void> {
+  await cloneInto(request, { command: "git", args: anonymousCloneArgs(request) }, run);
+}
+
+/** The `git clone` arguments that need no account: shallow, straight from GitHub over https. */
+const anonymousCloneArgs = (request: { repo: string; dir: string }): string[] => [
+  "clone", "--depth", "1", `${GITHUB_PREFIX}${request.repo}.git`, request.dir
+];
+
+/** Guard the destination, clear it, then run the clone command. */
+const cloneInto = async (
+  request: { repo: string; dir: string },
+  clone: { command: "git" | "gh"; args: string[] },
+  run: CommandRunner
+): Promise<void> => {
   if (!insideWork(request.dir)) {
     throw new Error(`refusing to clone into ${request.dir}: outside the work folder ${workFolder()}`);
   }
   if (existsSync(request.dir)) rmSync(request.dir, { recursive: true, force: true });
-  await run({ command: "gh", args: ["repo", "clone", request.repo, request.dir, "--", "--depth", "1"], cwd: "." });
-}
+  await run({ ...clone, cwd: "." });
+};
 
 /**
  * Create `branch` at the default branch's tip and switch to it. A fresh clone

@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig, type DoorknockConfig } from "./config.ts";
-import { BUDGET_USED_UP, runCrew, uncheckedResult, type CrewRequest, type CrewResult } from "./crew.ts";
-import { pullRequestState, runCommand, workFolder, type PullRequestState } from "./github.ts";
+import { BUDGET_USED_UP, resultLine, runCrew, uncheckedResult, type CrewRequest, type CrewResult } from "./crew.ts";
+import { cloneAnonymously, pullRequestState, runCommand, workFolder, type PullRequestState } from "./github.ts";
 import { isRunId, openRunLog, type RunLog } from "./log.ts";
 import { asResult, countLine, isRepaired, latestResults, readEvents, writeMorningReport, type RunEvent } from "./report.ts";
 import { repoName } from "./scout.ts";
@@ -21,6 +21,10 @@ const PREFLIGHT_MS = 2 * 60_000;
 const CLEAR_CACHE_BYTES = 4 * 1024 ** 3;
 const LOW_DISK_BYTES = 2 * 1024 ** 3;
 const READY_PROMPT = "Reply with the single word ready.";
+/** Why a checks-only night records no repair. */
+const CHECKS_ONLY_REASON = "checks only";
+/** The line a checks-only night's report carries under its count line. */
+const CHECKS_ONLY_NOTE = "Checks only: no repairs were attempted.";
 
 /** Lists the night's targets; injectable so tests run no `gh`. */
 export type ListTargets = (config: DoorknockConfig) => Promise<Target[]>;
@@ -40,6 +44,9 @@ export type Preflight = (config: DoorknockConfig) => Promise<PreflightReport>;
 /** Reads a folder's free space in bytes; injectable so tests touch no filesystem. */
 export type DiskFree = (dir: string) => number;
 
+/** Checks that plain git runs; injectable so tests start no git. */
+export type GitCheck = () => Promise<boolean>;
+
 /** What one night needs beyond its command-line options. */
 export type NightOptions = {
   runId: string;
@@ -55,8 +62,12 @@ export type NightOptions = {
   now?: () => Date;
   /** Every repair ends as a saved patch: no branch pushed, no pull request opened. */
   noPullRequests?: boolean;
+  /** The whole night runs checks only: no repairs, no model, no `gh`; it needs `--only`. */
+  checksOnly?: boolean;
   /** The preflight checks; injectable so tests start no `gh` and no Tirion. */
   preflight?: Preflight;
+  /** The git check the checks-only preflight runs; injectable so tests start no git. */
+  gitCheck?: GitCheck;
   /** Reads the work folder's free space in bytes; injectable so tests touch no filesystem. */
   diskFree?: DiskFree;
   /** Deletes the run's package caches under the work folder; injectable so tests touch no filesystem. */
@@ -71,6 +82,8 @@ type Night = {
   clock: () => Date;
   sleep: (ms: number) => Promise<void>;
   crew: RunCrew;
+  /** True when the whole night runs checks only: no repairs, no model, no `gh`. */
+  checksOnly: boolean;
   /** True when no repair may run for the rest of the night: Tirion is not set up. */
   repairsOff: boolean;
   /** True when the night stopped early, so follow-up rounds are skipped. */
@@ -93,6 +106,7 @@ export async function runNight(options: NightOptions): Promise<void> {
     clock: options.now ?? ((): Date => new Date()),
     sleep: options.sleep ?? sleepMs,
     crew: options.crew ?? runCrew,
+    checksOnly: options.checksOnly === true,
     repairsOff: false,
     stoppedEarly: false
   };
@@ -104,7 +118,7 @@ export async function runNight(options: NightOptions): Promise<void> {
     await preflight(night);
     await workQueue(night, [...queue], done);
     if (!night.stoppedEarly) await followUpRounds(night, queue);
-    writeMorningReport(options.runId, night.runsDir);
+    writeReport(night);
     night.log.event("finished", `finished: ${countLine(resultsOf(night))}`);
   } finally {
     withoutStopSignals();
@@ -120,6 +134,16 @@ export const runPreflight: Preflight = async (config) => ({
 const ghAuthenticated = async (): Promise<boolean> => {
   try {
     await runCommand({ command: "gh", args: ["auth", "status"], cwd: "." });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** The real git check: `git --version` runs. */
+const gitVersionOk: GitCheck = async (): Promise<boolean> => {
+  try {
+    await runCommand({ command: "git", args: ["--version"], cwd: "." });
     return true;
   } catch {
     return false;
@@ -146,11 +170,21 @@ const tirionReady = async (config: DoorknockConfig): Promise<boolean> => {
 
 /** Run the preflight and log what passed; a Tirion that is not set up means checks only. */
 const preflight = async (night: Night): Promise<void> => {
+  if (night.checksOnly) return checksPreflight(night);
   const check = night.options.preflight ?? runPreflight;
   const report = await check(night.options.config);
   night.log.event("preflight", `preflight: ${preflightLine(report)}`, report);
   if (report.tirion) return;
   turnRepairsOff(night, null);
+};
+
+/** The checks-only preflight: git runs, and nothing else is checked — no `gh`, no Tirion. */
+const checksPreflight = async (night: Night): Promise<void> => {
+  const git = await (night.options.gitCheck ?? gitVersionOk)();
+  night.log.event("preflight", `preflight: git ${git ? "ok" : "failed"}, checks only (no repairs, no model)`, {
+    git,
+    checksOnly: true
+  });
 };
 
 const preflightLine = (report: PreflightReport): string =>
@@ -170,7 +204,7 @@ const turnRepairsOff = (night: Night, repo: string | null): void => {
 const loadQueue = async (night: Night): Promise<Target[]> => {
   const file = join(night.runsDir, night.options.runId, "queue.json");
   if (existsSync(file)) return readQueue(file);
-  const queue = await listQueue(night);
+  const queue = night.checksOnly ? onlyQueue(night) : await listQueue(night);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(queue, null, 2)}\n`);
   return queue;
@@ -181,6 +215,21 @@ const readQueue = (file: string): Target[] => JSON.parse(readFileSync(file, "utf
 const listQueue = async (night: Night): Promise<Target[]> => {
   const list = night.options.list ?? listTargets;
   return filterQueue(await list(night.options.config), night.options.only, night.options.limit);
+};
+
+/** The checks-only queue: the --only names as this owner's repositories, with no `gh` listing. */
+const onlyQueue = (night: Night): Target[] => {
+  const owner = night.options.config.owner;
+  const queue = (night.options.only ?? [])
+    .map((name) => onlyTarget(owner, name))
+    .filter((target): target is Target => target !== null);
+  return night.options.limit === undefined ? queue : queue.slice(0, night.options.limit);
+};
+
+/** One --only name as a target of the configured owner: a bare name, or the same owner's "owner/name". */
+const onlyTarget = (owner: string, name: string): Target | null => {
+  const repo = name.includes("/") ? name : `${owner}/${name}`;
+  return repo.startsWith(`${owner}/`) ? { repo, pushedAt: "", pullRequestAllowed: false } : null;
 };
 
 /** `--only` keeps the named repositories; `--limit` takes the first N. */
@@ -197,7 +246,8 @@ const logStart = (night: Night, queue: Target[], done: Set<string>): void => {
   if (events.length === 0) {
     night.log.event("start", "night shift starting", {
       runId: night.options.runId,
-      pullRequests: night.options.noPullRequests !== true
+      pullRequests: night.options.noPullRequests !== true,
+      ...(night.checksOnly ? { checksOnly: true } : {})
     });
     return;
   }
@@ -340,6 +390,7 @@ const runOne = async (
   checkOnly: boolean,
   checkOnlyReason?: string
 ): Promise<CrewResult | null> => {
+  const reason = night.checksOnly ? CHECKS_ONLY_REASON : checkOnlyReason;
   const request: CrewRequest = {
     runId: night.options.runId,
     target,
@@ -347,13 +398,14 @@ const runOne = async (
     log: night.log,
     pass: resultCount(night, target.repo) + 1,
     sleep: night.sleep,
-    checkOnly,
-    ...(checkOnlyReason === undefined ? {} : { checkOnlyReason }),
-    noPullRequests: night.options.noPullRequests === true
+    checkOnly: night.checksOnly || checkOnly,
+    ...(reason === undefined ? {} : { checkOnlyReason: reason }),
+    noPullRequests: night.options.noPullRequests === true,
+    ...(night.checksOnly ? { clone: cloneAnonymously, rulesOnly: true } : {})
   };
   try {
     const result = await withHeartbeat(night, target, (): Promise<CrewResult> => night.crew(request));
-    writeMorningReport(night.options.runId, night.runsDir);
+    writeReport(night);
     return result;
   } catch (error) {
     return crewFailed(night, target.repo, errorText(error));
@@ -367,9 +419,22 @@ const runOne = async (
 const crewFailed = (night: Night, repo: string, reason: string): CrewResult => {
   night.log.event("error", `${repo}: ${reason}`, { repo });
   const result = uncheckedResult(repo, reason);
-  night.log.event("result", `${repo} ${result.status}`, result);
-  writeMorningReport(night.options.runId, night.runsDir);
+  night.log.event("result", resultLine(result), result);
+  writeReport(night);
   return result;
+};
+
+/** The morning report; a checks-only night adds its note under the count line. */
+const writeReport = (night: Night): void => {
+  writeMorningReport(night.options.runId, night.runsDir);
+  if (night.checksOnly) addChecksOnlyNote(night);
+};
+
+/** The checks-only note, set under the report's first line: the count line. */
+const addChecksOnlyNote = (night: Night): void => {
+  const file = join(night.runsDir, night.options.runId, "morning-report.md");
+  const lines = readFileSync(file, "utf8").split("\n");
+  writeFileSync(file, [lines[0] ?? "", "", CHECKS_ONLY_NOTE, ...lines.slice(1)].join("\n"));
 };
 
 /** A heartbeat line every ten minutes while the crew works. */
@@ -413,7 +478,7 @@ const runRound = async (night: Night, queue: Target[]): Promise<void> => {
     await runOne(night, target, true);
   }
   await readPullRequests(night);
-  writeMorningReport(night.options.runId, night.runsDir);
+  writeReport(night);
 };
 
 const roundCount = (night: Night): number =>
@@ -510,7 +575,14 @@ const sleepMs = (ms: number): Promise<void> => new Promise((resolve) => { setTim
 const errorText = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 /** The command-line arguments. */
-export type NightArgs = { runId: string; minHours?: number; only?: string[]; limit?: number; noPullRequests?: boolean };
+export type NightArgs = {
+  runId: string;
+  minHours?: number;
+  only?: string[];
+  limit?: number;
+  noPullRequests?: boolean;
+  checksOnly?: boolean;
+};
 
 const FLAGS = ["--run", "--min-hours", "--only", "--limit"];
 
@@ -522,11 +594,17 @@ export const parseArgs = (argv: string[]): NightArgs | null => {
       at += 1;
       continue;
     }
+    if (argv[at] === "--checks-only") {
+      args.checksOnly = true;
+      at += 1;
+      continue;
+    }
     const value = argv[at + 1];
     if (value === undefined || !FLAGS.includes(argv[at]) || !setArg(args, argv[at], value)) return null;
     at += 2;
   }
-  return args.runId === "" ? null : args;
+  if (args.runId === "") return null;
+  return args.checksOnly === true && args.only === undefined ? null : args;
 };
 
 const setArg = (args: NightArgs, flag: string, value: string): boolean => {
@@ -559,12 +637,15 @@ const setLimit = (args: NightArgs, value: string): boolean => {
   return true;
 };
 
+const USAGE =
+  "usage: node src/night.ts --run <runId> [--min-hours 6] [--only a,b,c] [--limit N] [--no-pull-requests] [--checks-only --only a,b,c]";
+
 const main = async (): Promise<void> => {
-  const args = parseArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  const args = parseArgs(argv);
   if (args === null) {
-    console.error(
-      "usage: node src/night.ts --run <runId> [--min-hours 6] [--only a,b,c] [--limit N] [--no-pull-requests]"
-    );
+    console.error(USAGE);
+    if (argv.includes("--checks-only") && !argv.includes("--only")) console.error("checks-only needs --only");
     process.exitCode = 1;
     return;
   }

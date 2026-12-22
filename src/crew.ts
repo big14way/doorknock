@@ -3,11 +3,11 @@ import { join } from "node:path";
 import { createOmega, defineWorkflow, inputStep, outputStep, tool, toolStep } from "@future-agi/omega-core";
 import type { AgentWorkflowRunOutput } from "@future-agi/omega-core";
 import type { DoorknockConfig } from "./config.ts";
-import { diagnose, type Ask, type Diagnosis, type DiagnosisKind } from "./diagnose.ts";
+import { diagnose, ruleDiagnosis, type Ask, type Diagnosis, type DiagnosisKind } from "./diagnose.ts";
 import type { GateResult } from "./gate.ts";
 import { openRunLog, type RunLog } from "./log.ts";
 import { repairRepo, type RepairOutcome, type RepairRequest, type RepairResult, type TirionUsage } from "./repair.ts";
-import { checkRepo, DISK_FULL_REASON, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
+import { checkRepo, DISK_FULL_REASON, repoName, type CheckRepoRequest, type Clone, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
 import { openState, toolJournal } from "./state.ts";
 import type { Target } from "./targets.ts";
 
@@ -78,6 +78,10 @@ export type CrewRequest = {
   checkOnlyReason?: string;
   /** Every repair ends as a saved patch, whatever the config or target says. */
   noPullRequests?: boolean;
+  /** The clone the Scout uses instead of `gh repo clone`: plain git over https, as a checks-only night needs. */
+  clone?: Clone;
+  /** Diagnose with the fixed rules only, no Omega agent: as a checks-only night needs. */
+  rulesOnly?: boolean;
 };
 
 /** What every step of the crew works with. */
@@ -95,6 +99,10 @@ type CrewDeps = {
   /** Why no repair runs, when the crew only checks. */
   checkOnlyReason: string | null;
   noPullRequests: boolean;
+  /** The clone the Scout uses, when the night brings its own. */
+  clone?: Clone;
+  /** The fixed rules answer the diagnosis alone: no Omega agent. */
+  rulesOnly: boolean;
 };
 
 /**
@@ -184,7 +192,9 @@ const crewDeps = (request: CrewRequest, log: RunLog): CrewDeps => ({
   sleep: request.sleep ?? sleepMs,
   checkOnly: request.checkOnly === true,
   checkOnlyReason: request.checkOnlyReason ?? null,
-  noPullRequests: request.noPullRequests === true
+  noPullRequests: request.noPullRequests === true,
+  clone: request.clone,
+  rulesOnly: request.rulesOnly === true
 });
 
 const threadOf = (request: CrewRequest): string => {
@@ -225,7 +235,13 @@ const checkOnce = (
   deps: CrewDeps,
   input: { repo: string; runId: string; workDir: string }
 ): Promise<RepoCheck> =>
-  deps.check({ repo: input.repo, runId: input.runId, workDir: input.workDir, log: deps.log });
+  deps.check({
+    repo: input.repo,
+    runId: input.runId,
+    workDir: input.workDir,
+    log: deps.log,
+    ...(deps.clone === undefined ? {} : { clone: deps.clone })
+  });
 
 /** Diagnoser: names the break, or null when the repository is not broken. */
 const diagnoseStep = async (
@@ -234,6 +250,7 @@ const diagnoseStep = async (
 ): Promise<Diagnosis | null> => {
   const failing = failingStep(input.scout.check);
   if (failing === null) return null;
+  if (deps.rulesOnly) return rulesOnlyDiagnosis(failing);
   const facts = projectFacts(input.scout.check.projectDir);
   return diagnose({
     repo: input.repo,
@@ -245,6 +262,18 @@ const diagnoseStep = async (
     dependencies: facts.dependencies,
     model: deps.config.model
   }, deps.ask);
+};
+
+/** A checks-only diagnosis: the fixed rules answer, or "not diagnosed" when none applies. */
+const rulesOnlyDiagnosis = (failing: StepReport): Diagnosis =>
+  ruleDiagnosis({ head: failing.head, tail: failing.tail }) ?? NOT_DIAGNOSED;
+
+/** What a checks-only night records when no fixed rule names the break. */
+const NOT_DIAGNOSED: Diagnosis = {
+  cause: "not diagnosed (checks only)",
+  kind: "checker",
+  repairable: false,
+  brief: ""
 };
 
 /** The step that broke the check: the last one that did not pass, null when nothing is broken. */
@@ -308,9 +337,23 @@ type CrewReportInput = {
 
 const reportStep = async (deps: CrewDeps, input: CrewReportInput): Promise<CrewResult> => {
   const result = crewResult(input, deps.checkOnlyReason);
-  deps.log.event("result", `${result.repo} ${result.status}`, result);
+  deps.log.event("result", resultLine(result), result);
   return result;
 };
+
+/** One result line: what happened to the repository — and, when it broke, to its repair. */
+export const resultLine = (result: CrewResult): string =>
+  result.status === "broken" ? `${result.repo} broken, ${fateOf(result)}` : `${result.repo} ${result.status}`;
+
+/** What became of a broken repository's repair: kept, refused by SonarQube, or not repaired. */
+const fateOf = (result: CrewResult): string => {
+  if (isKeptRepair(result)) return "repaired";
+  return result.outcome === "refused" ? "repair refused by SonarQube" : "not repaired";
+};
+
+/** A repair the night kept: a pull request, or a saved patch. */
+const isKeptRepair = (result: CrewResult): boolean =>
+  result.outcome === "pull-request" || result.outcome === "patch-only";
 
 const crewResult = (input: CrewReportInput, noRepairReason: string | null): CrewResult => ({
   repo: input.repo,

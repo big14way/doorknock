@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { DoorknockConfig } from "../src/config.ts";
-import type { CrewRequest, CrewResult } from "../src/crew.ts";
+import { resultLine, type CrewRequest, type CrewResult } from "../src/crew.ts";
+import { cloneAnonymously } from "../src/github.ts";
 import { parseArgs, runNight, type ListTargets, type NightOptions, type PrState, type RunCrew } from "../src/night.ts";
 import { readEvents } from "../src/report.ts";
 import type { Target } from "../src/targets.ts";
@@ -59,7 +60,7 @@ const fakeCrew = (
     const answers = script[repo] ?? [];
     const answer = answers[Math.min(at, answers.length - 1)] ?? result(repo);
     if (answer === "error") throw new Error("the crew workflow failed");
-    request.log?.event("result", `${repo} ${answer.status}`, answer);
+    request.log?.event("result", resultLine(answer), answer);
     return answer;
   };
   return { crew, calls, requests };
@@ -752,6 +753,72 @@ test("the Tirion budget stops repairs but not checks, and the reason reaches the
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a checks-only night needs only git: no listing, no account preflight, plain-git clones, rules-only crews", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({
+      "big14way/a": [result("big14way/a", {
+        status: "broken",
+        cause: "not diagnosed (checks only)",
+        kind: "checker",
+        outcome: "no-repair",
+        reason: "checks only"
+      })],
+      "big14way/b": [result("big14way/b")]
+    });
+
+    await runNight(nightOptions(dir, "night-checksonly", {
+      checksOnly: true,
+      only: ["a", "b"],
+      list: async (): Promise<Target[]> => { throw new Error("a checks-only night lists no targets with gh"); },
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      preflight: async (): Promise<{ gh: boolean; tirion: boolean }> => {
+        throw new Error("a checks-only night runs no account preflight");
+      },
+      gitCheck: async (): Promise<boolean> => true
+    }));
+
+    assert.deepEqual(crew.calls, ["big14way/a", "big14way/b"], "every named repository is checked");
+    assert.ok(crew.requests.every((request) => request.checkOnly === true), "no repair is attempted");
+    assert.ok(crew.requests.every((request) => request.checkOnlyReason === "checks only"), "the reason is recorded");
+    assert.ok(crew.requests.every((request) => request.rulesOnly === true), "the diagnosis uses the fixed rules only");
+    assert.ok(crew.requests.every((request) => request.clone === cloneAnonymously), "clones go through plain git over https");
+    const queue = JSON.parse(readFileSync(join(dir, "runs", "night-checksonly", "queue.json"), "utf8")) as Target[];
+    assert.deepEqual(queue.map((item) => item.repo), ["big14way/a", "big14way/b"], "the queue holds the owner's named repositories");
+    const events = readEvents(join(dir, "runs", "night-checksonly", "events.jsonl"));
+    assert.ok(
+      events.some((event) => event.kind === "preflight" && event.message === "preflight: git ok, checks only (no repairs, no model)"),
+      "the preflight checks only git"
+    );
+    const broken = events.find((event) => event.kind === "result" && (event.data as CrewResult).repo === "big14way/a");
+    assert.equal(broken?.message, "big14way/a broken, not repaired", "the result line says what happened");
+    const report = readFileSync(join(dir, "runs", "night-checksonly", "morning-report.md"), "utf8");
+    assert.equal(
+      report.split("\n")[2],
+      "Checks only: no repairs were attempted.",
+      "the note sits under the count line"
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("--checks-only needs --only, and with it the arguments parse", () => {
+  assert.deepEqual(parseArgs(["--run", "night-1", "--checks-only", "--only", "a,b"]), {
+    runId: "night-1",
+    only: ["a", "b"],
+    checksOnly: true
+  });
+  assert.equal(parseArgs(["--run", "night-1", "--checks-only"]), null);
+  assert.equal(parseArgs(["--run", "night-1", "--checks-only", "--limit", "2"]), null);
+  const child = spawnSync(process.execPath, ["src/night.ts", "--run", "night-1", "--checks-only"], { encoding: "utf8" });
+  assert.equal(child.status, 1, "the night refuses to start");
+  assert.match(child.stderr, /checks-only needs --only/, "the usage error names what is missing");
 });
 
 test("the work folder is created before the first disk check, so a fresh clone does not crash on it", async () => {

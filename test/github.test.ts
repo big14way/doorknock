@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import {
   changedFiles,
+  cloneAnonymously,
   cloneFresh,
   commitAndPush,
   openPullRequest,
@@ -50,6 +51,49 @@ test("cloneFresh removes an existing folder inside the work folder, then clones 
   } finally {
     delete process.env.NIGHTSHIFT_WORK;
     rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test("cloneAnonymously removes a stale folder inside the work folder, then clones with plain git over https", async () => {
+  const work = mkdtempSync(join(tmpdir(), "night-shift-work-"));
+  process.env.NIGHTSHIFT_WORK = work;
+  try {
+    const dir = join(work, "name");
+    mkdirSync(dir);
+    writeFileSync(join(dir, "stale.txt"), "old checkout");
+
+    const { run, seen } = fakeRunner(["cloned"]);
+    await cloneAnonymously({ repo: "owner/name", dir }, run);
+
+    assert.equal(existsSync(join(dir, "stale.txt")), false, "the stale checkout was removed");
+    assert.deepEqual(seen, [
+      { command: "git", args: ["clone", "--depth", "1", "https://github.com/owner/name.git", dir], cwd: "." }
+    ]);
+  } finally {
+    delete process.env.NIGHTSHIFT_WORK;
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test("cloneAnonymously refuses a path outside the work folder, like cloneFresh", async () => {
+  const work = mkdtempSync(join(tmpdir(), "night-shift-work-"));
+  const outside = mkdtempSync(join(tmpdir(), "night-shift-outside-"));
+  process.env.NIGHTSHIFT_WORK = work;
+  try {
+    writeFileSync(join(outside, "keep.txt"), "not ours");
+
+    const { run, seen } = fakeRunner([]);
+    await assert.rejects(
+      cloneAnonymously({ repo: "owner/name", dir: outside }, run),
+      /outside the work folder/
+    );
+
+    assert.deepEqual(seen, [], "no command ran");
+    assert.equal(existsSync(join(outside, "keep.txt")), true, "nothing outside was removed");
+  } finally {
+    delete process.env.NIGHTSHIFT_WORK;
+    rmSync(work, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
   }
 });
 

@@ -6,11 +6,11 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import type { DoorknockConfig } from "../src/config.ts";
-import { runCrew, type Check, type CrewResult, type Fix } from "../src/crew.ts";
+import { resultLine, runCrew, type Check, type CrewResult, type Fix } from "../src/crew.ts";
 import type { Ask, Diagnosis } from "../src/diagnose.ts";
 import type { RunLog } from "../src/log.ts";
 import type { RepairResult } from "../src/repair.ts";
-import type { RepoCheck, StepReport } from "../src/scout.ts";
+import type { Clone, RepoCheck, StepReport } from "../src/scout.ts";
 import type { Target } from "../src/targets.ts";
 
 const PR_URL = "https://github.com/owner/name/pull/12";
@@ -58,6 +58,15 @@ const brokenCheck = (): RepoCheck => ({
   manager: "npm",
   status: "broken",
   steps: [report("install", true), report("test", false)]
+});
+
+/** A broken check whose failing step carries a mark the fixed rules know. */
+const ruleCheck = (): RepoCheck => ({
+  repo: TARGET.repo,
+  projectDir: null,
+  manager: "npm",
+  status: "broken",
+  steps: [report("install", true), { ...report("install", false), tail: "YN0028 the lockfile would be modified by this install" }]
 });
 
 const repaired = (): RepairResult => ({
@@ -189,7 +198,10 @@ test("a repository broken twice is diagnosed and repaired, and the result carrie
     assert.deepEqual(result.tirion, { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 });
     assert.equal(check.calls(), 2, "a failure is checked twice");
     assert.deepEqual(waits, [120_000], "the scout waits two minutes between the checks");
-    assert.ok(events.some((item) => item.kind === "result"), "the result event is written");
+    assert.ok(
+      events.some((item) => item.kind === "result" && item.message === "owner/name broken, repaired"),
+      "the result line says the repository was repaired"
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -321,6 +333,110 @@ test("a noPullRequests crew passes the mode on to the fixer", async () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a checks-only crew clones the way it is told and diagnoses with the fixed rules only", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const clones: (Clone | undefined)[] = [];
+    const check: Check = async (request) => {
+      clones.push(request.clone);
+      return ruleCheck();
+    };
+    const ask: Ask = async (): Promise<string> => { throw new Error("no Omega agent may be asked in a checks-only night"); };
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run in a checks-only night"); };
+    const clone: Clone = async (): Promise<void> => {};
+    const { log, events } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-rules",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check,
+      ask,
+      fix,
+      sleep,
+      clone,
+      checkOnly: true,
+      rulesOnly: true
+    }));
+
+    assert.equal(result.status, "broken");
+    assert.equal(
+      result.cause,
+      "yarn.lock is out of sync with package.json, so Yarn refuses to install because the lockfile would have been modified by this install, which is explicitly forbidden.",
+      "the fixed rule names the break"
+    );
+    assert.equal(result.outcome, "no-repair");
+    assert.deepEqual(result.tirion, { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 });
+    assert.ok(clones.length > 0 && clones.every((passed) => passed === clone), "the scout clones the way the night asked");
+    assert.ok(
+      events.some((item) => item.kind === "result" && item.message === "owner/name broken, not repaired"),
+      "the result line says what happened"
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a checks-only crew says not diagnosed when no fixed rule applies", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-crew-"));
+  try {
+    const ask: Ask = async (): Promise<string> => { throw new Error("no Omega agent may be asked in a checks-only night"); };
+    const fix: Fix = async (): Promise<RepairResult> => { throw new Error("the fixer must not run in a checks-only night"); };
+    const { log } = recordingLog();
+    const { sleep } = recordingSleep();
+
+    const result = await crewIn(join(dir, "omega-home"), async () => runCrew({
+      runId: "crew-notdiagnosed",
+      target: TARGET,
+      config: CONFIG,
+      stateDir: join(dir, "state"),
+      log,
+      check: scriptedCheck([brokenCheck(), brokenCheck()]).check,
+      ask,
+      fix,
+      sleep,
+      checkOnly: true,
+      rulesOnly: true
+    }));
+
+    assert.equal(result.status, "broken");
+    assert.equal(result.cause, "not diagnosed (checks only)");
+    assert.equal(result.kind, "checker");
+    assert.equal(result.outcome, "no-repair");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the result line says what became of a broken repository, and leaves the other statuses alone", () => {
+  const over = (fields: Partial<CrewResult>): CrewResult => ({
+    repo: TARGET.repo,
+    status: "broken",
+    cause: null,
+    kind: null,
+    outcome: "no-repair",
+    reason: null,
+    pullRequestUrl: null,
+    pullRequestNumber: null,
+    patchPath: null,
+    gate: null,
+    failedOnce: false,
+    seconds: 1,
+    tirion: { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 },
+    ...fields
+  });
+  assert.equal(resultLine(over({ outcome: "pull-request" })), "owner/name broken, repaired");
+  assert.equal(resultLine(over({ outcome: "patch-only" })), "owner/name broken, repaired");
+  assert.equal(resultLine(over({ outcome: "refused" })), "owner/name broken, repair refused by SonarQube");
+  assert.equal(resultLine(over({ outcome: "not-repaired" })), "owner/name broken, not repaired");
+  assert.equal(resultLine(over({ status: "works" })), "owner/name works");
+  assert.equal(resultLine(over({ status: "nothing-to-run" })), "owner/name nothing-to-run");
+  assert.equal(resultLine(over({ status: "tool-missing" })), "owner/name tool-missing");
 });
 
 test("a broken repository that gets no repair leaves no clone behind", async () => {
