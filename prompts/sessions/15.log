@@ -1,0 +1,55 @@
+tirion: session sess_2779caea57535946
+tool: grep · ^(export )?(async )?function|^function|^const .*=.*=>
+tool: grep · ^(export )?(async )?function|^function|^export (const|type|interface)
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: grep · Checks only
+tool: grep · Checks only
+tool: grep · CHECKS_ONLY_NOTE|morningReport|checksOnly
+tool: grep · CHECKS_ONLY_NOTE|morningReport|reportLine|notesLine
+tool: read_slice · src/night.ts
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: grep · tailOf|headOf|type StepReport|export type RepoCheck
+tool: grep · TAIL_LINES|HEAD_LINES|^export const
+tool: grep · checks only|checkOnly|checksOnly
+tool: read_slice · src/crew.ts
+tool: grep · checkOnlyReason
+tool: grep · const crewResult
+tool: read_slice · src/report.ts
+tool: read_slice · test/repair.test.ts
+tool: read_slice · test/repair.test.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/report.test.ts
+tool: shell · npm test 2>&1 | tail -40
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: shell · node --test test/repair.test.ts test/report.test.ts 2>&1 | grep -E "weaken|gate configured|gate passed|npm ci|no npm error code|checks-only|low-disk|new test file|tests [0-9]+|pass [0-9]+|fail [0-9]+"
+tool: shell · node --test test/repair.test.ts test/report.test.ts 2>&1 | grep -E "weaken|gate configured|gate passed|npm ci|no npm error code|checks-only|low-disk|new test file|tests [0-9]+|pass [0-9]+|fail [0-9]+" · failed: exit 0 is `grep`'s status, not the run's: `node` reported failure in the captured output, and a pipeline keeps only its last stage's status
+tool: shell · grep -A8 '"scripts"' package.json
+tool: shell · node --test test/repair.test.ts test/report.test.ts > /tmp/doorknock-test.out 2>&1; echo "exit=$?"; tail -8 /tmp/doorknock-test.out
+tool: diff_context
+tool: shell · git add src/repair.ts src/report.ts test/repair.test.ts test/report.test.ts && git commit -m "Open no pull request without a passed gate, refuse repairs that weaken tests and fold repeated disk lines" && git status --short
+All four parts are done, verified and committed.
+
+**Part A** — `decideAfterGate` now returns patch-only with reason "SonarQube is not configured, so no pull request was opened" for a "not-configured" gate, so only a "passed" gate can push and open a pull request. The old test now expects the patch-only result with no push, plus a new test that a passed gate still opens the pull request.
+
+**Part B** — a new `weakenedTests` check next to the settings check parses the branch's `git diff` with plain string operations (`startsWith`/`includes`/`indexOf`, no backtracking regex) and flags: deleted test files (path segment `test`/`tests`/`__tests__` or name containing `.test.`/`.spec.`), added `package.json` lines with `--passWithNoTests` or `|| true`, and added lines with `.skip(`, `xit(`, `xdescribe(` or `.todo(` in test files. Rejections read "the change weakened the tests (<first three findings>)", the next brief says "… Undo that and make the tests pass for real, or stop if they cannot.", the same check refuses the round after a SonarQube refusal, and the prompt gains "Do not delete, skip or bypass tests (no --passWithNoTests, no `|| true`)." Tests cover all three kinds, an allowed new test file, and the follow-up-round refusal.
+
+**Part C** — more than three "disk" events fold into one line ("- 22:30:00 to 00:40:00 — low disk 5 times: cleared this run's package caches each time") at the first event's place; three or fewer stay as-is, all other lines unchanged and in order. One assumption here: the report detects a checks-only line by the result's recorded reason "checks only" (what every broken repo of a checks-only night carries), because the note itself is inserted by `src/night.ts` after the report is rendered, and that file was outside the permitted set — so every stopped line of a checks-only report ends "— checks only: no repair was attempted". Tests cover both.
+
+**Part D** — `lastLines` now starts the excerpt at a line beginning "npm error code" / "npm ERR! code" and cuts the usage help (from "npm error Usage" up to, but not including, "npm error A complete log"), capped at the same line count as before; with no such line it stays the last lines. The "## What broke" block now uses it (60 lines, scout's tail cap), and `tirionEventData` gets it automatically. Tests: an out-of-sync `npm ci` keeps "Invalid: lock file's…" and loses the help; a non-npm output is unchanged.
+
+Checks: `npm test` — tests 206, pass 206, fail 0; `npm run typecheck` clean. Nothing under `runs/` or `prompts/` was touched, no secrets, nothing installed.
+
+Commit: `524bd47`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 6m 38s · 38 tool calls · 8 files · accounts/fireworks/models/glm-5p3 · 2,129,112 input and 46,124 output tokens · $0.88 · session sess_2779caea57535946

@@ -3,7 +3,7 @@
 Doorknock is a night shift for the repositories you or your team own: every night an Omega crew clones each one fresh and runs install, build and test (38 of the 118 it was first pointed at no longer worked); Tirion writes each repair, and a pull request opens only after the repair passes in a second fresh clone and through SonarQube. A morning report says what happened, including what went wrong.
 
 - Two unattended nights over all 118 repositories, every line timestamped: [`runs/night-2026-12-22`](runs/night-2026-12-22/night-shift.log) (7 h 12 min, patches only) and [`runs/night-2026-12-22-b`](runs/night-2026-12-22-b/night-shift.log) (6 h 4 min, pull requests on), with their morning reports ([first](runs/night-2026-12-22/morning-report.md), [second](runs/night-2026-12-22-b/morning-report.md)).
-- A pull request Doorknock opened by itself: https://github.com/big14way/raise3personal/pull/1 (read "Not done / limits" before trusting it).
+- A pull request Doorknock opened by itself: https://github.com/big14way/flareshield/pull/1 (three lines of a lock file, after a second fresh clone and SonarQube passed). The first one it ever opened, https://github.com/big14way/raise3personal/pull/1, should not be merged; "Not done / limits" says why.
 - Pull the plug: [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log), killed twice with `kill -9`, once in the middle of a repair. You can do it yourself in ten minutes with no keys: see "Pull the plug yourself".
 - SonarQube Cloud, this repository: https://sonarcloud.io/project/overview?id=big14way_doorknock (quality gate passed, 0 open issues).
 - Demo video: TODO
@@ -15,8 +15,9 @@ I have 118 public repositories. Most were hackathon builds that worked on the da
 ## What is different
 
 - **It runs the code, it does not read about it.** Each repository is cloned into an empty folder and goes through install, build and test with its own package manager. Each run keeps its own package caches, so nothing already on the machine can make a broken repository pass. A failure counts only if it happens twice, two minutes apart.
-- **Tirion writes every repair, and a repair is not done until three things agree**: the failing command passes, a second fresh clone of the repaired branch passes every step, and SonarQube's quality gate passes on the change. Repairs that commit build output or loosen package manager settings are thrown away. If the gate refuses, the findings go back to Tirion once; if it still refuses, nothing is pushed.
-- **Most repairs are thrown away, and the report says so.** Of 12 repairs Tirion attempted over two nights, 3 survived the checks. The morning report lists the rejected ones, what went wrong during the night, and what the night cost in tokens and dollars per repair.
+- **Tirion writes every repair, and a repair is not done until three things agree**: the failing command passes, a second fresh clone of the repaired branch passes every step, and SonarQube's quality gate passes on the change. Repairs that commit build output, loosen package manager settings or weaken the tests are thrown away. If the gate refuses, the findings go back to Tirion once; if it still refuses, nothing is pushed.
+- **It is not a dependency bot or a CI fixer.** Dependabot and Renovate propose version bumps, and CI-fix agents react to a pipeline that just went red. Doorknock is for the repositories that have no pipeline running and nobody looking: it finds out by itself that they stopped working, and proves a repair on a clean copy before anyone is asked to read it.
+- **Most repairs are thrown away, and the report says so.** Of 15 repairs Tirion attempted over two nights and one short run, 4 survived the checks, and only the last of those is one I would merge. The morning report lists the rejected ones, what went wrong during the night, and what the night cost in tokens and dollars per repair.
 
 ## How a night goes
 
@@ -34,7 +35,7 @@ queue (every public repo of the owner)
 
 - **Omega** runs the crew. Every step is a checkpoint with a durable tool journal under `.state/`, so a killed night resumes the same thread and finished steps are not run again. The watchdog (`npm run watch`) restarts the night process when it dies; the log then shows `watchdog` and `restart: picking up at <repo>` lines.
 - **Tirion** makes every code change. Doorknock never edits a target repository itself; it writes the brief, starts `tirion --prompt … --max-model-requests 25`, and reads back the commit and the token bill.
-- **SonarQube Cloud** is the gate. For a repaired repository Doorknock creates the project if needed, scans the base commit once, scans the repair as a pull-request analysis and reads `api/qualitygates/project_status`. No pull request is opened without a passed gate.
+- **SonarQube Cloud** is the gate. For a repaired repository Doorknock creates the project if needed, scans the base commit once, scans the repair as a pull-request analysis and reads `api/qualitygates/project_status`. No pull request is opened without a passed gate: when SonarQube is not configured or cannot be reached, the repair stays a patch file.
 - Causes are sorted into kinds: code, dependency, lockfile, environment, secret-needed, network, checker. Only kinds a code change can fix go to Tirion; a missing API key, for example, is reported and left alone.
 - Pull requests are opened only on repositories last pushed before a date set in `doorknock.config.json` (2026-09-01), so repositories in active use are checked but never touched. Doorknock never merges.
 - A nightly token budget stops repairs, not checks, when it is used up.
@@ -46,7 +47,7 @@ No keys or accounts needed, only Node 22.18 or newer and git:
 ```sh
 git clone https://github.com/big14way/doorknock && cd doorknock
 npm ci
-npm test          # 195 tests, about 7 seconds, no network
+npm test          # 206 tests, about 7 seconds, no network
 npm run typecheck
 npm run check -- big14way/flareshield
 ```
@@ -81,7 +82,7 @@ To run a full night yourself you also need the GitHub CLI signed in, Tirion inst
 
 ```sh
 # in doorknock.config.json set "owner" to your GitHub login and "sonarOrganization" to yours (or remove it)
-export SONAR_TOKEN=…   # optional: without it the gate reports "not configured"
+export SONAR_TOKEN=…   # optional: without it there is no gate, so repairs stay patches and no pull request opens
 npm run watch -- --run my-first-night --limit 5 --no-pull-requests
 ```
 
@@ -95,27 +96,32 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 |---|---|---|
 | Fresh-clone check of all 118 public repositories, twice | The author's Mac, against github.com/big14way | `runs/night-2026-12-22/night-shift.log`: first pass 51 work, 38 broken, 29 have nothing to run. `runs/night-2026-12-22-b`: 49 work, 38 broken, 29 nothing to run, 2 could not be cloned |
 | More than 6 hours unattended | Same Mac, nobody at the keyboard | First night: `start` 04:10:30Z, `finished` 11:22:50Z. Second night: `start` 12:52:59Z, `finished` 18:57:22Z. Neither log has a `watchdog` or `restart` line |
-| Tirion repairs a broken repository and the repair is verified from a second clone | Same | First night: `repos/reactpractice2/fix.patch` (two lines of `package.json`) and `repos/reactpractice/fix.patch`; 5 repairs attempted, 2 kept. Second night: 7 attempted, 1 kept |
+| Tirion repairs a broken repository and the repair is verified from a second clone | Same | First night: `repos/reactpractice2/fix.patch` (two lines of `package.json`) and `repos/reactpractice/fix.patch`; 5 repairs attempted, 2 kept. Second night: 7 attempted, 1 kept. Repair run: 3 attempted, 1 kept (`repos/flareshield/fix.patch`) |
 | SonarQube gate on a repair | SonarQube Cloud | `gate passed` lines in the logs. SonarQube's own verdicts: [reactpractice2](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_reactpractice2&pullRequest=night-2026-12-22), [reactpractice](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_reactpractice&pullRequest=night-2026-12-22), [raise3personal](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_raise3personal&pullRequest=night-2026-12-22-b) |
 | The gate refuses a bad change | SonarQube Cloud, checked by hand | [`runs/gate-check-2026-12-22`](runs/gate-check-2026-12-22/README.md): three planted bugs, status `failed`, five issues. [SonarQube's verdict](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_raise3personal&pullRequest=gate-check-bad-1) |
-| A pull request opened by Doorknock after both checks | GitHub | https://github.com/big14way/raise3personal/pull/1, lines `gate passed`, `pushed`, `pull-request` in the second night's log |
+| A pull request opened by Doorknock after both checks | GitHub | https://github.com/big14way/flareshield/pull/1 from [`runs/repairs-2026-12-22`](runs/repairs-2026-12-22/night-shift.log) (a 29-minute run on three repositories the second night had no budget left for): lines `verification passed`, `gate passed`, `pushed`, `pull-request`. [SonarQube's verdict](https://sonarcloud.io/api/qualitygates/project_status?projectKey=big14way_flareshield&pullRequest=repairs-2026-12-22). The earlier one: https://github.com/big14way/raise3personal/pull/1 in the second night's log |
+| Repairs that fail the fresh-clone check are thrown away | Same Mac | Same run: `Localoracle` (lock file fixed, build then failed in the second clone) and `AB` (tests still failed, twice) end `broken, not repaired`; their `verify-*.log` files are in the run folder |
 | Restart after `kill -9` without repeating finished work | Same Mac | [`runs/plug-2026-12-22-b`](runs/plug-2026-12-22-b/night-shift.log) with the kills in [`operator.log`](runs/plug-2026-12-22-b/operator.log): killed 25 seconds into Tirion's repair, the watchdog restarts the night and it goes straight back to the repair (no second install or build check, no second diagnosis); killed again between repositories, it picks up at the next one (`1 of 3 done`) |
 | The same restart with no keys, no GitHub login and no Tirion | Same Mac, environment emptied with `env -i` | [`runs/plug-2026-12-22-c`](runs/plug-2026-12-22-c/night-shift.log): a checks-only night over three repositories, killed during the first repository's check and again after its result; `restart: picking up at reactpractice2 (0 of 3 done)`, then `restart: picking up at nimstamp (1 of 3 done)`, and the night finishes |
 | Quality gate passing on this repository's main branch | SonarQube Cloud automatic analysis | https://sonarcloud.io/project/overview?id=big14way_doorknock, 0 open issues |
-| SonarQube issues found and fixed | This repository | The first analysis found 8 open issues; commit [`356543b`](https://github.com/big14way/doorknock/commit/356543b) (Tirion, task 07) fixed them. Later tasks carry the rule "keep cognitive complexity low" in their prompts |
+| SonarQube issues found and fixed | This repository | The first analysis found 8 open issues; commit [`356543b`](https://github.com/big14way/doorknock/commit/356543b) (Tirion, task 07) fixed seven of them and an earlier commit the eighth. Later tasks carry the rule "keep cognitive complexity low" in their prompts |
 
 **Not done / limits**
 
-- **The one pull request should not be merged as it stands.** Its real fix is small (the build no longer throws when an environment variable is missing), but Tirion also added a `.yarnrc.yml` that switches off two of Yarn's safety checks and rewrote the lock file for Yarn 4, and the repository's own Vercel preview then failed. The body also lists `rc/lib/pinta.ts` for `src/lib/pinta.ts`. Tirion tasks 12 and 13 stop all three from happening again: such a change is now refused, a Yarn 1 lock file is installed with Yarn 1, and the file list is read correctly.
+- **Of the four repairs that were kept, only the last is clean.** `flareshield` (repair run) is three lines of a lock file. `reactpractice2` (first night) adds the missing dependency but also adds `--passWithNoTests` to the test script, which makes a repository with no tests pass by flag. `reactpractice` (first night) carries build output next to its real fix. `raise3personal` is the next point. Each of these became a rule afterwards: build output (task 10), package manager settings (task 12), weakened tests (task 15). Those rules were added after the runs that showed the problem, so they are covered by tests, not yet by a night.
+- **The first pull request, on `raise3personal`, should not be merged as it stands.** Its real fix is small (the build no longer throws when an environment variable is missing), but Tirion also added a `.yarnrc.yml` that switches off two of Yarn's safety checks and rewrote the lock file for Yarn 4, and the repository's own Vercel preview then failed. The body also lists `rc/lib/pinta.ts` for `src/lib/pinta.ts`. Tirion tasks 12 and 13 stop all three from happening again: such a change is now refused, a Yarn 1 lock file is installed with Yarn 1, and the file list is read correctly.
 - **Two or three "broken" results in each night were the checker's fault**: repositories with a Yarn 1 lock file (`raise3personal`, `securedT`, `cicleusdc`) were installed with the machine's Yarn 4. Fixed in tasks 12 and 13, after the runs.
 - **On SonarQube Cloud's free plan the web page of a pull-request analysis made by the scanner says "Not analyzed"**, although the verdict and the measures are in the public API. So the links above go to the API, and newer runs print both links. Run records under `runs/` are excluded from this repository's own analysis (they are logs, and the three issues SonarQube found in them were in my test scripts).
+- `flareshield`'s own Vercel deployment fails on the pull request. It was already failing on its main branch in December 2025, so the repair did not cause it, and Doorknock does not look at it. That pull request's "What broke" block also shows npm's usage help where the telling line should be (fixed in task 15, after it was opened).
+- The first night's Diagnoser misread npm's usage help as "npm ci invoked with invalid options" for `flareshield` and `Localoracle`; the real cause was a lock file out of sync. A fixed rule catches that case since task 10, and the later runs name it correctly.
+- Until task 15 a repair made with no SonarQube token configured could still open a pull request. No run did this (every run had the token), a stranger's review found it in the code, and it now stays a patch.
 - Checks run on the author's Mac with a minimal environment and private caches, not in a container. A repository that needs a different operating system or Node version can be called broken when it is not.
 - JavaScript and TypeScript projects (npm, pnpm, Yarn, Bun) get a full check. Other stacks are checked only when a `package.json` script drives them.
-- Repairs are not deterministic: Tirion fixed `reactpractice2` in the first night and in a plug test, and failed on the same repository in the second night.
+- Repairs are not deterministic: Tirion fixed `reactpractice2` in the first night and in a plug test, and failed on the same repository in the second night. About one attempt in four ends in a kept repair.
 - Both nights ran out of their repair budget early (4 and 6 million input tokens), so most broken repositories were diagnosed but not attempted. The disk on this Mac is nearly full, and the second night had to clear its package cache 24 times.
 - The first attempt at a long run ([`runs/census-2026-12-21`](runs/census-2026-12-21/morning-report.md)) stopped after 44 of 118 repositories because the disk filled. The first night's last re-check round hit a full disk and then a network drop, so its final count line reads "18 stopped working, 20 could not be checked" where its first pass had found 38 broken, and its `reactpractice` patch contains build output next to the real fix. The first pull-the-plug test ([`runs/plug-2026-12-22`](runs/plug-2026-12-22/night-shift.log)) got only one of its two kills in and was stopped by hand. All logs are kept as they happened; the fixes are Tirion tasks 09 to 11.
 - The gate's "send the findings back to Tirion" round has not happened in a real night yet, because no verified repair has been refused by SonarQube. It is covered by tests and by the hand check above.
-- In a checks-only night the report line for a broken repository reads "not diagnosed (checks only) — the diagnosis said it was not repairable overnight"; the second half is left over from the full night's wording.
+- In the recorded checks-only night the report line for a broken repository ends "the diagnosis said it was not repairable overnight", and the second night's report lists 24 separate low-disk lines. Both are fixed in task 15 ("checks only: no repair was attempted", and one folded line); the recorded reports are left as they were written.
 - Coverage is not measured by SonarQube here (automatic analysis does not take coverage reports).
 - A repair that needs a secret, a paid service or a product decision is reported, not attempted.
 
@@ -123,7 +129,7 @@ To read a real night: `runs/night-2026-12-22-b/night-shift.log` (the timeline), 
 
 | Requirement | Where |
 |---|---|
-| Built with Tirion | Every file under `src/` and `test/` was written by Tirion from the task texts in [`prompts/`](prompts/), one commit per task (fourteen); Tirion also writes every repair at run time |
+| Built with Tirion | Every file under `src/` and `test/` was written by Tirion from the task texts in [`prompts/`](prompts/), one commit per task (fifteen), with Tirion's own output for each session in [`prompts/sessions/`](prompts/sessions/) (tool calls, test results, token bill); Tirion also writes every repair at run time |
 | Agents run on Omega | `src/crew.ts` (workflow, checkpoints, tool journal), `src/diagnose.ts` (the Diagnoser agent) |
 | SonarQube Cloud quality gate passing on main | https://sonarcloud.io/project/overview?id=big14way_doorknock |
 | At least 6 hours unattended, timestamped log in `runs/` | [`runs/night-2026-12-22`](runs/night-2026-12-22/night-shift.log): 7 h 12 min. [`runs/night-2026-12-22-b`](runs/night-2026-12-22-b/night-shift.log): 6 h 4 min |
