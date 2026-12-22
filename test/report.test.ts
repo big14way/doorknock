@@ -255,6 +255,37 @@ test("a run that stopped and later finished opens with the plain count line", ()
   assert.ok(report.startsWith("3 repositories knocked on: 2 still work"));
 });
 
+test("a repository counts by its latest result that is not could not be checked", () => {
+  const worn = result("owner/worn", {
+    status: "broken",
+    cause: "the tests fail on the newest Node",
+    kind: "code",
+    outcome: "not-repaired",
+    reason: "no attempt produced a verified repair"
+  });
+  const unchecked = result("owner/worn", { status: "tool-missing", reason: "the crew workflow failed" });
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/worn broken", worn),
+    event("2026-01-02T02:00:00.000Z", "error", "owner/worn: the crew workflow failed"),
+    event("2026-01-02T02:01:00.000Z", "result", "owner/worn tool-missing", unchecked),
+    event("2026-01-02T03:00:00.000Z", "result", "owner/lost tool-missing",
+      result("owner/lost", { status: "tool-missing", reason: "this machine's disk was full" }))
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.startsWith(
+    "2 repositories knocked on: 0 still work, 1 stopped working, 0 have nothing to run, "
+      + "1 could not be checked, 0 repaired, 0 refused by SonarQube."
+  ), "only a repository with no other result counts as could not be checked");
+  assert.ok(
+    report.includes("- owner/worn: the tests fail on the newest Node — the repair did not finish (no attempt produced a verified repair)"),
+    "the earlier broken result is the one that counts"
+  );
+  assert.ok(report.includes("- 02:00:00 — owner/worn: the crew workflow failed"),
+    "the failed re-check still appears under Went wrong tonight");
+});
+
 test("The bill counts the runs, tokens, cost and cost per repair, from the results", () => {
   const report = morningReport(NIGHT);
 

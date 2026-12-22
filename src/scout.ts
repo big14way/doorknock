@@ -32,6 +32,8 @@ export type StepReport = {
   exitCode: number;
   seconds: number;
   timedOut: boolean;
+  /** The first 20 lines of the output, where npm prints the line that says why it refused. */
+  head: string;
   tail: string;
 };
 
@@ -60,6 +62,7 @@ export type CheckRepoRequest = {
 };
 
 const TAIL_LINES = 60;
+const HEAD_LINES = 20;
 const PASS_THROUGH_KEYS = ["PATH", "HOME", "LANG", "TMPDIR"];
 const DISK_FULL_MARKS = ["ENOSPC", "no space left on device"];
 
@@ -144,7 +147,7 @@ const checkProject = async (ctx: CheckContext): Promise<RepoCheck> => {
 };
 
 /** True when a step's output says the machine's disk was full: that says nothing about the repository. */
-const isDiskFull = (output: string): boolean =>
+export const isDiskFull = (output: string): boolean =>
   DISK_FULL_MARKS.some((mark) => output.includes(mark));
 
 const runStepOnce = async (
@@ -164,6 +167,7 @@ const runStepOnce = async (
       exitCode: outcome.exitCode,
       seconds: (Date.now() - startedAt) / 1000,
       timedOut: outcome.timedOut,
+      head: headOf(outcome.output),
       tail: tailOf(outcome.output)
     }
   };
@@ -212,6 +216,10 @@ export const safeEnv = (): Record<string, string> => {
   }
   return env;
 };
+
+/** The first 20 lines of a step's combined output, next to the tail. */
+export const headOf = (output: string): string =>
+  output.split(/\r?\n/).slice(0, HEAD_LINES).join("\n");
 
 /** The last 60 lines of a step's combined output. */
 export const tailOf = (output: string): string =>

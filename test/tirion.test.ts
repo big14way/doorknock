@@ -182,6 +182,33 @@ test("a configured provider profile reaches the child as TIRION_BUILD_PROVIDER_P
   assert.equal(env?.PATH, process.env.PATH, "the rest of the environment is inherited");
 });
 
+test("the SonarQube and GitHub tokens never reach the Tirion child", async () => {
+  process.env.SONAR_TOKEN = "not-for-the-child";
+  process.env.GH_TOKEN = "not-for-the-child-either";
+  process.env.GITHUB_TOKEN = "nor-this-one";
+  try {
+    await runTirion({
+      cwd: "/tmp/checkout",
+      prompt: "p",
+      model: "glm",
+      timeoutMs: 1_000,
+      providerProfile: "fireworks",
+      workDir: "/tmp/doorknock-night-work",
+      exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+    });
+    const env = seen.at(-1)?.env;
+    assert.ok(env, "the environment is passed on explicitly");
+    for (const key of ["SONAR_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"]) {
+      assert.equal(key in env, false, `${key} is left out`);
+    }
+    assert.equal(env.PATH, process.env.PATH, "the rest of the environment is inherited");
+  } finally {
+    delete process.env.SONAR_TOKEN;
+    delete process.env.GH_TOKEN;
+    delete process.env.GITHUB_TOKEN;
+  }
+});
+
 test("a workDir points every package cache at the work folder, over the inherited environment", async () => {
   const work = "/tmp/doorknock-night-work";
   await runTirion({
@@ -200,15 +227,23 @@ test("a workDir points every package cache at the work folder, over the inherite
   assert.equal(env.PATH, process.env.PATH, "the rest of the environment is inherited");
 });
 
-test("without a provider profile the environment is inherited unchanged", async () => {
-  await runTirion({
-    cwd: "/tmp/checkout",
-    prompt: "p",
-    model: "glm",
-    timeoutMs: 1_000,
-    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
-  });
-  assert.equal(seen.at(-1)?.env, undefined);
+test("without a provider profile the environment is inherited, still without the tokens", async () => {
+  process.env.SONAR_TOKEN = "not-for-the-child";
+  try {
+    await runTirion({
+      cwd: "/tmp/checkout",
+      prompt: "p",
+      model: "glm",
+      timeoutMs: 1_000,
+      exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+    });
+    const env = seen.at(-1)?.env;
+    assert.ok(env, "the environment is always explicit");
+    assert.equal(env.PATH, process.env.PATH, "the rest of the environment is inherited");
+    assert.equal("SONAR_TOKEN" in env, false, "the token is left out");
+  } finally {
+    delete process.env.SONAR_TOKEN;
+  }
 });
 
 test("the summary line is the last tirion line, and usage falls back to null without one", async () => {

@@ -82,20 +82,24 @@ export const spawnTirion: TirionSpawner = ({ command, args, cwd, timeoutMs, env 
     child.once("exit", () => finish(child.exitCode, true));
   });
 
-/** The environment for a Tirion child: inherited, plus the provider profile and the work folder's caches. */
+/** This project's tokens: never handed to a Tirion child, whose commands run inside a target repository. */
+const SECRET_KEYS = ["SONAR_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"];
+
+/** The environment for a Tirion child: the inherited environment without this project's tokens, plus the provider profile and the work folder's caches. Always explicit, so the tokens are left out on every path. */
 const tirionEnv = (
   providerProfile: string | undefined,
   workDir: string | undefined
-): Record<string, string> | undefined => {
-  const extra = { ...cacheEnvOf(workDir), ...profileEnv(providerProfile) };
-  return Object.keys(extra).length === 0 ? undefined : { ...inheritedEnv(), ...extra };
-};
+): Record<string, string> => ({
+  ...inheritedEnv(),
+  ...cacheEnvOf(workDir),
+  ...profileEnv(providerProfile)
+});
 
-/** The inherited environment, without its undefined values, as one plain string record. */
+/** The inherited environment, without its undefined values and without this project's tokens, as one plain string record. */
 export const inheritedEnv = (): Record<string, string> => {
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(process.env)) {
-    if (value !== undefined) env[key] = value;
+    if (value !== undefined && !SECRET_KEYS.includes(key)) env[key] = value;
   }
   return env;
 };

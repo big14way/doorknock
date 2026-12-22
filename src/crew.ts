@@ -239,6 +239,7 @@ const diagnoseStep = async (
     repo: input.repo,
     command: failing.command,
     exitCode: failing.exitCode,
+    head: failing.head,
     tail: failing.tail,
     scripts: facts.scripts,
     dependencies: facts.dependencies,

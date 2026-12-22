@@ -38,8 +38,8 @@ const brokenCheck = (projectDir: string): RepoCheck => ({
   manager: "npm",
   status: "broken",
   steps: [
-    { name: "install", command: "npm", ok: true, exitCode: 0, seconds: 8.1, timedOut: false, tail: "added 20 packages" },
-    { name: "test", command: "npm", ok: false, exitCode: 1, seconds: 2.4, timedOut: false, tail: "AssertionError: expected 3 to equal 4" }
+    { name: "install", command: "npm", ok: true, exitCode: 0, seconds: 8.1, timedOut: false, head: "added 20 packages", tail: "added 20 packages" },
+    { name: "test", command: "npm", ok: false, exitCode: 1, seconds: 2.4, timedOut: false, head: "AssertionError: expected 3 to equal 4", tail: "AssertionError: expected 3 to equal 4" }
   ]
 });
 
@@ -59,8 +59,8 @@ const okVerification = (): Verification => ({
   ok: true,
   failedTail: "",
   steps: [
-    { name: "install", command: "npm", ok: true, exitCode: 0, seconds: 12.3, timedOut: false, tail: "added 20 packages" },
-    { name: "test", command: "npm", ok: true, exitCode: 0, seconds: 3.1, timedOut: false, tail: "3 passing" }
+    { name: "install", command: "npm", ok: true, exitCode: 0, seconds: 12.3, timedOut: false, head: "added 20 packages", tail: "added 20 packages" },
+    { name: "test", command: "npm", ok: true, exitCode: 0, seconds: 3.1, timedOut: false, head: "3 passing", tail: "3 passing" }
   ]
 });
 
@@ -138,14 +138,14 @@ const fakeLog = (): { log: RunLog; kinds: string[]; events: { kind: string; data
 };
 
 /** A git runner that answers by pattern, so the order of commands does not matter. */
-const fakeGit = (responses: [RegExp, string][]): { run: CommandRunner; seen: CommandRequest[] } => {
+const fakeGit = (responses: [RegExp, string | (() => string)][]): { run: CommandRunner; seen: CommandRequest[] } => {
   const seen: CommandRequest[] = [];
   const run: CommandRunner = async (request) => {
     seen.push(request);
     const line = `${request.command} ${request.args.join(" ")}`;
     const hit = responses.find(([pattern]) => pattern.test(line));
     if (hit === undefined) throw new Error(`unexpected command ${line}`);
-    return hit[1];
+    return typeof hit[1] === "function" ? hit[1]() : hit[1];
   };
   return { run, seen };
 };
@@ -157,6 +157,7 @@ const gitResponses = (work: string, id: string): [RegExp, string][] => [
   [new RegExp(`^git checkout -B doorknock/${id}$`), ""],
   [/^git status --porcelain$/, "M  src/a.ts"],
   [/^git add --all$/, ""],
+  [/^git diff --name-only --diff-filter=A abc123 HEAD$/, ""],
   [/^git commit -m /, "[doorknock-run 1a2b3c4]"],
   [new RegExp(`^git push -u origin doorknock/${id}$`), ""],
   [/^gh pr list/, "[]"],
@@ -172,7 +173,7 @@ const repairKit = (options: {
   pullRequestAllowed?: boolean;
   noPullRequests?: boolean;
   gateResults?: GateResult[];
-  gitOverrides?: [RegExp, string][];
+  gitOverrides?: [RegExp, string | (() => string)][];
 }) => {
   const work = mkdtempSync(join(tmpdir(), "doorknock-repair-"));
   const projectDir = join(work, "name");
@@ -462,6 +463,41 @@ test("with noPullRequests every repair ends as a patch, whatever the target allo
     assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH);
     assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
     assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request command runs");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a change that adds generated files fails the attempt, and the next brief asks for their removal", async () => {
+  const id = runId();
+  const added = ["build/app.js\ndist/main.js\ncoverage/lcov.info\nnode_modules/left-pad/index.js", ""];
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification()],
+    gitOverrides: [[/^git diff --name-only --diff-filter=A abc123 HEAD$/, (): string => added.shift() ?? ""]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2, "the first attempt fails, the second verifies");
+    assert.ok(
+      kit.tirion.prompts[0].includes("Commit only source changes. Never commit build output or installed packages"),
+      "the prompt forbids generated files"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes(
+        "the change committed generated files (build/app.js, dist/main.js, coverage/lcov.info)"
+      ),
+      "the next brief says what was committed, naming the first three paths"
+    );
+    assert.ok(
+      kit.tirion.prompts[1].includes("Remove those files from the branch"),
+      "the next brief asks Tirion to remove them"
+    );
+    assert.equal(kit.git.seen.filter((request) => request.args[0] === "commit").length, 2, "each attempt commits");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the clean second attempt is pushed");
   } finally {
     kit.cleanUp();
   }

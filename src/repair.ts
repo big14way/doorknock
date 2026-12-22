@@ -7,13 +7,16 @@ import type { DoorknockConfig } from "./config.ts";
 import type { Diagnosis } from "./diagnose.ts";
 import { gateLine, noGate, sonarGate, type Gate, type GateCondition, type GateResult } from "./gate.ts";
 import type { RunLog } from "./log.ts";
-import { repoName, runStep, safeEnv, tailOf, type RepoCheck, type StepReport } from "./scout.ts";
+import { repoName, runStep, safeEnv, headOf, tailOf, type RepoCheck, type StepReport } from "./scout.ts";
 import { runTirion as runTirionLive, type TirionResult } from "./tirion.ts";
 import type { Target } from "./targets.ts";
 
 const TIRION_MS = 30 * 60_000;
 const COMMIT_MESSAGE = "Doorknock: overnight repair";
 const FAILING_TAIL_LINES = 15;
+const SOURCE_ONLY_LINE =
+  "Commit only source changes. Never commit build output or installed packages (build/, dist/, out/, .next/, coverage/, node_modules/).";
+const GENERATED_SEGMENTS = ["build", "dist", "out", ".next", "coverage", "node_modules"];
 
 /** Runs Tirion headlessly; injectable so tests never start the real CLI. */
 export type TirionRunner = (request: {
@@ -171,7 +174,13 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
       continue;
     }
     ctx.files.push(...attempt.files);
-    const verification = await commitAndVerify(ctx, attempts);
+    await commitChange(ctx, attempts);
+    const generated = await addedGeneratedFiles(ctx);
+    if (generated.length > 0) {
+      hint = generatedHint(generated);
+      continue;
+    }
+    const verification = await verifyChange(ctx);
     if (verification.ok) return finishRepair(ctx, verification, attempts);
     failing = { ...failing, tail: verification.failedTail };
     hint = "The previous change did not pass verification from a fresh clone.";
@@ -226,18 +235,49 @@ const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): st
     ...(hint === "" ? [] : [hint]),
     "Make the smallest change that makes install, build and test pass from a fresh clone.",
     "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
+    SOURCE_ONLY_LINE,
     "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
 
-const commitAndVerify = async (ctx: RepairContext, attempt: number): Promise<Verification> => {
+/** Commit Tirion's change on the branch, whatever it changed. */
+const commitChange = async (ctx: RepairContext, attempt: number): Promise<void> => {
   await ctx.git({ command: "git", args: ["add", "--all"], cwd: ctx.cloneRoot });
   await ctx.git({ command: "git", args: ["commit", "-m", `${COMMIT_MESSAGE} (attempt ${attempt})`], cwd: ctx.cloneRoot });
   note(ctx, "commit", `${ctx.request.check.repo} committed on ${ctx.branch}`);
+};
+
+/** Verify the committed branch from scratch. */
+const verifyChange = async (ctx: RepairContext): Promise<Verification> => {
   const checkAgain = ctx.request.checkAgain ?? verifyFromScratch(ctx);
   const verification = await checkAgain({ dir: ctx.verifyDir, branch: ctx.branch });
   note(ctx, "verify", `${ctx.request.check.repo} verification ${verification.ok ? "passed" : "failed"}`);
   return verification;
 };
+
+/**
+ * The files the branch adds against the base commit that are build output or
+ * installed packages, not source.
+ */
+const addedGeneratedFiles = async (ctx: RepairContext): Promise<string[]> => {
+  const listed = await ctx.git({
+    command: "git",
+    args: ["diff", "--name-only", "--diff-filter=A", ctx.baseSha, "HEAD"],
+    cwd: ctx.cloneRoot
+  });
+  return listed.split(/\r?\n/).filter(isGeneratedPath);
+};
+
+/** True for a path with a segment that names build output or installed packages. */
+const isGeneratedPath = (path: string): boolean =>
+  path !== "" && path.split("/").some((segment) => GENERATED_SEGMENTS.includes(segment));
+
+/** Why an attempt that committed generated files failed. */
+const generatedReason = (paths: string[]): string =>
+  `the change committed generated files (${paths.slice(0, 3).join(", ")})`;
+
+/** The next attempt's brief after generated files were committed. */
+const generatedHint = (paths: string[]): string =>
+  `The previous attempt failed: ${generatedReason(paths)}. Remove those files from the branch and commit only source changes.`;
 
 /** The default verification: clone the branch locally and run every planned step. */
 const verifyFromScratch = (ctx: RepairContext): CheckAgain =>
@@ -277,6 +317,7 @@ const runPlannedStep = async (projectDir: string, step: PlannedStep, workDir: st
     exitCode: outcome.exitCode,
     seconds: (Date.now() - startedAt) / 1_000,
     timedOut: outcome.timedOut,
+    head: headOf(outcome.output),
     tail: tailOf(outcome.output)
   };
 };
@@ -338,7 +379,12 @@ const retryAfterGate = async (
     return refusedResult(ctx, gate, patchPath, attempts + 1, "the follow-up attempt changed no file");
   }
   ctx.files.push(...attempt.files);
-  const verification = await commitAndVerify(ctx, attempts + 1);
+  await commitChange(ctx, attempts + 1);
+  const generated = await addedGeneratedFiles(ctx);
+  if (generated.length > 0) {
+    return refusedResult(ctx, gate, patchPath, attempts + 1, generatedReason(generated));
+  }
+  const verification = await verifyChange(ctx);
   if (!verification.ok) {
     return refusedResult(
       ctx,
@@ -433,6 +479,7 @@ const gatePrompt = (ctx: RepairContext, gate: GateResult): string =>
     ...gateBriefLines(gate),
     "Fix the findings above the same way as the original failure.",
     "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
+    SOURCE_ONLY_LINE,
     "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
 

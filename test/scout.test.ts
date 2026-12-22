@@ -160,6 +160,24 @@ test("checkRepo marks a step that ran past its timeout", async () => {
   }
 });
 
+test("a failing step's report keeps the first 20 lines of its output next to the tail", async () => {
+  const output = [...Array(80).keys()].map((n) => `line ${n + 1}`).join("\n");
+  const { check, work, runId } = await runCheck({
+    pkg: { scripts: { build: "tsc" } },
+    script: { install: ok(), build: failed(`${output}\n`) }
+  });
+  try {
+    const step = check.steps[1];
+    assert.equal(step.head.split("\n").length, 20, "exactly the first 20 lines");
+    assert.ok(step.head.startsWith("line 1\n"), "the head starts at the first line");
+    assert.ok(step.head.endsWith("line 20"), "it ends at line 20");
+    assert.equal(step.head.includes("line 21"), false, "nothing beyond the first 20");
+    assert.ok(step.tail.endsWith("line 80"), "the tail still holds the last 60");
+  } finally {
+    cleanUp(work, runId);
+  }
+});
+
 test("a step that failed on a full disk could not be checked, and keeps no clone", async () => {
   const outputs = ["npm error code ENOSPC\nnpm error no space left on device\n", "fs: no space left on device, close some files\n"];
   for (const output of outputs) {

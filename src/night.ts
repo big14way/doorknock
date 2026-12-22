@@ -387,7 +387,7 @@ const withHeartbeat = async <T>(night: Night, target: Target, work: () => Promis
 /** Until the minimum hours are up: a follow-up round every 30 minutes, re-checking only. */
 const followUpRounds = async (night: Night, queue: Target[]): Promise<void> => {
   const deadline = deadlineOf(night);
-  while (night.clock().getTime() + ROUND_MS <= deadline) {
+  while (!night.stoppedEarly && night.clock().getTime() + ROUND_MS <= deadline) {
     await night.sleep(ROUND_MS);
     await runRound(night, queue);
   }
@@ -409,6 +409,7 @@ const runRound = async (night: Night, queue: Target[]): Promise<void> => {
     count: toCheck.length
   });
   for (const target of toCheck) {
+    if (stoppedForLowDisk(night, queue.length)) return;
     await runOne(night, target, true);
   }
   await readPullRequests(night);

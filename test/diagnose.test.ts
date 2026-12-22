@@ -6,6 +6,7 @@ const INPUT: DiagnoseInput = {
   repo: "owner/name",
   command: "npm run test",
   exitCode: 1,
+  head: "npm error code EUSAGE",
   tail: "AssertionError: expected 3 to equal 4",
   scripts: ["build", "test"],
   dependencies: ["typescript", "vitest"],
@@ -162,6 +163,42 @@ test("the bare word network alone is not a connection failure", async () => {
   const diagnosis = await diagnose({ ...INPUT, tail: "network error while fetching" }, ask);
   assert.equal(prompts.length, 1, "the model is asked");
   assert.equal(diagnosis.kind, "code", "the model's answer is used");
+});
+
+test("the lockfile rule reads the head too, where npm prints the telling line first", async () => {
+  const output = [
+    "npm error code EUSAGE",
+    "npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync.",
+    "npm error Missing: left-pad@1.3.0 from lock file",
+    ...[...Array(80).keys()].map((n) => `usage line ${n + 1}`)
+  ].join("\n");
+  const head = output.split("\n").slice(0, 20).join("\n");
+  const tail = output.split("\n").slice(-60).join("\n");
+  const { ask, prompts } = fakeAsk(ANSWER);
+
+  const diagnosis = await diagnose({ ...INPUT, head, tail }, ask);
+
+  assert.equal(diagnosis.kind, "lockfile");
+  assert.equal(
+    diagnosis.cause,
+    "package-lock.json is out of sync with package.json (npm error Missing: left-pad@1.3.0 from lock file), so `npm ci` refuses to install."
+  );
+  assert.deepEqual(prompts, [], "the model is never asked, even though the tail holds only usage help");
+});
+
+test("a network mark in the head is diagnosed without the model too", async () => {
+  const { ask, prompts } = fakeAsk(ANSWER);
+  const diagnosis = await diagnose({ ...INPUT, head: "getaddrinfo ENOTFOUND registry.npmjs.org", tail: "usage help" }, ask);
+  assert.equal(diagnosis.kind, "network");
+  assert.deepEqual(prompts, [], "the model is never asked");
+});
+
+test("the model's prompt carries the head under its own heading", async () => {
+  const { ask, prompts } = fakeAsk(ANSWER);
+  await diagnose({ ...INPUT, head: "first line of the output" }, ask);
+  const prompt = prompts[0];
+  assert.ok(prompt.includes("The first 20 lines of its output:\nfirst line of the output"), "the head comes first");
+  assert.ok(prompt.includes("The last 60 lines of its output:"), "the tail still follows");
 });
 
 test("the prompt carries the repository, the command, the exit code, the tail and package.json", async () => {

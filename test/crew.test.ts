@@ -40,6 +40,7 @@ const report = (name: string, ok: boolean): StepReport => ({
   exitCode: ok ? 0 : 1,
   seconds: 1.2,
   timedOut: false,
+  head: ok ? "3 passing" : "AssertionError: expected 3 to equal 4",
   tail: ok ? "3 passing" : "AssertionError: expected 3 to equal 4"
 });
 

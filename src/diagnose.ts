@@ -23,11 +23,16 @@ export type DiagnoseInput = {
   repo: string;
   command: string;
   exitCode: number;
+  /** The first 20 lines of the output, where npm prints the line that says why it refused. */
+  head: string;
   tail: string;
   scripts: string[];
   dependencies: string[];
   model: string;
 };
+
+/** The head and tail of one failing step's output. */
+export type StepOutput = { head: string; tail: string };
 
 /** Asks the Diagnoser; injectable so tests call no model. */
 export type Ask = (prompt: string) => Promise<string>;
@@ -60,15 +65,21 @@ const DIAGNOSER_INSTRUCTIONS = [
  * is asked, and its answer is parsed strictly, tolerating a ```json fence.
  */
 export async function diagnose(input: DiagnoseInput, ask?: Ask): Promise<Diagnosis> {
-  const cheap = cheapDiagnosis(input.tail);
+  const cheap = ruleDiagnosis(input);
   if (cheap !== null) return cheap;
   const answer = await (ask ?? askDiagnoser(input.model))(diagnosePrompt(input));
   return parseDiagnosis(answer);
 }
 
-/** The rules that answer without the model: the network first, then an out-of-sync lockfile. */
-const cheapDiagnosis = (tail: string): Diagnosis | null =>
-  NETWORK_PATTERN.test(tail) ? networkDiagnosis() : lockfileDiagnosis(tail);
+/**
+ * The rules that answer without the model, reading both the head and the tail
+ * of the failing step's output: the network first, then an out-of-sync lockfile.
+ */
+export const ruleDiagnosis = (output: StepOutput): Diagnosis | null =>
+  hitsNetwork(output) ? networkDiagnosis() : lockfileDiagnosis(output);
+
+const hitsNetwork = (output: StepOutput): boolean =>
+  NETWORK_PATTERN.test(output.tail) || NETWORK_PATTERN.test(output.head);
 
 const networkDiagnosis = (): Diagnosis => ({
   cause: "the step could not reach the registry or host it needed",
@@ -78,14 +89,18 @@ const networkDiagnosis = (): Diagnosis => ({
 });
 
 /** A lockfile that no longer matches package.json, which a frozen install refuses to touch. */
-const lockfileDiagnosis = (tail: string): Diagnosis | null => {
-  if (tail.includes(LOCKFILE_YARN)) return yarnLockfileDiagnosis();
-  if (tail.includes(LOCKFILE_PNPM)) return pnpmLockfileDiagnosis();
-  return tail.includes(LOCKFILE_NPM) ? npmLockfileDiagnosis(tail) : null;
+const lockfileDiagnosis = (output: StepOutput): Diagnosis | null => {
+  if (marks(output, LOCKFILE_YARN)) return yarnLockfileDiagnosis();
+  if (marks(output, LOCKFILE_PNPM)) return pnpmLockfileDiagnosis();
+  return marks(output, LOCKFILE_NPM) ? npmLockfileDiagnosis(output) : null;
 };
 
-const npmLockfileDiagnosis = (tail: string): Diagnosis => ({
-  cause: `package-lock.json is out of sync with package.json (${lockfileDetail(tail)}), so \`npm ci\` refuses to install.`,
+/** True when the head or the tail carries a mark. */
+const marks = (output: StepOutput, mark: string): boolean =>
+  output.tail.includes(mark) || output.head.includes(mark);
+
+const npmLockfileDiagnosis = (output: StepOutput): Diagnosis => ({
+  cause: `package-lock.json is out of sync with package.json (${lockfileDetail(output)}), so \`npm ci\` refuses to install.`,
   kind: "lockfile",
   repairable: true,
   brief: "run `npm install` once to regenerate package-lock.json so it matches package.json"
@@ -105,9 +120,10 @@ const yarnLockfileDiagnosis = (): Diagnosis => ({
   brief: "run `yarn install` once to regenerate yarn.lock"
 });
 
-/** The first "Missing:" or "Invalid:" line of the tail, trimmed to 120 characters. */
-const lockfileDetail = (tail: string): string => {
-  const line = tail.split(/\r?\n/).find((line) => DETAIL_MARKS.some((mark) => line.includes(mark)));
+/** The first "Missing:" or "Invalid:" line of the head or the tail, trimmed to 120 characters. */
+const lockfileDetail = (output: StepOutput): string => {
+  const line = [...output.head.split(/\r?\n/), ...output.tail.split(/\r?\n/)]
+    .find((line) => DETAIL_MARKS.some((mark) => line.includes(mark)));
   return (line ?? "no Missing or Invalid line").trim().slice(0, 120);
 };
 
@@ -128,6 +144,8 @@ const askDiagnoser = (model: string): Ask =>
 const diagnosePrompt = (input: DiagnoseInput): string => [
   `Repository: ${input.repo}`,
   `Failing command: ${input.command} (exit code ${input.exitCode})`,
+  "The first 20 lines of its output:",
+  input.head,
   "The last 60 lines of its output:",
   input.tail,
   `package.json scripts: ${input.scripts.join(", ")}`,

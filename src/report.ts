@@ -81,32 +81,53 @@ export const countLine = (results: CrewResult[]): string =>
 const countOf = (results: CrewResult[], status: CrewResult["status"]): number =>
   results.filter((result) => result.status === status).length;
 
+/** One repository's results over the night, newest last, with its latest finished repair. */
+type RepoResults = { results: { result: CrewResult; at: number }[]; repaired: CrewResult | null };
+
+const resultsByRepo = (events: RunEvent[]): Map<string, RepoResults> => {
+  const byRepo = new Map<string, RepoResults>();
+  events.forEach((event, at) => {
+    const result = event.kind === "result" ? asResult(event.data) : null;
+    if (result === null) return;
+    const entry = byRepo.get(result.repo) ?? { results: [], repaired: null };
+    if (result.outcome !== "no-repair") entry.repaired = result;
+    entry.results.push({ result, at });
+    byRepo.set(result.repo, entry);
+  });
+  return byRepo;
+};
+
 /**
- * One result per repository: the latest wins. A later re-check that repaired
- * nothing keeps the earlier repair's fields, and a repository checked after
- * Tirion turned out not to be set up, or after the night's Tirion budget was used
- * up, is marked with that reason.
+ * One result per repository: the latest result that is not "could not be
+ * checked" wins, so a failed re-check never hides what an earlier round found;
+ * only a repository with no such result counts as "could not be checked". A
+ * later re-check that repaired nothing keeps the earlier repair's fields, and a
+ * repository checked after Tirion turned out not to be set up, or after the
+ * night's Tirion budget was used up, is marked with that reason.
  */
 export const latestResults = (events: RunEvent[]): CrewResult[] => {
   const setupAt = events.findIndex(isSetupFailure);
   const budgetAt = events.findIndex(isBudgetEvent);
-  const latest = new Map<string, CrewResult>();
-  const repaired = new Map<string, CrewResult>();
-  const lastAt = new Map<string, number>();
-  events.forEach((event, at) => {
-    const result = event.kind === "result" ? asResult(event.data) : null;
-    if (result === null) return;
-    if (result.outcome !== "no-repair") repaired.set(result.repo, result);
-    latest.set(result.repo, result);
-    lastAt.set(result.repo, at);
-  });
-  return [...latest.entries()].map(([repo, result]) =>
-    keptResult(
-      result,
-      repaired.get(repo) ?? null,
-      setupAt >= 0 && (lastAt.get(repo) ?? -1) > setupAt,
-      budgetAt >= 0 && (lastAt.get(repo) ?? -1) > budgetAt
-    ));
+  return [...resultsByRepo(events).entries()].map(([repo, entry]) =>
+    countedResult(repo, entry, setupAt, budgetAt));
+};
+
+/** The result that counts, with the repair and marker fields the report adds. */
+const countedResult = (
+  repo: string,
+  entry: RepoResults,
+  setupAt: number,
+  budgetAt: number
+): CrewResult => {
+  const counted = entry.results.findLast(({ result }) => result.status !== "tool-missing")
+    ?? entry.results.at(-1);
+  if (counted === undefined) throw new Error(`no result for ${repo}`);
+  return keptResult(
+    counted.result,
+    entry.repaired,
+    setupAt >= 0 && counted.at > setupAt,
+    budgetAt >= 0 && counted.at > budgetAt
+  );
 };
 
 /** The result data of an event, or null when the event carries none. */

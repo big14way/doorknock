@@ -321,6 +321,89 @@ test("follow-up rounds re-check the broken repositories and read the pull reques
   }
 });
 
+test("a follow-up round runs the low-disk check before each repository too", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const broken = (): CrewResult => result("owner/b", {
+      status: "broken",
+      cause: "the tests fail on the newest Node",
+      kind: "code",
+      outcome: "not-repaired",
+      reason: "no attempt produced a verified repair"
+    });
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a")],
+      "owner/b": [broken(), broken(), broken()]
+    });
+    const reads = [500 * 1024 ** 3, 500 * 1024 ** 3, 1 * 1024 ** 3, 1 * 1024 ** 3];
+
+    await runNight(nightOptions(dir, "night-round-disk", {
+      minHours: 1,
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      diskFree: (): number => reads.shift() ?? 500 * 1024 ** 3,
+      clearCache: (): void => {}
+    }));
+
+    assert.deepEqual(crew.calls, ["owner/a", "owner/b"], "round 2 stops on low disk before the re-check");
+    const events = readEvents(join(dir, "runs", "night-round-disk", "events.jsonl"));
+    const rounds = events.filter((event) => event.kind === "round");
+    assert.equal(rounds.length, 1, "no further round runs after the stop");
+    assert.equal(
+      events.some((event) => event.kind === "stopped" && /low disk/.test(event.message)),
+      true,
+      "the round's stop is logged"
+    );
+    assert.ok(existsSync(join(dir, "runs", "night-round-disk", "morning-report.md")), "the report is still written");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a repository whose re-check could not happen still counts by its earlier result", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({
+      "owner/a": [result("owner/a", {
+        status: "broken",
+        cause: "the tests fail on the newest Node",
+        kind: "code",
+        outcome: "not-repaired",
+        reason: "no attempt produced a verified repair"
+      }), "error"],
+      "owner/b": [result("owner/b")]
+    });
+
+    await runNight(nightOptions(dir, "night-recheck-lost", {
+      minHours: 1,
+      list: fakeList([target("a"), target("b")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now
+    }));
+
+    const report = readFileSync(join(dir, "runs", "night-recheck-lost", "morning-report.md"), "utf8");
+    assert.ok(
+      report.includes("2 repositories knocked on: 1 still work, 1 stopped working, 0 have nothing to run, 0 could not be checked"),
+      "the failed re-check does not hide the earlier broken result"
+    );
+    assert.ok(
+      report.includes("- owner/a: the tests fail on the newest Node — the repair did not finish (no attempt produced a verified repair)"),
+      "the repository appears under Stopped working"
+    );
+    assert.ok(
+      report.includes("— owner/a: the crew workflow failed"),
+      "the failed re-check still appears under Went wrong tonight"
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a Tirion that fails the preflight means checks only, and every repository says so in the report", async () => {
   const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
   try {

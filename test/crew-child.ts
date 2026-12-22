@@ -22,7 +22,7 @@ const broken = (): RepoCheck => ({
   manager: "npm",
   status: "broken",
   steps: [
-    { name: "test", command: "npm", ok: false, exitCode: 1, seconds: 1, timedOut: false, tail: "AssertionError" }
+    { name: "test", command: "npm", ok: false, exitCode: 1, seconds: 1, timedOut: false, head: "AssertionError", tail: "AssertionError" }
   ]
 });
 
