@@ -1,0 +1,32 @@
+Scope: all 3 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +196
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 196, reused 0, downloaded 8, added 8
+Progress: resolved 196, reused 0, downloaded 36, added 35
+Progress: resolved 196, reused 0, downloaded 62, added 62
+Progress: resolved 196, reused 0, downloaded 79, added 79
+Progress: resolved 196, reused 0, downloaded 110, added 110
+Progress: resolved 196, reused 0, downloaded 123, added 123
+Progress: resolved 196, reused 0, downloaded 140, added 140
+Progress: resolved 196, reused 0, downloaded 172, added 172
+Progress: resolved 196, reused 0, downloaded 191, added 191
+Progress: resolved 196, reused 0, downloaded 192, added 192
+Progress: resolved 196, reused 0, downloaded 193, added 193
+Progress: resolved 196, reused 0, downloaded 194, added 193
+Progress: resolved 196, reused 0, downloaded 194, added 194
+Progress: resolved 196, reused 0, downloaded 195, added 194
+Progress: resolved 196, reused 0, downloaded 195, added 195
+Progress: resolved 196, reused 0, downloaded 196, added 195
+Progress: resolved 196, reused 0, downloaded 196, added 196, done
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild, workerd.                                   │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 23.2s using pnpm v10.14.0

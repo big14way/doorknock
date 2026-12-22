@@ -1,0 +1,4 @@
+2026-12-22T12:41:36Z  operator  started the watchdog (pid 87962)
+2026-12-22T12:44:28Z  operator  kill -9 87969 (first pull: Tirion is in the middle of the repair)
+2026-12-22T12:49:51Z  operator  kill -9 91264 (second pull: the next repository has just started)
+2026-12-22T12:52:10Z  operator  the watchdog exited with code 0

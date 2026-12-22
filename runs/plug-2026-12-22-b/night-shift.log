@@ -1,0 +1,41 @@
+2026-12-22T12:41:42Z  start  night shift starting
+2026-12-22T12:41:50Z  preflight  preflight: gh auth ok, tirion ready
+2026-12-22T12:41:55Z  step  big14way/reactpractice2 install passed
+2026-12-22T12:41:55Z  step  big14way/reactpractice2 build failed
+2026-12-22T12:41:55Z  repo  big14way/reactpractice2 broken
+2026-12-22T12:43:59Z  step  big14way/reactpractice2 install passed
+2026-12-22T12:43:59Z  step  big14way/reactpractice2 build failed
+2026-12-22T12:43:59Z  repo  big14way/reactpractice2 broken
+2026-12-22T12:44:03Z  branch  big14way/reactpractice2 starting doorknock/plug-2026-12-22-b
+2026-12-22T12:44:28Z  watchdog  the night process ended (signal SIGKILL); starting it again in 30 seconds
+2026-12-22T12:44:59Z  restart  picking up at reactpractice2 (0 of 3 done)
+2026-12-22T12:45:06Z  preflight  preflight: gh auth ok, tirion ready
+2026-12-22T12:45:07Z  branch  big14way/reactpractice2 starting doorknock/plug-2026-12-22-b
+2026-12-22T12:46:28Z  tirion  big14way/reactpractice2 tirion finished
+2026-12-22T12:46:29Z  commit  big14way/reactpractice2 committed on doorknock/plug-2026-12-22-b
+2026-12-22T12:47:45Z  verify  big14way/reactpractice2 step install passed
+2026-12-22T12:47:48Z  verify  big14way/reactpractice2 step build passed
+2026-12-22T12:47:48Z  verify  big14way/reactpractice2 step test failed
+2026-12-22T12:47:48Z  verify  big14way/reactpractice2 verification failed
+2026-12-22T12:48:45Z  tirion  big14way/reactpractice2 tirion finished
+2026-12-22T12:48:45Z  commit  big14way/reactpractice2 committed on doorknock/plug-2026-12-22-b
+2026-12-22T12:48:58Z  verify  big14way/reactpractice2 step install passed
+2026-12-22T12:49:02Z  verify  big14way/reactpractice2 step build passed
+2026-12-22T12:49:03Z  verify  big14way/reactpractice2 step test passed
+2026-12-22T12:49:03Z  verify  big14way/reactpractice2 verification passed
+2026-12-22T12:49:03Z  patch  big14way/reactpractice2 patch written to runs/plug-2026-12-22-b/repos/reactpractice2/fix.patch
+2026-12-22T12:49:39Z  gate  big14way/reactpractice2 gate passed
+2026-12-22T12:49:42Z  result  big14way/reactpractice2 broken
+2026-12-22T12:49:51Z  watchdog  the night process ended (signal SIGKILL); starting it again in 30 seconds
+2026-12-22T12:50:22Z  restart  picking up at dex_solustionspeedrun (1 of 3 done)
+2026-12-22T12:50:29Z  preflight  preflight: gh auth ok, tirion ready
+2026-12-22T12:51:17Z  step  big14way/dex_solustionspeedrun install passed
+2026-12-22T12:51:30Z  step  big14way/dex_solustionspeedrun test passed
+2026-12-22T12:51:40Z  repo  big14way/dex_solustionspeedrun works
+2026-12-22T12:51:40Z  result  big14way/dex_solustionspeedrun works
+2026-12-22T12:52:01Z  step  big14way/nimstamp install passed
+2026-12-22T12:52:07Z  step  big14way/nimstamp build passed
+2026-12-22T12:52:09Z  step  big14way/nimstamp test passed
+2026-12-22T12:52:10Z  repo  big14way/nimstamp works
+2026-12-22T12:52:10Z  result  big14way/nimstamp works
+2026-12-22T12:52:10Z  finished  finished: 3 repositories knocked on: 2 still work, 1 stopped working, 0 have nothing to run, 0 could not be checked, 1 repaired, 0 refused by SonarQube.

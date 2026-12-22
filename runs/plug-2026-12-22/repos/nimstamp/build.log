@@ -1,0 +1,47 @@
+
+> nimstamp@0.1.0 build ~/Developer/doorknock-run/.work/nimstamp
+> pnpm -r build
+
+Scope: 2 of 3 workspace projects
+packages/api build$ tsc --noEmit
+packages/web build$ tsc --noEmit && vite build
+packages/api build: Done
+packages/web build: [36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+packages/web build: transforming...
+packages/web build: [32m✓[39m 133 modules transformed.
+packages/web build: rendering chunks...
+packages/web build: computing gzip size...
+packages/web build: [2mdist/[22m[32mindex.html                                                         [39m[1m[2m  0.78 kB[22m[1m[22m[2m │ gzip:  0.42 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-vietnamese-500-normal-GNfB7rCE.woff                  [39m[1m[2m  6.15 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-vietnamese-700-normal-4Jt4k04K.woff                  [39m[1m[2m  6.22 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-vietnamese-800-normal-BmhfYeue.woff   [39m[1m[2m  6.34 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-vietnamese-500-normal-zTViEIzf.woff2                 [39m[1m[2m  7.67 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-vietnamese-700-normal-D6euyNzi.woff2                 [39m[1m[2m  7.85 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-vietnamese-800-normal-Dg4KWlVx.woff2  [39m[1m[2m  8.00 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-ext-500-normal-CJPcKP2Q.woff                   [39m[1m[2m 12.41 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-latin-ext-800-normal-C348B91E.woff    [39m[1m[2m 12.49 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-ext-700-normal-CctuGmmz.woff                   [39m[1m[2m 12.60 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-ext-500-normal-DOaysfXq.woff2                  [39m[1m[2m 14.42 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-ext-700-normal-BLuWmldJ.woff2                  [39m[1m[2m 14.84 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-latin-ext-800-normal-mDlgYxrz.woff2   [39m[1m[2m 14.97 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-500-normal-C1h8hMer.woff                       [39m[1m[2m 19.52 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-700-normal-__SGTsZ1.woff                       [39m[1m[2m 19.77 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-latin-800-normal-BEMn64Cj.woff        [39m[1m[2m 19.96 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-500-normal-BPAOfeC8.woff2                      [39m[1m[2m 22.01 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-latin-700-normal-A9pxMQ4z.woff2                      [39m[1m[2m 22.79 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[32mbarlow-semi-condensed-latin-800-normal-C0_dLkYa.woff2       [39m[1m[2m 23.19 kB[22m[1m[22m
+packages/web build: [2mdist/[22m[2massets/[22m[35mindex-D9Cf1L23.css                                          [39m[1m[2m 28.80 kB[22m[1m[22m[2m │ gzip:  6.40 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mNotFound-BGoLFyyd.js                                        [39m[1m[2m  0.48 kB[22m[1m[22m[2m │ gzip:  0.31 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mPrivacy-CApggATE.js                                         [39m[1m[2m  1.15 kB[22m[1m[22m[2m │ gzip:  0.47 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mMerchantLogin-DMmPd_UR.js                                   [39m[1m[2m  2.00 kB[22m[1m[22m[2m │ gzip:  0.99 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mClaim-DPDYuD52.js                                           [39m[1m[2m  2.34 kB[22m[1m[22m[2m │ gzip:  1.14 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mRedeem-B8h-UYKC.js                                          [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:  1.13 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mStats-LGLLAUrD.js                                           [39m[1m[2m  3.23 kB[22m[1m[22m[2m │ gzip:  1.20 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mMerchantSetup-CgXNqrYY.js                                   [39m[1m[2m  6.28 kB[22m[1m[22m[2m │ gzip:  2.41 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mMerchantDashboard-rue3AR--.js                               [39m[1m[2m 11.80 kB[22m[1m[22m[2m │ gzip:  4.09 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mQrCode-DbsF2J3o.js                                          [39m[1m[2m 25.74 kB[22m[1m[22m[2m │ gzip: 10.15 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mi18n-BlgzK76I.js                                            [39m[1m[2m 47.80 kB[22m[1m[22m[2m │ gzip: 15.69 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mindex-BIVQurI1.js                                           [39m[1m[2m 76.93 kB[22m[1m[22m[2m │ gzip: 26.13 kB[22m
+packages/web build: [2mdist/[22m[2massets/[22m[36mvendor-DqDlYvk6.js                                          [39m[1m[2m162.31 kB[22m[1m[22m[2m │ gzip: 53.26 kB[22m
+packages/web build: [32m✓ built in 630ms[39m
+packages/web build: Done
