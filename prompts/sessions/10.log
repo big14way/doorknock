@@ -1,0 +1,90 @@
+tirion: session sess_f844068079d4f941
+tool: read_slice · runs/night-2026-12-22/morning-report.md
+tool: read_slice · src/tirion.ts
+tool: read_slice · runs/night-2026-12-22/morning-report.md
+tool: read_slice · src/tirion.ts
+tool: grep · ^##
+tool: read_slice · runs/night-2026-12-22/morning-report.md
+tool: read_slice · src/night.ts
+tool: read_slice · src/night.ts
+tool: read_slice · src/report.ts
+tool: read_slice · src/repair.ts
+tool: read_slice · src/repair.ts
+tool: read_slice · src/scout.ts
+tool: read_slice · src/diagnose.ts
+tool: read_slice · src/crew.ts
+tool: read_slice · src/childenv.ts
+tool: read_slice · src/detect.ts
+tool: read_slice · package.json
+tool: glob · test/*.ts
+tool: read_slice · test/tirion.test.ts
+tool: read_slice · src/github.ts
+tool: read_slice · test/night.test.ts
+tool: read_slice · test/night.test.ts
+tool: read_slice · test/report.test.ts
+tool: read_slice · test/repair.test.ts
+tool: read_slice · test/repair.test.ts
+tool: read_slice · test/diagnose.test.ts
+tool: read_slice · test/scout.test.ts
+tool: read_slice · test/crew.test.ts
+tool: read_slice · test/crew.test.ts
+tool: read_slice · src/log.ts
+tool: read_slice · src/night.ts
+tool: grep · tail:
+tool: read_slice · test/crew-child.ts
+tool: read_slice · test/log.test.ts
+tool: grep · scout|StepReport|diagnose|StepOutcome
+tool: apply_patch · src/tirion.ts
+tool: apply_patch · test/tirion.test.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/scout.ts
+tool: apply_patch · src/scout.ts · failed: search text was not found
+tool: apply_patch · src/scout.ts
+tool: apply_patch · src/scout.ts · failed: search text was not found
+tool: read_slice · src/scout.ts
+tool: apply_patch · src/scout.ts
+tool: apply_patch · src/diagnose.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · test/crew-child.ts
+tool: apply_patch · test/crew.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/diagnose.test.ts
+tool: apply_patch · test/scout.test.ts
+tool: write_file · src/check.ts
+tool: apply_patch · package.json
+tool: write_file · test/check.test.ts
+tool: apply_patch · test/check.test.ts
+tool: shell · npm run typecheck 2>&1 | tail -30
+tool: apply_patch · src/report.ts
+tool: shell · npm run typecheck && npm test 2>&1 | tail -40
+tool: apply_patch · src/check.ts
+tool: shell · npm run typecheck && npm test 2>&1 | tail -12
+tool: grep · runTirion|tirionEnv|inheritedEnv
+tool: apply_patch · src/tirion.ts
+tool: apply_patch · test/tirion.test.ts
+tool: shell · npm run typecheck && npm test 2>&1 | tail -10
+tool: diff_context
+tool: shell · git add package.json src/check.ts src/crew.ts src/diagnose.ts src/night.ts src/repair.ts src/report.ts src/scout.ts src/tirion.ts test/check.test.ts test/crew-child.ts test/crew.test.ts test/diagnose.test.ts test/night.test.ts test/repair.test.ts test/report.test.ts test/scout.test.ts test/tirion.test.ts && git commit -m "Fix what the first full night showed and add a check that needs no accounts" && git status --short
+All five parts are done, verified, and committed as `8fb89a2`.
+
+**What changed**
+
+- **A — tokens out of the Tirion child** (`src/tirion.ts`): `inheritedEnv` now drops `SONAR_TOKEN`, `GH_TOKEN` and `GITHUB_TOKEN`, and the child's environment is always built explicitly (previously it was left as `undefined` — full inheritance — when no profile/workDir was set), so no call path leaks them. `gate.ts` still re-adds `SONAR_TOKEN` for the Sonar scanner itself, which is not a Tirion child.
+- **B — disk and counting** (`src/night.ts`, `src/report.ts`): follow-up rounds now run the same low-disk check before each repository, and a round that stops on low disk ends the rounds entirely. `latestResults` counts a repository by its latest result that is not "could not be checked"; only a repository with no such result counts as "could not be checked". The failed re-check's error event still shows under "Went wrong tonight".
+- **C — no generated files in a repair** (`src/repair.ts`): both Tirion prompts gain the "Commit only source changes…" line; after each commit and before verification, `git diff --name-only --diff-filter=A <baseSha> HEAD` is checked against the `build`/`dist`/`out`/`.next`/`coverage`/`node_modules` segments — a hit fails the attempt with "the change committed generated files (<first three paths>)" and the next brief asks Tirion to remove them. Doorknock still never edits the repository itself.
+- **D — head of the output** (`src/scout.ts`, `src/diagnose.ts`, `src/crew.ts`): `StepReport` keeps the first 20 lines (`headOf`, exported next to `tailOf`), the model-free rules read head and tail (so npm's top-of-output lockfile line is caught), and the Diagnoser's prompt carries the head under "The first 20 lines of its output:".
+- **E — `npm run check -- <owner>/<repo>`** (`src/check.ts`, `package.json`): accepts a plain `owner/repo` or a full GitHub URL (`.git`/trailing slash tolerated), shallow-clones over https with `safeEnv` into a fresh temp folder, runs the Scout's own `planSteps`/`runStep` code with `cacheEnv` private caches, applies only `ruleDiagnosis`, prints one line per step plus the verdict line, deletes the folder, and exits 0/1/2 by verdict. Tests use fakes only — no network, no real clone.
+
+**Assumptions** (no user available to confirm): a bad or missing argument prints the usage line and exits 2 ("could not be checked"); a repo with only an install step counts as "has nothing to run", mirroring the Scout; a network failure during a step reports as "stopped working at <step>" with the rule sentence, since the spec routes rule sentences there.
+
+Tests: `ℹ tests 176 · ℹ pass 176 · ℹ fail 0` (typecheck clean).
+Commit: `8fb89a2`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 4m 58s · 71 tool calls · 24 files · accounts/fireworks/models/glm-5p3 · 5,138,061 input and 50,367 output tokens · $1.67 · session sess_f844068079d4f941

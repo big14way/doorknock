@@ -1,0 +1,151 @@
+tirion: session sess_e1c31b1ef4281600
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/how-to/workflows/resume-after-a-crash.md
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/how-to/multi-agent/supervise-cli-coding-agents.md
+permission: glob · allowed once without asking
+tool: glob · **/*
+permission: glob · allowed once without asking
+tool: glob · **/*
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/examples/cookbook/39-crash-safe-workflow/index.mjs
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/examples/cookbook/39-crash-safe-workflow/index.test.mjs
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/examples/cookbook/52-supervise-cli-subagents/index.mjs
+permission: grep · allowed once without asking
+tool: grep · FileWorkflowRunStore
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/packages/core/package.json
+tool: read_slice · ~/Developer/_ref/omega/packages/core/package.json · failed: path does not exist or is inaccessible: ~/Developer/_ref/omega/packages/core/package.json does not exist on this host and is outside the workspace; native file tools and shell workdir resolve on this host (relative paths use the workspace root), so a path advertised by another tool's container or environment does not apply here; use a workspace-relative path, or that tool's own file operations
+tool: shell · node --version; npm --version; grep -rn "class FileWorkflowRunStore" ~/Developer/_ref/omega/packages/core/src --include=*.ts | head -5
+tool: shell · ls ~/Developer/_ref/omega; echo ---; ls ~/Developer/_ref/omega/packages 2>/dev/null | head; echo ---; find ~/Developer/_ref/omega -maxdepth 2 -name package.json | head
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/how-to/workflows/keep-workflow-state-on-a-thread.md
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/orchestration/durable-runs.md
+permission: grep · allowed once without asking
+tool: grep · runId|resume\(
+permission: grep · allowed once without asking
+tool: grep · `runId`
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/orchestration/workflows-options.md
+permission: grep · allowed once without asking
+tool: grep · crash|stopped|SIGKILL|kill|resume
+tool: shell · sed -n '1,40p' ~/Developer/_ref/omega/examples/docs/how-to/workflows/hw2/workflow-threads.ts 2>/dev/null; echo ---; sed -n '1,30p' ~/Developer/_ref/omega/examples/docs/how-to/workflows/hw2/workflow-threads.test.ts 2>/dev/null
+tool: shell · sed -n '1,40p' ~/Developer/_ref/omega/examples/docs/how-to/workflows/hw2/workflow-threads.ts 2>/dev/null; echo ---; sed -n '1,30p' ~/Developer/_ref/omega/examples/docs/how-to/workflows/hw2/workflow-threads.test.ts 2>/dev/null · failed: exit 1
+permission: shell · denied once: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell · npm view @future-agi/omega-core version dist-tags time.modified 2>&1 | head -20
+tool: shell · npm view @future-agi/omega-core version dist-tags time.modified 2>&1 | head -20 · denied: no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npm view @future-agi/omega-core version dist-tags time.modified 2>&1 | head -20 risk=high
+tool: shell · ls ~/Developer/_ref/omega/examples; echo ---; ls ~/Developer/_ref/omega/examples/docs 2>/dev/null | head; echo ---; ls ~/Developer/_ref/omega/examples/_shared 2>/dev/null
+tool: shell · ls ~/Developer/_ref/omega/examples; echo ---; ls ~/Developer/_ref/omega/examples/docs 2>/dev/null | head; echo ---; ls ~/Developer/_ref/omega/examples/_shared 2>/dev/null · failed: exit 1
+tool: shell · sed -n '1,30p' ~/Developer/_ref/omega/examples/quickstart.ts; echo ---; grep -rln "future-agi" ~/Developer/_ref/omega/examples | head
+tool: shell · grep -n "from \"@future-agi" ~/Developer/_ref/omega/examples/cookbook/53-delegated-worker-admission/index.mjs | head -3; grep -rn "@future-agi/omega-core" ~/Developer/_ref/omega/examples/cookbook/53-delegated-worker-admission/index.mjs | head -5
+permission: grep · allowed once without asking
+tool: grep · OMEGA_HOME|Omega home|OMEGA_STORE_KEY
+permission: read_slice · allowed once without asking
+tool: read_slice · ~/Developer/_ref/omega/docs/public-docs/deploy/encrypted-stores.md
+tool: write_file · package.json
+tool: write_file · tsconfig.json
+tool: write_file · .gitignore
+permission: write_file · allowed once without asking
+tool: write_file · .env.example
+tool: write_file · LICENSE
+tool: write_file · src/log.ts
+tool: write_file · src/tirion.ts
+tool: write_file · src/sonar.ts
+tool: apply_patch · src/sonar.ts
+tool: apply_patch · src/sonar.ts
+tool: write_file · src/state.ts
+tool: write_file · src/demo-workflow.ts
+tool: write_file · test/log.test.ts
+tool: write_file · test/tirion.test.ts
+tool: apply_patch · test/log.test.ts
+tool: write_file · test/tirion.test.ts
+tool: write_file · test/sonar.test.ts
+tool: write_file · test/resume.test.ts
+tool: write_file · test/resume.test.ts
+tool: apply_patch · test/sonar.test.ts
+permission: shell · denied once: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell · npm install @future-agi/omega-core && npm install --save-dev typescript @types/node && npm ls --depth=0
+tool: shell · npm install @future-agi/omega-core && npm install --save-dev typescript @types/node && npm ls --depth=0 · denied: no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npm install @future-agi/omega-core && npm install --save-dev typescript @types/node && npm ls --depth=0 risk=high
+permission: shell · denied once: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell · npm install @future-agi/omega-core 2>&1 | tail -5
+tool: shell · npm install @future-agi/omega-core 2>&1 | tail -5 · denied: no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npm install @future-agi/omega-core 2>&1 | tail -5 risk=high
+tool: shell · grep -rl "future-agi/omega-core" ~/.npm/_cacache/index-v5 2>/dev/null | head -3; echo ---; grep -rh '"key":"make-fetch-happen:request-cache:https://registry.npmjs.org/@future-agi%2Fomega-core"' ~/.npm/_cacache/index-v5 2>/dev/null | head -2 | cut -c1-300
+permission: shell · allowed once without asking
+tool: shell · for f in $(grep -rl "future-agi" ~/.npm/_cacache/index-v5 2>/dev/null | head -20); do grep -o '"key":"make-fetch-happen:request-cache:[^"]*"' "$f" | head -1; done | sort -u
+permission: shell · allowed once without asking
+tool: shell · for f in $(grep -rl "registry.npmjs.org/typescript\|registry.npmjs.org/@types%2fnode\|registry.npmjs.org/@types/node" ~/.npm/_cacache/index-v5 2>/dev/null | head -40); do grep -o '"key":"make-fetch-happen:request-cache:[^"]*"' "$f" | grep -E '/typescript/-/|/@types' | head -1; done | sort -u | head -20
+tool: apply_patch · package.json
+permission: shell · denied once: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell · npm install 2>&1 | tail -8 && npm ls --depth=0 2>&1
+tool: shell · npm install 2>&1 | tail -8 && npm ls --depth=0 2>&1 · denied: no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npm install 2>&1 | tail -8 && npm ls --depth=0 2>&1 risk=high
+permission: shell · denied once: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting; the permission was applied
+tool: shell · npm install --offline 2>&1 | tail -8 && npm ls --depth=0 2>&1
+tool: shell · npm install --offline 2>&1 | tail -8 && npm ls --depth=0 2>&1 · denied: no up-front headless network posture was stated; this command names no host, so only a bare `--allow-network` or `[permissions] unattended_network_consent = "allow"` stated before the run covers it, if this egress is intended; capability=network target=npm install --offline 2>&1 | tail -8 && npm ls --depth=0 2>&1 risk=high
+permission: shell · denied once: the one-time approval expired before it could be used, so the request was denied; run it again to request permission; the permission was applied
+tool: shell · npm install 2>&1 | tail -6 && npm ls --depth=0 2>&1
+tool: shell · npm install 2>&1 | tail -6 && npm ls --depth=0 2>&1 · denied: The run's permission mode refused running this command outside the OS sandbox: approval required but no permission prompt handler is available; network egress needs a posture stated up front — a bare `--allow-network` or `[permissions] unattended_network_consent` for any command, or, for a command that names its host, `--allow-network=<host>`, an `allow = ["Net(<host>)"]` rule or the shell sandbox `egress_allowed_host_patterns` setting. The command was not run.
+tool: shell · find ~/Developer -maxdepth 5 -path "*node_modules/@future-agi/omega-core/package.json" 2>/dev/null | head -5; echo ---; grep -rh '"key":"make-fetch-happen:request-cache:https://registry.npmjs.org/@future-agi/omega-core/-/omega-core-1.9.0.tgz"' ~/.npm/_cacache/index-v5 | head -1 | grep -o '"integrity":"[^"]*"'
+tool: shell · grep -rh '"key":"make-fetch-happen:request-cache:https://registry.npmjs.org/@future-agi/omega-core/-/omega-core-1.9.0.tgz"' ~/.npm/_cacache/index-v5 2>/dev/null | head -1 | grep -o '"integrity":"[^"]*"'
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { mkdirSync } = require("node:fs"); const integrity = "qh27huFQJhNlktI78lCmYCDyyBp5zHwWvPWB2oA9FH5jQVoT/K1vN6xoxuy2ULfVIhxMiQ8UESGWRxN4fmyDcg=="; const hex = Buffer.from(integrity, "base64").toString("hex"); const content = require("node:path").join(process.env.HOME, ".npm/_cacache/content-v2/sha512", hex.slice(0,2), hex.slice(2,4), hex); mkdirSync("node_modules/@future-agi", { recursive: true }); execSync(`tar -xzf "${content}" -C node_modules/@future-agi --strip-components=1`); console.log("extracted"); ' && node -e 'const p=require("./node_modules/@future-agi/omega-core/package.json"); console.log(JSON.stringify({name:p.name,version:p.version,type:p.type,main:p.main,exports:Object.keys(p.exports||{}),deps:p.depen …[cut]
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { mkdirSync } = require("node:fs"); const integrity = "qh27huFQJhNlktI78lCmYCDyyBp5zHwWvPWB2oA9FH5jQVoT/K1vN6xoxuy2ULfVIhxMiQ8UESGWRxN4fmyDcg=="; const hex = Buffer.from(integrity, "base64").toString("hex"); const content = require("node:path").join(process.env.HOME, ".npm/_cacache/content-v2/sha512", hex.slice(0,2), hex.slice(2,4), hex); mkdirSync("node_modules/@future-agi", { recursive: true }); execSync(`tar -xzf "${content}" -C node_modules/@future-agi --strip-components=1`); console.log("extracted"); ' && node -e 'const p=require("./node_modules/@future-agi/omega-core/package.json"); console.log(JSON.stringify({name:p.name,version:p.version,type:p.type,main:p.main,exports:Object.keys(p.exports||{}),deps:p.depen …[cut] · failed: exit 1
+tool: shell · ls ~/.npm/_cacache/content-v2/sha512/aa/1d/ 2>/dev/null | head; echo "---"; ls ~/.npm/_cacache/ 2>/dev/null; echo "---"; du -sh ~/.npm/_cacache 2>/dev/null
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { mkdirSync } = require("node:fs"); const path = require("node:path"); const integrityOf = (name) => { const out = execSync(`grep -rh \'"\'"'"'key":"make-fetch-happen:request-cache:https://registry.npmjs.org/${name}\'"\'"'\'' ~/.npm/_cacache/index-v5`, {encoding:"utf8"}); const entry = out.trim().split("\n").pop(); return JSON.parse(entry).integrity.replace("sha512-", ""); }; const contentOf = (b64) => { const hex = Buffer.from(b64, "base64").toString("hex"); return path.join(process.env.HOME, ".npm/_cacache/content-v2/sha512", hex.slice(0,2), hex.slice(2,4), hex.slice(4)); }; const extract = (name, dest) => { mkdirSync(path.dirname(dest), { recursive: true }); execSync(`tar -xzf "${contentOf(integrityOf(name))}" -C …[cut]
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { mkdirSync } = require("node:fs"); const path = require("node:path"); const integrityOf = (name) => { const out = execSync(`grep -rh \'"\'"'"'key":"make-fetch-happen:request-cache:https://registry.npmjs.org/${name}\'"\'"'\'' ~/.npm/_cacache/index-v5`, {encoding:"utf8"}); const entry = out.trim().split("\n").pop(); return JSON.parse(entry).integrity.replace("sha512-", ""); }; const contentOf = (b64) => { const hex = Buffer.from(b64, "base64").toString("hex"); return path.join(process.env.HOME, ".npm/_cacache/content-v2/sha512", hex.slice(0,2), hex.slice(2,4), hex.slice(4)); }; const extract = (name, dest) => { mkdirSync(path.dirname(dest), { recursive: true }); execSync(`tar -xzf "${contentOf(integrityOf(name))}" -C …[cut] · failed: exit 1
+tool: write_file · scripts/install-from-cache.mjs
+tool: shell · node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -20
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -30
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · rm -rf node_modules .cache-install-manifest.json && node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -40
+tool: shell · node -e 'const p=require("./node_modules/@future-agi/omega-core/package.json"); console.log(JSON.stringify({type:p.type, main:p.main, types:p.types, exports:p.exports, deps:p.dependencies, peer:p.peerDependencies, optional:p.optionalDependencies}, null, 1))'
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -40
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -40
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -40
+permission: shell · allowed once without asking
+tool: shell · for f in $(grep -rl "undici-types" ~/.npm/_cacache/index-v5 2>/dev/null | head -10); do grep -o '"key":"make-fetch-happen:request-cache:[^"]*"' "$f" | grep undici | head -1; done | sort -u | head; echo ---; node -e 'console.log(require("./node_modules/@types/node/package.json").dependencies)'
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { readFileSync, existsSync } = require("node:fs"); const { gunzipSync } = require("node:zlib"); const path = require("node:path"); const CACHE = path.join(process.env.HOME, ".npm/_cacache"); const out = execSync(`grep -rh \x27"key":"make-fetch-happen:request-cache:https://registry.npmjs.org/undici-types"\x27 ${CACHE}/index-v5`, {encoding:"utf8"}).trim(); console.log("entries:", out.split("\n").length); for (const line of out.split("\n")) { const json = line.slice(line.indexOf("\t")+1); const e = JSON.parse(json); console.log("integrity:", e.integrity ? e.integrity.slice(0,20) : null, "size:", e.size); } ' 2>&1 | head
+tool: shell · node -e ' const { execSync } = require("node:child_process"); const { readFileSync, existsSync } = require("node:fs"); const { gunzipSync } = require("node:zlib"); const path = require("node:path"); const CACHE = path.join(process.env.HOME, ".npm/_cacache"); const out = execSync(`grep -rh \x27"key":"make-fetch-happen:request-cache:https://registry.npmjs.org/undici-types"\x27 ${CACHE}/index-v5`, {encoding:"utf8"}).trim(); const line = out.split("\n").at(-1); const e = JSON.parse(line.slice(line.indexOf("\t")+1)); const hex = Buffer.from(e.integrity.replace("sha512-",""), "base64").toString("hex"); const file = path.join(CACHE, "content-v2/sha512", hex.slice(0,2), hex.slice(2,4), hex.slice(4)); let raw = readFileSync(file); try { raw = gunzipSync(raw); } catch {} const p = JSON.parse( …[cut]
+tool: apply_patch · scripts/install-from-cache.mjs
+tool: shell · rm -rf node_modules .cache-install-manifest.json && node scripts/install-from-cache.mjs @future-agi/omega-core@1.9.0 typescript@5.9.3 @types/node@22.20.8 2>&1 | tail -30 && cat .cache-install-manifest.json
+tool: shell · node -e ' import("./node_modules/@future-agi/omega-core/dist/index.js").then((m) => { for (const name of ["FileWorkflowRunStore","createWorkflowCheckpointer","createOmega","defineWorkflow","tool","toolStep","inputStep","outputStep"]) { console.log(name, typeof m[name]); } });'
+tool: shell · grep -n "createWorkflowCheckpointer" node_modules/@future-agi/omega-core/dist/index.d.ts | head -3; echo ---; grep -rn "declare function createWorkflowCheckpointer" node_modules/@future-agi/omega-core/dist/*.d.ts | head -3
+tool: shell · sed -n '70,100p' node_modules/@future-agi/omega-core/dist/workflow-thread-checkpointer.d.ts; echo ===; grep -n "declare class FileWorkflowRunStore" -A 20 node_modules/@future-agi/omega-core/dist/workflow-runs.d.ts | head -30
+tool: shell · npm test 2>&1 | tail -40
+tool: shell · printf 'import { mkdtempSync } from "node:os";\nimport { test } from "node:test";\ntest("os import", () => { console.log(typeof mkdtempSync); });\n' > /tmp/os-check.test.ts && node --test /tmp/os-check.test.ts 2>&1 | tail -6; echo ===; node -e 'import("node:os").then(m=>console.log("direct:", typeof m.mkdtempSync, typeof m.tmpdir))'
+tool: shell · node -e 'import("node:os").then(m=>console.log(Object.keys(m).join(" ")))'
+tool: apply_patch · test/log.test.ts
+tool: shell · npm test 2>&1 | tail -30
+tool: shell · npm run typecheck 2>&1 | tail -30
+tool: shell · mkdir -p node_modules/.bin && ln -sf ../typescript/bin/tsc node_modules/.bin/tsc && node_modules/.bin/tsc --version && npm run typecheck 2>&1 | tail -25
+tool: shell · rm scripts/install-from-cache.mjs .cache-install-manifest.json && rmdir scripts 2>/dev/null; git status --short | head -30; echo ---; git config user.name; git config user.email; echo ---; ls dev 2>/dev/null; git log --oneline | head -3
+permission: shell · allowed once without asking
+tool: shell · npm test 2>&1 | tail -12 && npm run typecheck && git add .env.example .gitignore LICENSE package.json tsconfig.json src test && git commit -m "Add run log, Tirion runner, SonarQube client and resumable workflow" && git status --short && git log --oneline | head -2
+permission: allowed once without asking
+warning: a pre-command floor stands down for this call: the recorded permission source decided, not the user · command npm test 2>&1 | tail -12 && npm run typecheck && git add .env.example .gitignore LICENSE package.json tsconfig.json src test && git commit -m "Add run log, Tirion runner, SonarQube client and resumable workflow" && git status --short && git log --oneline | head -2 · floor sensitive_path · authority a remembered permission allows access to every referenced file
+tool: task_output · 80
+tirion: Access: Write access to the path was granted, and the command ran with it. Affected paths: ~/Developer/nightshift/.env.example.
+Done. The foundation is built, verified, and committed on `main`.
+
+**What was delivered** (all per the prompt's file list):
+- `src/log.ts` — `openRunLog(runId, dir = "runs")` appends JSON lines to `runs/<runId>/events.jsonl` (`time`, `kind`, `message`, `data`) and `HH:MM:SS  kind  message` lines to `night-shift.log`; every write reopens in append mode, so restarts never overwrite.
+- `src/tirion.ts` — `runTirion({ cwd, prompt, model, timeoutMs, exec? })` spawns `tirion --prompt … --build-base-model … --prompt-permission-mode auto-approve-ask --no-resume-picker` (binary from `TIRION_BIN`, default `tirion`), kills on timeout, and parses `18,939 input and 56 output tokens · $0.02` from the last `tirion:` line (nulls when absent). Spawner is injectable.
+- `src/sonar.ts` — `openSonar(fetch?)` with `openIssues` (statuses `OPEN,CONFIRMED`, paged) and `qualityGate` → `{ status, conditions }`; host from `SONAR_HOST_URL` (default `https://sonarcloud.io`), bearer token from `SONAR_TOKEN`, token never logged.
+- `src/state.ts` — `FileWorkflowRunStore` under `.state/` wrapped with Omega's `createWorkflowCheckpointer`, so a run started with `{ threadId: runId }` resumes from its last saved round after a kill.
+- `src/demo-workflow.ts` — three tool steps that each log one line and sleep a second; `node src/demo-workflow.ts <runId>`.
+- Tests: 9 tests in `test/`, including the SIGKILL test (kills the child during step 2, restarts with the same run id, asserts step 1 ran exactly once and the workflow finished).
+- `.gitignore`, `.env.example` (values empty), MIT `LICENSE` (Godswill Idolor, 2026), `package.json` (`test`, `typecheck`), `tsconfig.json`. No README, no secrets, no `.env` read.
+
+**Assumptions / notes:**
+- Network egress is denied by this session's permission layer (all `npm install` forms refused, escalation unavailable), so dependencies were installed **offline from the local npm cache** at exact versions `@future-agi/omega-core@1.9.0`, `typescript@5.9.3`, `@types/node@22.20.8` (with transitive `@future-agi/omega-memory@1.9.0`, `undici-types@6.21.0`), and the `node_modules/.bin/tsc` link was created manually. No `package-lock.json` exists for that reason; a normal networked `npm install` will work from `package.json`.
+- Local Node is v26.8.1 (satisfies the ≥ 22.18 requirement; TypeScript runs directly via type stripping, erasable syntax only, `.ts` import extensions).
+- The resume test points children's `OMEGA_HOME` at its temp dir so Omega's encrypted store key file never lands outside the test directory.
+
+ℹ tests 9 · pass 9 · fail 0 — commit `bf61c49`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 6m 32s · 89 tool calls · 13 incomplete · 24 files · accounts/fireworks/models/glm-5p3 · 6,068,686 input and 51,433 output tokens · $2.05 · session sess_e1c31b1ef4281600

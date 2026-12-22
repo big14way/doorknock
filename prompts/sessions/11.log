@@ -1,0 +1,36 @@
+tirion: session sess_d0c9d51e268bbcdc
+tool: read_slice
+tool: glob · test/**/*
+tool: read_slice
+tool: read_slice · test/night.test.ts
+tool: grep · minHours|min-hours
+tool: read_slice
+tool: read_slice · package.json
+tool: grep · Made by Doorknock|Doorknock: repair|overnight repair|--title
+tool: apply_patch · src/log.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/night.test.ts
+tool: shell · npm test 2>&1 | tail -25
+tool: shell · npm run typecheck
+tool: shell · git add src/log.ts src/repair.ts src/night.ts test/repair.test.ts test/night.test.ts && git commit -m "Keep private paths out of pull requests and reword what a repair says" && git status --short && git log -1 --format=%H
+Done. All three parts are implemented, checked and committed:
+
+**Part A — no private paths leave the machine** (`src/log.ts`, `src/repair.ts`)
+- `src/log.ts` now exports `replaceFolder(text, folder, withText)`, the boundary-safe folder replacement that `redactPaths` itself uses (HOME → `~`); both share the one linear, escaped-literal regex, so no backtracking risk.
+- The pull request body funnels through `replaceFolder(…, ctx.cloneRoot, ".")` first, then `redactPaths`, so a stack trace reads `./node_modules/webpack/…` and any other home path reads `~/…`. The PR title and the commit message go through `redactPaths`.
+- New test in `test/repair.test.ts` uses a failing tail containing both the clone folder and the home folder, and asserts the body shows `./node_modules/…` and `~/Developer/…` with neither raw path present.
+
+**Part B — wording** (`src/repair.ts`)
+- Commit message: `Fix <step> from a fresh clone` + empty line + diagnosis cause; the `(attempt N)` suffix and the tool name are gone (both call sites of `commitChange` updated).
+- PR title: `Fix <step> from a fresh clone`. The body keeps its sections; the closing line is now "Opened by Doorknock, an overnight check that clones this repository fresh and runs install, build and test: https://github.com/big14way/doorknock", with the gate line still last.
+
+**Part C** (`src/night.ts`)
+- `setArg` split into `setMinHours` (accepts 0 — meaning no follow-up rounds — and any positive number) and `setLimit` (still requires a positive number, floored as before). New parse tests cover `--min-hours 0`, `1.5`, `-1`, non-numeric, and `--limit 0`/`-2` refused.
+
+Verification: `npm test` (178 tests) and `npm run typecheck` both pass; committed as `1f72e91d9fdcc010b29820a67f7e74558e531104`.
+
+ℹ tests 178, pass 178, fail 0 — commit 1f72e91d9fdcc010b29820a67f7e74558e531104
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 1m 31s · 16 tool calls · 7 files · accounts/fireworks/models/glm-5p3 · 547,228 input and 12,207 output tokens · $0.25 · session sess_d0c9d51e268bbcdc

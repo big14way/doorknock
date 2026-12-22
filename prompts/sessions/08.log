@@ -1,0 +1,70 @@
+tirion: session sess_8881c88b8cdee889
+tool: read_slice
+tool: glob · test/**
+tool: read_slice
+tool: read_slice
+tool: shell · ls node_modules/.bin/ | head -30; ls node_modules/@sonar/scan/bin/ 2>/dev/null; git status --short; git log --oneline -3
+tool: grep · gate|countLine|knocked on|could not be checked|refused
+tool: read_slice
+tool: read_slice · tsconfig.json
+tool: apply_patch · src/sonar.ts
+tool: write_file · src/gate.ts
+tool: apply_patch · src/gate.ts
+tool: apply_patch · src/tirion.ts
+tool: apply_patch · src/config.ts
+tool: apply_patch · doorknock.config.json
+tool: apply_patch
+tool: apply_patch · failed: the response ended before these arguments were complete
+tool: apply_patch · doorknock.config.json
+tool: read_slice · doorknock.config.json
+tool: apply_patch · doorknock.config.json
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · src/night.ts
+tool: write_file · src/watch.ts
+tool: apply_patch · package.json
+tool: shell · npm run typecheck 2>&1 | head -40
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/crew.test.ts
+tool: apply_patch · test/config.test.ts
+tool: apply_patch · test/sonar.test.ts
+tool: write_file · test/gate.test.ts
+tool: write_file · test/watch.test.ts
+tool: shell · npm test 2>&1 | tail -40
+tool: shell · node -e ' const { morningReport } = await import("./src/report.ts"); const events = JSON.parse(require("node:fs").readFileSync("/dev/stdin","utf8")); ' 2>/dev/null; node --input-type=module -e ' import { morningReport } from "./src/report.ts"; import { readFileSync } from "node:fs"; const lines = readFileSync("test/report.test.ts","utf8"); // rebuild NIGHT quickly by importing the test? Instead run the fixture manually: ' ; echo ---; grep -n "gate PASSED\|gateOf\|SonarQube" src/report.ts | head
+tool: shell · node --input-type=module -e ' import { morningReport } from "./src/report.ts"; const PR_12 = "https://github.com/owner/name/pull/12"; const GATE_URL = "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=night-1"; const result = (repo, over = {}) => ({ repo, status: "works", cause: null, kind: null, outcome: "no-repair", reason: null, pullRequestUrl: null, pullRequestNumber: null, patchPath: null, gate: null, failedOnce: false, seconds: 10, tirion: { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 }, ...over }); const repaired = result("owner/name", { status: "broken", cause: "the test expects a value the code no longer returns", kind: "code", outcome: "pull-request", pullRequestUrl: PR_12, pullRequestNumber: 12, gate: { ok: true, status: "passed", detail: "x", ur …[cut]
+tool: shell · node --input-type=module -e ' import { morningReport } from "./src/report.ts"; const PR_12 = "https://github.com/owner/name/pull/12"; const GATE_URL = "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=night-1"; const result = (repo, over = {}) => ({ repo, status: "works", cause: null, kind: null, outcome: "no-repair", reason: null, pullRequestUrl: null, pullRequestNumber: null, patchPath: null, gate: null, failedOnce: false, seconds: 10, tirion: { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 }, ...over }); const repaired = result("owner/name", { status: "broken", cause: "the test expects a value the code no longer returns", kind: "code", outcome: "pull-request", pullRequestUrl: PR_12, pullRequestNumber: 12, gate: { ok: true, status: "passed", detail: "x", ur …[cut]
+tool: read_slice · test/report.test.ts
+tool: read_slice · test/report.test.ts
+tool: apply_patch · src/gate.ts
+tool: apply_patch · test/repair.test.ts
+tool: shell · npm test 2>&1 | tail -12 && npm run typecheck 2>&1 | tail -5
+tool: shell · node -e 'const c = JSON.parse(require("fs").readFileSync("doorknock.config.json","utf8")); console.log("config ok:", c.sonarOrganization, c.tirionMaxModelRequests)' && git status --short && git diff --stat
+tool: shell · git add doorknock.config.json package.json src/config.ts src/crew.ts src/gate.ts src/night.ts src/repair.ts src/report.ts src/sonar.ts src/tirion.ts src/watch.ts test/config.test.ts test/crew.test.ts test/night.test.ts test/repair.test.ts test/report.test.ts test/sonar.test.ts test/tirion.test.ts test/gate.test.ts test/watch.test.ts && git commit -m "Gate every repair on SonarQube and add the watchdog" && git status --short
+All parts are built, tested and committed. What went in:
+
+- **Part A** — `sonarGate` in `src/gate.ts` with new SonarQube client methods in `src/sonar.ts` (project search/create, analysis check, CE task polling, PR quality-gate status, PR issues). The scanner is `node_modules/.bin/sonar-scanner-npm` resolved from Doorknock's own folder, run with cwd = the scanned folder, 10-minute timeout, token only in the child's env; polling is 5s × 4min; `GateResult` now carries `ok/status/detail/url/conditions/issues` with `"passed" | "failed" | "unavailable" | "not-configured"`. Every HTTP/process call is injectable; `test/gate.test.ts` covers all paths with fakes.
+- **Part B** — `src/repair.ts`: patch always written first (with a guaranteed final newline — tested against a cut-off diff), then the gate runs in both modes; a refusal triggers one more Tirion round with the conditions/issues as the brief, commit, re-verify, re-patch, and a second gate under key `<runId>-2`; a second refusal ends as the new `"refused"` outcome with nothing pushed; an unreachable gate is patch-only with the exact reason; a pass pushes and opens a **non-draft** PR whose body ends with the gate line and its link.
+- **Part C** — `src/report.ts`: Repaired bullets end with `SonarQube: passed (<link>)` / `SonarQube: not configured`, a new "Refused by SonarQube" section lists the failing conditions, and the count line gains `, <k> repaired, <r> refused by SonarQube`.
+- **Part D** — `runNight` creates the work folder before the first disk check (regression-tested with a real `statfs` on a missing folder), and the new `src/watch.ts` plus `npm run night` / `npm run watch` scripts watch the night, logging a watchdog event and restarting after 30s, at most 20 restarts; tested with a fake child.
+- **Part E** — optional `sonarOrganization` and `tirionMaxModelRequests` (25, set in `doorknock.config.json`); `runTirion` adds `--max-model-requests <n>`; the repair prompt gains the closing "smallest change / stop as soon as the failing command passes" line.
+
+Assumptions I made where the spec left room: the default branch is read from the fresh clone's current branch before the repair branch starts (fallback `main`); `GateInput` now carries `baseSha/defaultBranch/pullRequestKey` (the PR number was dropped, since scans key on the run id); a gate-fix round that changes nothing or fails verification ends as `refused` with a reason naming it, while a Tirion setup/limit failure there stays `not-repaired`; a patch-only repair whose gate was unreachable renders "SonarQube: unavailable"; the watch cap is 20 restarts (21 total starts).
+
+Test summary: `npm test` → 158 tests, 158 pass, 0 fail; `npm run typecheck` clean. Commit: `e68ccf8`.
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 11m 55s · 55 tool calls · 1 failed · 24 files · accounts/fireworks/models/glm-5p3 · 6,545,726 input and 221,513 output tokens · $2.77 · session sess_8881c88b8cdee889

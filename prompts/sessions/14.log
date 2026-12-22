@@ -1,0 +1,49 @@
+tirion: session sess_65c080263d134753
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: glob · test/*.ts
+tool: read_slice
+tool: read_slice · test/night.test.ts
+tool: read_slice · test/night.test.ts
+tool: read_slice
+tool: read_slice
+tool: grep · gh|export (const|type|async function|function)
+tool: read_slice
+tool: read_slice · src/targets.ts
+tool: read_slice · package.json
+tool: apply_patch · src/github.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/crew.test.ts
+tool: apply_patch · test/github.test.ts
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: apply_patch · src/github.ts
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: shell · npm test 2>&1 | tail -30
+tool: apply_patch · test/night.test.ts
+tool: shell · npm test 2>&1 | tail -30
+tool: shell · git status --short && git diff --stat
+tool: shell · git add src/crew.ts src/github.ts src/night.ts test/crew.test.ts test/github.test.ts test/night.test.ts test/watch.test.ts && git commit -m "Add a checks-only night that needs no accounts and say what happened to a broken repository" && git status --short
+Done. Both parts are implemented, verified and committed.
+
+**Part A — `--checks-only`**
+- `parseArgs` takes `--checks-only` and rejects it without `--only`; the CLI exits 1 printing the usage line plus `checks-only needs --only`.
+- Preflight in this mode runs only `git --version` (injectable as `gitCheck`) and logs `preflight: git ok, checks only (no repairs, no model)` — no `gh`, no Tirion, and the account preflight is bypassed entirely.
+- Since `listTargets` uses `gh repo list`, a checks-only night builds its queue straight from `--only` (bare names become `<owner>/<name>`; other owners' names are dropped, as today's filter would) and still saves/reuses `queue.json` for restarts.
+- Clones go through `cloneAnonymously` in `github.ts` — `git clone --depth 1 https://github.com/<owner>/<name>.git`, the same command `src/check.ts` makes — sharing one `cloneInto` helper (guard, clear, run) with `cloneFresh` rather than duplicating it. It flows `night → CrewRequest.clone → CheckRepoRequest.clone`.
+- Diagnosis is rules-only (`rulesOnly` flag): `ruleDiagnosis`, else cause `not diagnosed (checks only)`; no Omega agent, and with `checkOnly` set no branch, push or pull request ever happens. The Omega workflow, checkpoints, journal, two-minute second look, log/restart lines and report all stay as in a normal night; the report gains `Checks only: no repairs were attempted.` under its count line.
+- `watch.ts` already passes every argument through, so per the task's own condition it was left untouched (only its test gained a case).
+
+**Part B — the result line**
+- `crew.ts`'s reporter now logs `<repo> broken, repaired` (kept pull request or patch), `<repo> broken, repair refused by SonarQube`, or `<repo> broken, not repaired`; works / nothing-to-run / tool-missing lines are unchanged, and the event's data still carries the full result — all readers already read status from the data.
+
+Assumptions worth noting: the report note is inserted by `night.ts` after `writeMorningReport` because `report.ts` was outside the listed files; and the shared clone lives in `github.ts` (check.ts itself stayed untouched, being outside the listed files). The recorded no-repair reason is `checks only`.
+
+Verification: `npm run typecheck` clean; `npm test` all green (new cases: checks-only night end-to-end, parseArgs/usage error, rules-only and not-diagnosed crews, clone forwarding, `cloneAnonymously` command/guard, result-line unit cases, watch passthrough).
+
+tests 195, pass 195, fail 0 — commit 16e77c9
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 3m 54s · 28 tool calls · 21 files · accounts/fireworks/models/glm-5p3 · 2,392,394 input and 51,601 output tokens · $1.20 · session sess_65c080263d134753

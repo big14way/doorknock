@@ -1,0 +1,137 @@
+tirion: session sess_442afdf89666136d
+tool: read_slice · src/night.ts
+tool: read_slice · src/crew.ts
+tool: read_slice · src/repair.ts
+tool: read_slice · src/tirion.ts
+tool: read_slice · src/report.ts
+tool: read_slice · src/log.ts
+tool: read_slice · src/config.ts
+tool: read_slice · src/scout.ts
+tool: read_slice · doorknock.config.json
+tool: shell · ls test dev src && cat package.json
+tool: read_slice · src/state.ts
+tool: read_slice · src/github.ts
+tool: read_slice · test/crew.test.ts
+tool: read_slice · test/night.test.ts
+tool: read_slice · test/crew-child.ts
+tool: read_slice · test/repair.test.ts
+tool: read_slice · test/tirion.test.ts
+tool: read_slice · test/report.test.ts
+tool: read_slice · test/log.test.ts
+tool: shell · ls ~/Developer/_ref/omega/docs && grep -rl "tool journal" ~/Developer/_ref/omega/docs | head
+tool: read_slice · test/resume.test.ts
+tool: read_slice · test/config.test.ts
+tool: shell · grep -n -i "tool journal" ~/Developer/_ref/omega/docs/public-docs/concepts/durability.md ~/Developer/_ref/omega/docs/public-docs/concepts/workflow-execution.md | head -40
+tool: shell · grep -rn -i "journal" ~/Developer/_ref/omega/docs/public-docs/orchestration/durable-runs-options.md | head -30; echo ---; ls ~/Developer/_ref/omega/docs/public-docs/orchestration/
+tool: shell · grep -rn -i "journal" ~/Developer/_ref/omega/docs/public-docs/orchestration/workflows-execution.md ~/Developer/_ref/omega/docs/public-docs/orchestration/workflows-options.md ~/Developer/_ref/omega/docs/public-docs/orchestration/workflows.md | head -40
+tool: shell · grep -n -A 30 "Crash recovery: journal" ~/Developer/_ref/omega/docs/public-docs/components/runtime-and-context-options.md | head -80
+tool: shell · ls node_modules/@future-agi/omega-core && cat node_modules/@future-agi/omega-core/package.json | head -40
+tool: shell · grep -rn "FileOmegaDurableTaskJournalStore\|InMemoryOmegaDurableTaskJournalStore\|setDefaultToolJournal" node_modules/@future-agi/omega-core/dist/index.d.ts | head; echo ---; grep -n "createOmega" node_modules/@future-agi/omega-core/dist/index.d.ts | head
+tool: shell · grep -rln "FileOmegaDurableTaskJournalStore" node_modules/@future-agi/omega-core/dist/*.d.ts | head; echo ---; grep -n "journal" node_modules/@future-agi/omega-core/dist/index.d.ts | head -20
+tool: shell · cat node_modules/@future-agi/omega-core/dist/durable-task-journal-store.d.ts
+tool: shell · grep -n "journal" node_modules/@future-agi/omega-core/dist/workflow.d.ts 2>/dev/null | head; echo ---; grep -rn "journal" node_modules/@future-agi/omega-core/dist/workflow-runner.d.ts 2>/dev/null | head; echo ---; grep -rn "createOmega" node_modules/@future-agi/omega-core/dist/*.d.ts | grep -v map | head
+tool: shell · sed -n '400,460p' node_modules/@future-agi/omega-core/dist/workflow.d.ts; echo ===; grep -rn "RuntimeJournalOptions" node_modules/@future-agi/omega-core/dist/runtime.d.ts | head -5
+tool: shell · grep -rn -B2 -A8 "interface RuntimeJournalOptions" node_modules/@future-agi/omega-core/dist/types.d.ts; echo ===; grep -n "AgentWorkflowRunOptions\b" node_modules/@future-agi/omega-core/dist/workflow.d.ts | head; echo ===; grep -rn "runWorkflow(" node_modules/@future-agi/omega-core/dist/workflow.d.ts | head
+tool: shell · sed -n '1343,1355p' node_modules/@future-agi/omega-core/dist/types.d.ts; echo ===; grep -n "runWorkflow" node_modules/@future-agi/omega-core/dist/workflow.d.ts | head; echo ===; grep -rn "interface AgentWorkflowRunOptions" node_modules/@future-agi/omega-core/dist/*.d.ts | head -3
+tool: shell · grep -rn "runWorkflow" node_modules/@future-agi/omega-core/dist/app.d.ts 2>/dev/null | head; ls node_modules/@future-agi/omega-core/dist | grep -i "app\|omega" | head
+tool: shell · grep -rn "runWorkflow" node_modules/@future-agi/omega-core/dist/omega.d.ts | head; echo ===; grep -rn "createOmega\b" node_modules/@future-agi/omega-core/dist/omega.d.ts | head
+tool: grep · runWorkflow
+tool: shell · grep -rn -B2 -A20 "interface OmegaWorkflowRunOptions\b" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -60
+tool: shell · grep -n -B3 -A40 "interface AgentWorkflowRunInput" node_modules/@future-agi/omega-core/dist/workflow.d.ts | head -70
+tool: shell · cat node_modules/@future-agi/omega-core/dist/workflow-tool-node-journal.d.ts 2>/dev/null | head -40; echo ===; grep -rn "journal" node_modules/@future-agi/omega-core/dist/workflow-thread-checkpointer.d.ts | head; echo ===; grep -rn -B5 "readonly journal?: RuntimeJournalOptions;" node_modules/@future-agi/omega-core/dist/runtime.d.ts | sed -n '1,20p'
+tool: shell · grep -rn "interface OmegaWorkflowRunOptions" node_modules/@future-agi/omega-core/dist/*.d.ts; echo ===; grep -n "workflow-tool-node-journal" node_modules/@future-agi/omega-core/dist/index.d.ts; echo ===; grep -rn "journal" node_modules/@future-agi/omega-core/dist/graph-workflow*.d.ts 2>/dev/null | head
+tool: shell · grep -rn "journal" node_modules/@future-agi/omega-core/dist/index.d.ts; echo ===; grep -rln "tool-journal-default\|workflow-tool-node-journal" node_modules/@future-agi/omega-core/dist/*.js | head -5
+tool: shell · grep -rn -B5 "createOmega" node_modules/@future-agi/omega-core/dist/index.d.ts; grep -rln "declare function createOmega\|export declare function createOmega" node_modules/@future-agi/omega-core/dist/*.d.ts
+tool: shell · grep -rn -B2 -A40 "export declare function createOmega" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -70
+tool: shell · grep -n -B3 -A6 "readonly journal" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -40
+tool: shell · grep -n -B3 -A6 "journal" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -50
+tool: shell · grep -n -B2 -A8 "interface OmegaAppOptions" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -40; echo ===; awk '/interface OmegaAppOptions/,/^}/' node_modules/@future-agi/omega-core/dist/framework.d.ts | grep -n "journal"
+tool: shell · sed -n '920,960p' node_modules/@future-agi/omega-core/dist/runtime.d.ts
+tool: read_slice · src/targets.ts
+tool: read_slice · src/diagnose.ts
+tool: read_slice · src/gate.ts
+tool: shell · grep -rn -i "idempotent\|readonly\|read-only" node_modules/@future-agi/omega-core/dist/types.d.ts | head -20; echo ===; grep -rn -i "idempotent" node_modules/@future-agi/omega-core/dist/tools.d.ts | head
+tool: shell · grep -rn -i "idempotent\|readOnly\|read_only\|reversible\|riskLevel" node_modules/@future-agi/omega-core/dist/workflow-tool-node-journal.d.ts; echo ===; grep -rn -B3 -A25 "runWorkflowToolNodeJournaled" node_modules/@future-agi/omega-core/dist/workflow-tool-node-journal.d.ts | head -60
+tool: shell · grep -n "may repeat\|mayRepeat\|readOnly\|idempotent" node_modules/@future-agi/omega-core/dist/workflow-tool-node-journal.js | head; echo ===; grep -rn "idempotent\|readOnly" node_modules/@future-agi/omega-core/dist/tool.d.ts 2>/dev/null | head; ls node_modules/@future-agi/omega-core/dist | grep -i "^tool"
+tool: shell · grep -n -B5 -A10 "annotation" node_modules/@future-agi/omega-core/dist/tools.d.ts | head -50
+tool: shell · grep -rn "export declare function tool\b" node_modules/@future-agi/omega-core/dist/*.d.ts; grep -rn -B3 -A40 "DefineToolOptions" node_modules/@future-agi/omega-core/dist/tool-forge.d.ts 2>/dev/null | head -60
+tool: shell · grep -rn -B2 -A30 "interface ToolDefinition\b\|type ToolDefinition\b" node_modules/@future-agi/omega-core/dist/types.d.ts | head -60
+tool: shell · grep -rn -B2 -A25 "interface ToolAnnotations" node_modules/@future-agi/omega-core/dist/types.d.ts | head -40
+tool: shell · sed -n '95,150p' node_modules/@future-agi/omega-core/dist/workflow-tool-node-journal.js
+tool: shell · grep -rn -B2 -A15 "function isOrUndetermined\|function toolAnnotation" node_modules/@future-agi/omega-core/dist/*.js | head -50
+tool: shell · grep -rn -B5 -A30 "OmegaToolDefinitionInput" node_modules/@future-agi/omega-core/dist/framework.d.ts | head -60; sed -n '1890,1910p' node_modules/@future-agi/omega-core/dist/framework.d.ts
+permission: shell · allowed once without asking
+tool: shell · cd /tmp && rm -rf jexp && mkdir jexp && cd jexp && node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>stderr.txt; echo "exit=$?"; grep -c OMEGA_WORKFLOW_TOOL_JOURNALAbsent stderr.txt; grep -o "OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT" stderr.txt | head -2; ls state calls
+tool: read_slice · src/sonar.ts
+tool: read_slice · test/scout.test.ts
+tool: shell · grep -n "from \"./types.js\"\|export \* from \"./types" node_modules/@future-agi/omega-core/dist/index.d.ts | head; grep -rn "types.js" node_modules/@future-agi/omega-core/dist/index.d.ts | head
+tool: apply_patch · src/config.ts
+tool: read_slice · src/config.ts
+tool: apply_patch · src/config.ts
+tool: write_file · src/tirion.ts
+tool: write_file · src/log.ts
+tool: apply_patch · src/log.ts
+tool: apply_patch · src/scout.ts
+tool: apply_patch · src/github.ts
+tool: read_slice · src/github.ts
+tool: apply_patch · src/github.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/crew.ts
+permission: shell · allowed once without asking
+tool: shell · cd /tmp/jexp && rm -rf runs state calls omega-home stderr.txt && node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>stderr.txt; echo "exit=$?"; grep -c "OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT" stderr.txt; ls state; echo "--- restart:"; node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>stderr2.txt; echo "exit=$?"; grep -c "OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT" stderr2.txt; wc -l calls/*.txt
+permission: shell · allowed once without asking
+tool: shell · cd /tmp/jexp && rm -rf runs state calls omega-home && node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>s1.txt & CHILD=$!; for i in $(seq 1 200); do [ -f calls/fixes.txt ] && break; sleep 0.1; done; sleep 0.3; kill -9 $CHILD; wait $CHILD 2>/dev/null; echo "killed"; node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>s2.txt; echo "restart exit=$?"; grep -c OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT s1.txt s2.txt; wc -l calls/*.txt; tail -2 runs/jexp-run/events.jsonl
+permission: shell · allowed once without asking
+tool: shell · cd /tmp/jexp && rm -rf runs state calls omega-home s1.txt s2.txt; (node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>s1.txt & echo $! > pid.txt; wait $(cat pid.txt); echo "first-exit=$?" > first.txt) & for i in $(seq 1 300); do [ -f calls/fixes.txt ] && break; sleep 0.1; done; sleep 0.5; kill -9 $(cat pid.txt) 2>/dev/null; sleep 0.2; cat first.txt 2>/dev/null; echo "killed at:"; wc -l calls/*.txt; node ~/Developer/doorknock/test/crew-child.ts jexp-run owner/name ./runs ./state ./calls ./omega-home 2>s2.txt; echo "restart exit=$?"; grep -c OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT s1.txt s2.txt; wc -l calls/*.txt; grep -c '"kind":"result"' runs/jexp-run/events.jsonl
+tool: write_file · src/report.ts
+tool: write_file · src/night.ts
+tool: shell · npm run typecheck 2>&1 | head -40
+tool: apply_patch · src/report.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · test/tirion.test.ts
+tool: write_file · test/log.test.ts
+tool: apply_patch · test/log.test.ts
+tool: apply_patch · test/log.test.ts
+tool: apply_patch · test/scout.test.ts
+tool: apply_patch · test/config.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/repair.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/crew.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/night.test.ts
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: shell · npm test 2>&1 | tail -60
+tool: shell · npm test 2>&1 | grep -E "^✖|^✔ .*(fail|pass)? # |# fail|# pass|# tests" | head -40; echo ====; npm test 2>&1 | grep -B2 -A12 "offline\|secret" | head -60
+tool: shell · node --test test/report.test.ts 2>&1 | head -50
+tool: shell · node -e ' import("./src/report.ts").then(({ morningReport }) => { const { readFileSync } = require("node:fs"); const src = readFileSync("test/report.test.ts", "utf8"); // reproduce NIGHT by importing the test file is awkward; instead build minimal inline });' 2>/dev/null; node --input-type=module -e ' import { morningReport } from "./src/report.ts"; const event = (time, kind, message, data) => ({ time, kind, message, data }); const result = (repo, over = {}) => ({ repo, status: "works", cause: null, kind: null, outcome: "no-repair", reason: null, pullRequestUrl: null, pullRequestNumber: null, patchPath: null, gate: null, failedOnce: false, seconds: 10, tirion: { runs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 }, ...over }); const secret = ***REDACTED***", { status: "broken", ca …[cut]
+tool: apply_patch · src/report.ts
+tool: shell · npm test 2>&1 | tail -30
+tool: shell · node --test test/crew.test.ts test/resume.test.ts 2>&1 | tail -25
+tool: shell · git status --short && ls runs/ && ls runs/*/ 2>/dev/null | head -20
+tool: apply_patch · test/crew.test.ts
+tool: shell · rm -rf runs/jexp-run runs/crew-nopr state calls omega-home s2.txt && git status --short && ls runs/
+tool: shell · ls .state/ 2>/dev/null; npm test 2>&1 | tail -8 && npm run typecheck && git status --short | grep '??' ; ls runs/
+tool: diff_context
+tool: shell · git add doorknock.config.json src/config.ts src/crew.ts src/github.ts src/log.ts src/night.ts src/repair.ts src/report.ts src/scout.ts src/state.ts src/tirion.ts test/config.test.ts test/crew.test.ts test/log.test.ts test/night.test.ts test/repair.test.ts test/report.test.ts test/scout.test.ts test/tirion.test.ts && git commit -m "Fix what the first rehearsal showed" && git status --short && git log -1 --format=%H
+All ten rehearsal problems are fixed, tested, and committed. Summary of what changed:
+
+1. **Tirion setup** — `tirionProviderProfile: "fireworks"` added to the config (optional field, no default); `runTirion` passes it to the child as `TIRION_BUILD_PROVIDER_PROFILE` (rest of env inherited). New `"setup"` reason for "no provider is configured" output or an unstartable binary. Every `"tirion"` event now carries ok/exitCode/reason/seconds/tokens/cost plus the last 15 output lines when it failed. A setup failure stops the repair at once (`not-repaired`/`setup`), the night logs one `tirionSetup` error, runs checks only afterwards, and the report says "not repaired: Tirion was not set up". Preflight (gh auth + a one-word Tirion answer from an empty temp folder) runs before the queue, logs `"preflight"`, and is injectable.
+2. **Report robustness** — the bill now comes from the `tirion` numbers on `result` events, and unreadable events are skipped, never thrown on.
+3. **Timestamps** — night-shift.log lines start with the full UTC ISO time (`2026-12-21T19:30:46Z`).
+4. **Private paths** — one `redactPaths` function in log.ts (HOME → `~`, only at folder boundaries) used by the event log, the human log, and the saved step logs.
+5. **Tool journal** — `state.ts` builds a file-backed `FileOmegaDurableTaskJournalStore` (`.state/tool-journal.json`) keyed per crew thread; the kill-and-restart test now also asserts the finished steps' tools are not called again and the `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` warning is gone (verified against the real warning before the fix).
+6. **Follow-up rounds** — `checkOnly` on CrewRequest makes the Fixer return null; the report's per-repo result keeps the earlier repair's fields and usage, so a repository is repaired at most once a night (limit requeue excepted).
+7. **Restart requeues** — a repo whose latest outcome was a requeue (result followed by `paused`, never run again) is treated as still pending.
+8. **`--no-pull-requests`** — every repair ends as `fix.patch`, nothing pushed, no PR; the start event records `pullRequests: false`.
+9. **Low disk** — `statfsSync` on the work folder before each repository; below 2 GB it logs `stopped: low disk (<n> GB free)`, skips follow-ups, still writes the report and `finished`; injectable.
+10. **`simpatico`** removed from `alsoAllowPullRequests`.
+
+Assumptions I made: "the result keeps the earlier repair's fields" is implemented where results are aggregated (`latestResults`), since a follow-up pass runs a fresh workflow thread that cannot see pass 1's data; a preflight Tirion failure logs the same setup-error marker so repos checked after it get the same report line; a gh-only preflight failure is logged but doesn't by itself stop repairs (unspecified); `crew_fixer`/`crew_reporter` are annotated idempotent so a kill mid-step still re-runs that step (the pre-journal resume behavior), while scout/diagnoser are read-only. An early shell experiment of mine leaked test artifacts into the project root; I removed them — `runs/rehearsal-1` and everything else under `runs/` is untouched.
+
+`npm test`: tests 108, pass 108, fail 0 (and `npm run typecheck` clean). Commit: `3a34dffc97b40968c81073b24b128481ec561efc`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 10m 34s · 114 tool calls · 1 failed · 25 files · accounts/fireworks/models/glm-5p3 · 10,657,051 input and 91,955 output tokens · $3.36 · session sess_442afdf89666136d

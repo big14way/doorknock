@@ -1,0 +1,72 @@
+tirion: session sess_61953f55ac8a4b1b
+tool: read_slice
+tool: glob · {src,test}/**/*.ts
+tool: read_slice · ~/Developer/doorknock/src/scout.ts
+tool: read_slice · ~/Developer/doorknock/src/detect.ts
+tool: read_slice · ~/Developer/doorknock/src/github.ts
+tool: read_slice · ~/Developer/doorknock/src/tirion.ts
+tool: read_slice · ~/Developer/doorknock/src/log.ts
+tool: read_slice · ~/Developer/doorknock/src/demo-workflow.ts
+tool: read_slice · ~/Developer/doorknock/src/state.ts
+tool: read_slice · ~/Developer/doorknock/src/report.ts
+tool: read_slice · ~/Developer/doorknock/src/sonar.ts
+tool: read_slice · ~/Developer/doorknock/test/scout.test.ts
+tool: grep · runAgent|export declare
+tool: grep · declare function runAgent
+tool: grep · (declare (function|type|interface|const) (defineAgent|OmegaAgent|DefineAgentOptions|OmegaRunValue|RunAgentOptions|RunOutput|createOmega))
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/framework.d.ts
+tool: grep · defineAgent
+tool: grep · (DefineAgentOptions|OmegaRunValue|RunAgentOptions|RunOutput|OmegaAgent) =|type (DefineAgentOptions|OmegaRunValue|RunAgentOptions|RunOutput|OmegaAgent)\b
+tool: grep · RunOutput|RunAgentOptions|DefineAgentOptions
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/framework.d.ts
+tool: grep · RunOutput =|interface RunOutput|RunInput =|interface RunInput
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/types.d.ts
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/types.d.ts
+tool: read_slice · ~/Developer/doorknock/test/github.test.ts
+tool: grep · interface ModelUsage
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/types.d.ts
+tool: read_slice · ~/Developer/doorknock/test/tirion.test.ts
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/package.json
+tool: grep · runAgent
+tool: grep · export
+tool: read_slice · ~/Developer/doorknock/node_modules/@future-agi/omega-core/dist/index.d.ts
+tool: grep · framework
+tool: shell · grep -n "framework" node_modules/@future-agi/omega-core/dist/index.d.ts | head; grep -c "export" node_modules/@future-agi/omega-core/dist/index.d.ts
+tool: write_file · ~/Developer/doorknock/doorknock.config.json
+tool: write_file · ~/Developer/doorknock/src/config.ts
+tool: write_file · ~/Developer/doorknock/src/targets.ts
+tool: write_file · ~/Developer/doorknock/src/diagnose.ts
+tool: write_file · ~/Developer/doorknock/src/gate.ts
+tool: apply_patch · src/scout.ts
+tool: write_file · ~/Developer/doorknock/src/repair.ts
+tool: write_file · ~/Developer/doorknock/test/config.test.ts
+tool: write_file · ~/Developer/doorknock/test/targets.test.ts
+tool: write_file · ~/Developer/doorknock/test/diagnose.test.ts
+tool: write_file · ~/Developer/doorknock/test/repair.test.ts
+tool: shell · npm test 2>&1 | tail -30 && npm run typecheck 2>&1 | tail -20
+tool: read_slice · ~/Developer/doorknock/test/repair.test.ts
+tool: write_file · /tmp/doorknock-debug/repair-debug.mjs
+tool: shell · node /tmp/doorknock-debug/repair-debug.mjs 2>&1 | head -60
+tool: apply_patch · src/config.ts
+permission: shell · allowed once without asking
+tool: shell · rm -rf /tmp/doorknock-debug && npm test 2>&1 | tail -12 && npm run typecheck 2>&1 | tail -12
+tool: shell · cat .gitignore && git status --short
+tool: shell · git add doorknock.config.json src/config.ts src/diagnose.ts src/gate.ts src/repair.ts src/targets.ts src/github.ts src/scout.ts test/config.test.ts test/diagnose.test.ts test/repair.test.ts test/targets.test.ts && git commit -m "Add the target list, the diagnosis and the repair" && git status --short && git rev-parse HEAD
+Done. Everything in the task was built, verified and committed.
+
+**What was added**
+- `doorknock.config.json` and `src/config.ts` — `loadConfig`/`parseConfig`; every missing or malformed field throws an error naming that field (date format and integer ≥ 1 included).
+- `src/targets.ts` — `listTargets(config, run?)`: exact `gh repo list <owner> --limit 300 --json …` call, keeps public / non-fork / non-archived / unskipped / not-doorknock repos, oldest push first, with the three pull-request rules (`neverPullRequest` wins over both the cutoff and the allow-list; a push on the cutoff day itself is not "before" it).
+- `src/diagnose.ts` — the Diagnoser (Omega `runAgent`, model `"fireworks-ai:" + config.model`, no tools) with the required rules written into its instructions; strict parsing that tolerates one ```json fence and falls back to `could not diagnose` / `checker`; the cheap network rule (ENOTFOUND, ETIMEDOUT, ECONNRESET, EAI_AGAIN, "network", "socket hang up", "fetch failed") answers `network` without calling the model; `ask` is injectable.
+- `src/gate.ts` — the `Gate` type and `noGate` ("not-configured").
+- `src/repair.ts` — `repairRepo` with branch `doorknock/<runId>`, the constrained Tirion prompt, no-change attempts failing, commit then from-scratch verification (local branch clone + the scout step runner with the stripped environment), retry with the new failing tail, draft pull request with the required body (what broke / cause / file list / proof with seconds / "Made by Doorknock's overnight run"), gate result recorded, `runs/<runId>/repos/<name>/fix.patch` when pull requests are barred, `limit` passed through as `not-repaired`/`limit`, per-sub-step logging, and node_modules + verification folder always deleted.
+- Small additive edits: `scout.ts` now exports `repoName`/`safeEnv`/`tailOf`; `github.ts` `openPullRequest` takes an optional `draft` (existing behavior unchanged).
+- Four new test files, all with fakes — no real process, model or network.
+
+**Assumptions made** (spec was silent): a no-file-change attempt is retried while attempts remain (with a hint in the next prompt); the gate runs only on the pull-request path; Tirion runs in the project folder of the kept clone; the patch is `git diff <base commit> HEAD` captured from the branch point.
+
+`npm test` and `npm run typecheck` both pass (73 tests, 0 failures); commit `827f0ad2e919fd7e73c4e683c54ac7f508a51b11`.
+
+Tests: 73 pass, 0 fail · commit 827f0ad2e919fd7e73c4e683c54ac7f508a51b11
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 5m 40s · 52 tool calls · 40 files · accounts/fireworks/models/glm-5p3 · 2,420,535 input and 76,364 output tokens · $1.10 · session sess_61953f55ac8a4b1b

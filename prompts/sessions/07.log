@@ -1,0 +1,34 @@
+tirion: session sess_667633d53b41045a
+tool: read_slice
+tool: glob · test/**/*.ts
+tool: read_slice
+tool: read_slice
+tool: grep · runId|openRunLog
+tool: grep · runId: "[^"]*"
+tool: grep · runId
+tool: shell · nl -ba src/tirion.ts | sed -n '33,39p'; echo ---; nl -ba src/diagnose.ts | sed -n '108,120p'; echo ---; nl -ba src/sonar.ts | sed -n '84,90p'
+tool: apply_patch · src/log.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/crew.ts · failed: search text was not found
+tool: apply_patch · src/crew.ts
+tool: apply_patch · test/log.test.ts
+tool: shell · npm test 2>&1 | tail -40
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: shell · git add src/log.ts src/diagnose.ts src/sonar.ts src/tirion.ts src/config.ts src/crew.ts src/report.ts src/night.ts doorknock.config.json test/log.test.ts test/diagnose.test.ts test/night.test.ts test/sonar.test.ts test/config.test.ts && git commit -m "Fix the SonarQube issues, narrow the network rule and add a nightly Tirion budget" && git status --short
+All three parts are done and committed.
+
+**Part A — SonarQube issues**
+1. **tssecurity:S8707 (path traversal)**: `openRunLog` now validates the run id once against `/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/` (exported `isRunId`), builds the run folder from the validated value, resolves the runs folder and refuses anything that would leave it. `night.ts` rejects a bad `--run` value in `parseArgs`, so it exits with the usage message; `parseArgs` is now exported and covered by a spawn test. Tests refuse `"../x"`, `"a/b"`, `""` (plus `.hidden`, `x/../y`, `/abs`) and assert no folder is created.
+2. **typescript:S2871**: the key sort in `diagnose.ts` now uses `(a, b) => a.localeCompare(b)`; the checked key order is unchanged.
+3. **typescript:S8786**: all three regexes rewritten with plain string functions — the ```` ```json ```` fence is stripped with `startsWith`/`endsWith`/`slice`, the Sonar host's trailing slashes with a char loop, and the token counts are read from the summary line by locating `" input and "` / `" output tokens"` and validating the digit runs. Existing tests still pass.
+4. **text:S8564 (package.json)**: untouched as instructed — the lockfile is handled outside this task.
+
+**Part B** — `NETWORK_PATTERN` no longer matches the bare word "network"; it now matches only ENOTFOUND, ETIMEDOUT, ECONNRESET, ECONNREFUSED, EAI_AGAIN, ENETUNREACH, `getaddrinfo`, `socket hang up`, `fetch failed`, `network timeout`, `network is unreachable` and `request to <url> failed`. Tests: a stack line through `node_modules/hardhat/src/internal/hardhat-network/provider/provider.ts` and the bare-word case both reach the model.
+
+**Part C** — new optional config `maxTirionInputTokensPerNight` (validated as a positive whole number; set to `12000000` in `doorknock.config.json`). Before each repository `night.ts` sums the input tokens of the run's "result" events (the bill's input-token line); at or above the budget it logs one `budget` event ("the night's Tirion budget is used up: \<used\> of \<budget\> input tokens; checks go on, repairs stop") and runs every later repository with `checkOnly`, passing the reason through `crew.ts` (`checkOnlyReason`) so it lands in the result event, with `report.ts` also marking post-budget results and rendering "not repaired: the night's Tirion budget was used up" in "Stopped working, needs you". Tests cover budget-stops-repairs-not-checks and no-budget-no-limit.
+
+One assumption: `budgetSpent` re-reads the run's events and treats a saved `budget` event as authoritative, so a restart neither re-logs the event nor resumes repairs.
+
+Tests: 116 pass, 0 fail. Commit: `356543b`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 5m 19s · 15 tool calls · 16 files · accounts/fireworks/models/glm-5p3 · 1,110,888 input and 68,959 output tokens · $0.70 · session sess_667633d53b41045a

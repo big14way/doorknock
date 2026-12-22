@@ -1,0 +1,28 @@
+tirion: session sess_d4c22696629edd07
+tool: shell · ls src test && cat package.json tsconfig.json
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: shell · ls prompts dev && head -50 prompts/*.md dev/* 2>/dev/null | head -120
+tool: write_file · ~/Developer/nightshift/src/github.ts
+tool: write_file · ~/Developer/nightshift/src/report.ts
+tool: apply_patch · ~/Developer/nightshift/src/tirion.ts
+tool: write_file · ~/Developer/nightshift/test/github.test.ts
+tool: write_file · ~/Developer/nightshift/test/report.test.ts
+tool: apply_patch · ~/Developer/nightshift/test/tirion.test.ts
+tool: shell · npm test 2>&1 | tail -25 && npm run typecheck
+tool: shell · git status --short && git add src/github.ts src/report.ts src/tirion.ts test/github.test.ts test/report.test.ts test/tirion.test.ts && git commit -m "Add GitHub helper and morning report" && git log -1 --format=%H
+Done. What was built, following the existing `log.ts`/`sonar.ts`/`tirion.ts` style:
+
+- **src/github.ts** — `CommandRunner` (default spawns via `node:child_process`, throws on non-zero exit) plus `cloneFresh` (refuses paths outside `NIGHTSHIFT_WORK`, default `.work`; removes an existing folder inside it first; `gh repo clone … -- --depth 1`), `startBranch` (`git checkout -B`, restart-safe), `changedFiles` (`git status --porcelain`), `commitAndPush` (throws for `main`/`master` before any command runs), `openPullRequest` (`gh pr list` first, so an existing PR is reused; otherwise `gh pr create`), and `pullRequestState`. Nothing merges or deletes branches.
+- **src/report.ts** — `morningReport` renders the greeting (start, end, total hours) then Done / Went wrong / Needs you / The bill in order, with "Nothing." for empty sections and "no fixes finished" instead of dividing by zero; `writeMorningReport` reads `events.jsonl` and writes `morning-report.md` beside it.
+- **src/tirion.ts** — added `reason: "timeout" | "limit" | "failed" | null` (limit matches "rate limit", "429", "usage limit", "paused"); existing fields and tests unchanged.
+- **Tests** — `test/github.test.ts` (fake runner asserting exact commands, refusal to push to main/master, refusal to touch paths outside the work folder, existing-PR reuse), `test/report.test.ts` (fixed event list, each section, zero finished fixes, file round-trip), and four new reason tests in `test/tirion.test.ts`.
+
+Assumptions I made, since no event vocabulary existed yet: a finished fix is kind `fix` with `{ repo, rule, url }`, a PR awaiting approval is kind `approval` with `{ repo, url }`, a skip is kind `skipped` with `{ repo, reason }`, and a Tirion run is kind `tirion` with the `runTirion` usage numbers; greeting and event times use the UTC clock from the ISO timestamps. Only Node builtins were used, nothing installed, no `.env` read.
+
+`npm test` and `npm run typecheck` both pass; commit `246cfbe1a2f2cd20161156e521dd2728408a092b`.
+
+ℹ tests 30 · pass 30 · fail 0
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 2m 21s · 13 tool calls · 20 files · accounts/fireworks/models/glm-5p3 · 319,661 input and 28,073 output tokens · $0.26 · session sess_d4c22696629edd07

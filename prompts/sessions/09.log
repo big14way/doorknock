@@ -1,0 +1,68 @@
+tirion: session sess_ac8588cc872c5774
+tool: read_slice
+tool: glob · src/**/*.ts
+tool: glob · test/**/*.ts
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice
+tool: read_slice · runs/census-2026-12-21/night-shift.log
+tool: read_slice · package.json
+tool: grep · AgentWorkflowRunOutput|runWorkflow
+tool: read_slice · src/state.ts
+tool: grep · AgentWorkflowRunOutput|AgentWorkflowRunStatus|error|failed
+tool: read_slice · node_modules/@future-agi/omega-core/dist/workflow.d.ts
+tool: read_slice · tsconfig.json
+tool: shell · ls -la .work/ 2>/dev/null | head -20; echo "---"; git status --short | head; echo "---"; git log --oneline -3
+tool: read_slice
+tool: write_file · src/childenv.ts
+tool: apply_patch · src/scout.ts
+tool: apply_patch · src/repair.ts
+tool: apply_patch · src/tirion.ts
+tool: apply_patch · src/crew.ts
+tool: apply_patch · src/night.ts
+tool: apply_patch · src/report.ts
+tool: apply_patch · src/diagnose.ts
+tool: write_file · test/childenv.test.ts
+tool: apply_patch · test/scout.test.ts
+tool: apply_patch · test/tirion.test.ts
+tool: apply_patch · test/crew.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/night.test.ts
+tool: apply_patch · test/report.test.ts
+tool: apply_patch · test/diagnose.test.ts
+tool: shell · npm run typecheck 2>&1 | tail -20
+tool: read_slice · src/tirion.ts
+tool: shell · git stash -u >/dev/null 2>&1 && npm run typecheck 2>&1 | tail -5; git stash pop >/dev/null 2>&1; git status --short | head
+tool: shell · mkdir -p /tmp/dk-tc && cat > /tmp/dk-tc/t.ts <<'EOF' declare const extra: Record<string, string>; const a: Record<string, string> = { ...process.env, X: "y" }; const b: Record<string, string> = { ...process.env, ...extra }; console.log(a, b); EOF npx tsc --noEmit --strict --target ES2023 --module nodenext --moduleResolution nodenext --types node /tmp/dk-tc/t.ts; echo "exit=$?"
+tool: apply_patch · src/tirion.ts
+tool: shell · npm run typecheck 2>&1 | tail -10
+tool: shell · npm test 2>&1 | tail -60
+tool: shell · git status --short; echo "--- runs:"; git status --short runs/; ls runs/; echo "--- .work:"; ls .work/
+tool: diff_context
+tool: shell · git add src/childenv.ts src/crew.ts src/diagnose.ts src/night.ts src/repair.ts src/report.ts src/scout.ts src/tirion.ts test/childenv.test.ts test/crew.test.ts test/diagnose.test.ts test/night.test.ts test/report.test.ts test/scout.test.ts test/tirion.test.ts && git commit -m "Keep each run's package caches in the work folder and count what could not be checked" && git status --short
+Done. All three parts are implemented, verified, and committed.
+
+**Part A — disk**
+- New `src/childenv.ts` exports `cacheEnv(workDir)` (absolute paths under `<work>/.cache` for npm, Yarn, Yarn global, pnpm and Bun). It's merged into the environment of every command Doorknock starts for a target repository: the scout's steps (`scout.ts`), the repair's from-scratch verification (`repair.ts`), and the Tirion process itself — both the repair's Tirion runs and the night's preflight (`tirion.ts` gained an optional `workDir`).
+- `runCrew` now deletes `<work>/<name>` in a `finally` after the workflow, so a repository's folder is gone whatever the outcome, repair or no repair (new test: a broken, unrepairable repository leaves no clone).
+- The disk check before each repository: under 4 GB free it deletes `<work>/.cache`, logs a `disk` event ("low disk (<x> GB free): cleared this run's package caches"), re-reads the free space, and only stops below 2 GB after clearing (injectable `clearCache`, plus a test that the real `.cache` folder is deleted).
+
+**Part B — honest counts**
+- A step log containing `ENOSPC` or "no space left on device" makes the check "could not be checked" with the reason "this machine's disk was full" — it is neither diagnosed nor repaired (no retry, no diagnosis, no clone kept), and the next disk check clears the caches.
+- When the crew workflow doesn't complete, `crewOutput` throws with the failing step and its error message from Omega, and the night logs that reason and writes a result line counting the repository under "could not be checked" (new `uncheckedResult`), so baseverse/streamclarity-style gaps disappear from the count.
+- "Went wrong tonight" now also lists every `stopped`, `disk` and `watchdog` event, and a run that stopped before the queue was finished opens with "Stopped early (\<reason\>) after \<n\> of \<total\> repositories: \<the usual counts\>".
+
+**Part C — one diagnosis rule**
+- `diagnose.ts` answers lockfile mismatches before the model, next to the network rule: npm's "can only install packages when your package.json and package-lock.json" (with the first Missing:/Invalid: line, trimmed to 120 characters), pnpm's `ERR_PNPM_OUTDATED_LOCKFILE`, and Yarn's `YN0028`, each with its own plain sentence, kind "lockfile".
+
+Two night tests were reworked because a crew that could not complete now counts as finished (it has a result line), which is exactly the behavior the task asked for. Assumptions I made: the existing `tool-missing` status is the one the count line labels "could not be checked", so both new cases reuse it; the lockfile detail keeps npm's full `npm error Missing: …` line (capped at 120 chars); and lockfile breaks are marked repairable, since regenerating the lockfile is the fix. Nothing under `runs/` was touched, no secrets or `.env` were read, and `.work/` still holds only the two clones the census run left.
+
+`npm test`: 132 tests, 132 pass, 0 fail; `npm run typecheck`: clean.
+Commit: 6d06714
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 6m 21s · 46 tool calls · 30 files · accounts/fireworks/models/glm-5p3 · 4,706,152 input and 76,707 output tokens · $1.70 · session sess_ac8588cc872c5774
