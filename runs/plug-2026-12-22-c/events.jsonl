@@ -1,0 +1,28 @@
+{"time":"2026-12-22T19:14:33.155Z","kind":"start","message":"night shift starting","data":{"runId":"plug-2026-12-22-c","pullRequests":true,"checksOnly":true}}
+{"time":"2026-12-22T19:14:33.171Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T19:14:44.302Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:14:44.430Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T19:14:44.468Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T19:15:05.301Z","kind":"watchdog","message":"the night process ended (signal SIGKILL); starting it again in 30 seconds","data":null}
+{"time":"2026-12-22T19:15:36.595Z","kind":"restart","message":"picking up at reactpractice2 (0 of 3 done)","data":{"repo":"big14way/reactpractice2","done":0,"total":3}}
+{"time":"2026-12-22T19:15:36.613Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T19:15:47.806Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:15:47.937Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T19:15:47.973Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T19:17:53.875Z","kind":"step","message":"big14way/reactpractice2 install passed","data":{"repo":"big14way/reactpractice2","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:17:54.001Z","kind":"step","message":"big14way/reactpractice2 build failed","data":{"repo":"big14way/reactpractice2","step":"build","exitCode":127,"timedOut":false}}
+{"time":"2026-12-22T19:17:54.033Z","kind":"repo","message":"big14way/reactpractice2 broken","data":{"repo":"big14way/reactpractice2","status":"broken"}}
+{"time":"2026-12-22T19:17:54.052Z","kind":"result","message":"big14way/reactpractice2 broken, not repaired","data":{"repo":"big14way/reactpractice2","status":"broken","cause":"not diagnosed (checks only)","kind":"checker","outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":200.875,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T19:18:02.662Z","kind":"watchdog","message":"the night process ended (signal SIGKILL); starting it again in 30 seconds","data":null}
+{"time":"2026-12-22T19:18:34.155Z","kind":"restart","message":"picking up at nimstamp (1 of 3 done)","data":{"repo":"big14way/nimstamp","done":1,"total":3}}
+{"time":"2026-12-22T19:18:34.172Z","kind":"preflight","message":"preflight: git ok, checks only (no repairs, no model)","data":{"git":true,"checksOnly":true}}
+{"time":"2026-12-22T19:19:24.330Z","kind":"step","message":"big14way/nimstamp install passed","data":{"repo":"big14way/nimstamp","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:19:31.321Z","kind":"step","message":"big14way/nimstamp build passed","data":{"repo":"big14way/nimstamp","step":"build","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:19:32.960Z","kind":"step","message":"big14way/nimstamp test passed","data":{"repo":"big14way/nimstamp","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:19:33.539Z","kind":"repo","message":"big14way/nimstamp works","data":{"repo":"big14way/nimstamp","status":"works"}}
+{"time":"2026-12-22T19:19:33.563Z","kind":"result","message":"big14way/nimstamp works","data":{"repo":"big14way/nimstamp","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":99.206,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T19:21:53.928Z","kind":"step","message":"big14way/dex_solustionspeedrun install passed","data":{"repo":"big14way/dex_solustionspeedrun","step":"install","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:22:03.876Z","kind":"step","message":"big14way/dex_solustionspeedrun test passed","data":{"repo":"big14way/dex_solustionspeedrun","step":"test","exitCode":0,"timedOut":false}}
+{"time":"2026-12-22T19:22:13.591Z","kind":"repo","message":"big14way/dex_solustionspeedrun works","data":{"repo":"big14way/dex_solustionspeedrun","status":"works"}}
+{"time":"2026-12-22T19:22:13.614Z","kind":"result","message":"big14way/dex_solustionspeedrun works","data":{"repo":"big14way/dex_solustionspeedrun","status":"works","cause":null,"kind":null,"outcome":"no-repair","reason":"checks only","pullRequestUrl":null,"pullRequestNumber":null,"patchPath":null,"gate":null,"failedOnce":false,"seconds":159.751,"tirion":{"runs":0,"inputTokens":0,"outputTokens":0,"costUsd":0}}}
+{"time":"2026-12-22T19:22:13.866Z","kind":"finished","message":"finished: 3 repositories knocked on: 2 still work, 1 stopped working, 0 have nothing to run, 0 could not be checked, 0 repaired, 0 refused by SonarQube.","data":null}
