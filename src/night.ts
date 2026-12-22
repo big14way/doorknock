@@ -84,6 +84,8 @@ type Night = {
  * morning report and log the totals.
  */
 export async function runNight(options: NightOptions): Promise<void> {
+  // the work folder must exist before the first disk check reads its free space
+  mkdirSync(workFolder(), { recursive: true });
   const night: Night = {
     options,
     runsDir: options.runsDir ?? "runs",
@@ -133,7 +135,8 @@ const tirionReady = async (config: DoorknockConfig): Promise<boolean> => {
       model: config.model,
       timeoutMs: PREFLIGHT_MS,
       providerProfile: config.tirionProviderProfile,
-      workDir: workFolder()
+      workDir: workFolder(),
+      maxModelRequests: config.tirionMaxModelRequests
     });
     return answer.ok;
   } finally {

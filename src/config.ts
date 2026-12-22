@@ -13,6 +13,10 @@ export type DoorknockConfig = {
   tirionProviderProfile?: string;
   /** The night's Tirion input-token budget; optional, no limit. */
   maxTirionInputTokensPerNight?: number;
+  /** The SonarQube Cloud organization whose gate every repair must pass; optional. */
+  sonarOrganization?: string;
+  /** The night's cap on Tirion's model requests; optional, no cap. */
+  tirionMaxModelRequests?: number;
 };
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -42,8 +46,10 @@ export function parseConfig(raw: string, file = "doorknock.config.json"): Doorkn
     alsoAllowPullRequests: requiredTexts(object, "alsoAllowPullRequests", file),
     neverPullRequest: requiredTexts(object, "neverPullRequest", file),
     maxRepairAttempts: requiredAttempts(object, "maxRepairAttempts", file),
-    ...optionalTextField(object, "tirionProviderProfile", file),
-    ...optionalTokenField(object, "maxTirionInputTokensPerNight", file)
+    ...optionalText(object, "tirionProviderProfile", file),
+    ...optionalText(object, "sonarOrganization", file),
+    ...optionalWholeNumber(object, "maxTirionInputTokensPerNight", file),
+    ...optionalWholeNumber(object, "tirionMaxModelRequests", file)
   };
 }
 
@@ -81,27 +87,27 @@ const requiredDate = (object: Record<string, unknown>, field: string, file: stri
 };
 
 /** An optional text field as a spread: absent adds nothing, present but malformed is an error. */
-const optionalTextField = (
+const optionalText = <K extends string>(
   object: Record<string, unknown>,
-  field: string,
+  field: K,
   file: string
-): { tirionProviderProfile?: string } => {
+): Partial<Record<K, string>> => {
   const value = object[field];
   if (value === undefined) return {};
   if (typeof value !== "string" || value === "") throw malformedError(field, file);
-  return { tirionProviderProfile: value };
+  return { [field]: value } as Partial<Record<K, string>>;
 };
 
 /** An optional positive whole-number field as a spread: absent adds nothing, present but malformed is an error. */
-const optionalTokenField = (
+const optionalWholeNumber = <K extends string>(
   object: Record<string, unknown>,
-  field: string,
+  field: K,
   file: string
-): { maxTirionInputTokensPerNight?: number } => {
+): Partial<Record<K, number>> => {
   const value = object[field];
   if (value === undefined) return {};
   if (typeof value !== "number" || !Number.isInteger(value) || value < 1) throw malformedError(field, file);
-  return { maxTirionInputTokensPerNight: value };
+  return { [field]: value } as Partial<Record<K, number>>;
 };
 
 const requiredAttempts = (object: Record<string, unknown>, field: string, file: string): number => {

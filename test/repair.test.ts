@@ -69,21 +69,24 @@ const fakeTirion = (results: TirionResult[]): {
   prompts: string[];
   cwds: string[];
   profiles: (string | undefined)[];
+  maxRequests: (number | undefined)[];
 } => {
   const prompts: string[] = [];
   const cwds: string[] = [];
   const profiles: (string | undefined)[] = [];
+  const maxRequests: (number | undefined)[] = [];
   let next = 0;
   const run: TirionRunner = async (request) => {
     prompts.push(request.prompt);
     cwds.push(request.cwd);
     profiles.push(request.providerProfile);
+    maxRequests.push(request.maxModelRequests);
     const result = results[next];
     next += 1;
     if (result === undefined) throw new Error(`no scripted tirion result for call ${next}`);
     return result;
   };
-  return { run, prompts, cwds, profiles };
+  return { run, prompts, cwds, profiles, maxRequests };
 };
 
 const fakeCheckAgain = (results: Verification[]): { check: CheckAgain; seen: { dir: string; branch: string }[] } => {
@@ -99,14 +102,28 @@ const fakeCheckAgain = (results: Verification[]): { check: CheckAgain; seen: { d
   return { check, seen };
 };
 
-const fakeGate = (result: GateResult): { gate: Gate; seen: GateInput[] } => {
+/** A gate that answers from a script, repeating the last answer. */
+const fakeGate = (results: GateResult[]): { gate: Gate; seen: GateInput[] } => {
   const seen: GateInput[] = [];
+  let next = 0;
   const gate: Gate = async (input) => {
     seen.push(input);
+    const result = results[Math.min(next, results.length - 1)];
+    next += 1;
     return result;
   };
   return { gate, seen };
 };
+
+/** A gate verdict every passing repair can use. */
+const passedGate = (): GateResult => ({
+  ok: true,
+  status: "passed",
+  detail: "every quality gate condition passed",
+  url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=run",
+  conditions: [],
+  issues: []
+});
 
 const fakeLog = (): { log: RunLog; kinds: string[]; events: { kind: string; data: unknown }[] } => {
   const kinds: string[] = [];
@@ -136,6 +153,7 @@ const fakeGit = (responses: [RegExp, string][]): { run: CommandRunner; seen: Com
 const gitResponses = (work: string, id: string): [RegExp, string][] => [
   [/^git rev-parse --show-toplevel$/, join(work, "name")],
   [/^git rev-parse HEAD$/, "abc123"],
+  [/^git branch --show-current$/, "main"],
   [new RegExp(`^git checkout -B doorknock/${id}$`), ""],
   [/^git status --porcelain$/, "M  src/a.ts"],
   [/^git add --all$/, ""],
@@ -153,7 +171,7 @@ const repairKit = (options: {
   verifications: Verification[];
   pullRequestAllowed?: boolean;
   noPullRequests?: boolean;
-  gateResult?: GateResult;
+  gateResults?: GateResult[];
   gitOverrides?: [RegExp, string][];
 }) => {
   const work = mkdtempSync(join(tmpdir(), "doorknock-repair-"));
@@ -163,7 +181,7 @@ const repairKit = (options: {
   const git = fakeGit([...(options.gitOverrides ?? []), ...gitResponses(work, options.runId)]);
   const tirion = fakeTirion(options.tirionResults);
   const checkAgain = fakeCheckAgain(options.verifications);
-  const gate = fakeGate(options.gateResult ?? { ok: true, status: "PASSED", detail: "every condition met" });
+  const gate = fakeGate(options.gateResults ?? [passedGate()]);
   const logged = fakeLog();
   const target: Target = {
     repo: "owner/name",
@@ -201,11 +219,25 @@ const repairKit = (options: {
 const runId = (): string => `repair-test-${Math.random().toString(36).slice(2, 10)}`;
 
 test("noGate reports not-configured", async () => {
-  const result = await noGate({ repo: "owner/name", dir: "clone", branch: "doorknock/run" });
-  assert.deepEqual(result, { ok: true, status: "not-configured", detail: "no gate is configured for this run" });
+  const result = await noGate({
+    repo: "owner/name",
+    dir: "clone",
+    branch: "doorknock/run",
+    baseSha: "abc123",
+    defaultBranch: "main",
+    pullRequestKey: "run-1"
+  });
+  assert.deepEqual(result, {
+    ok: true,
+    status: "not-configured",
+    detail: "no gate is configured for this run",
+    url: "",
+    conditions: [],
+    issues: []
+  });
 });
 
-test("a repair verified on the first attempt opens a draft pull request and records the gate", async () => {
+test("a repair verified on the first attempt opens a pull request, patch written and gate recorded", async () => {
   const id = runId();
   const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
   try {
@@ -215,28 +247,45 @@ test("a repair verified on the first attempt opens a draft pull request and reco
     assert.equal(result.attempts, 1);
     assert.equal(result.pullRequestUrl, PR_URL);
     assert.deepEqual(result.tirion, { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 });
+    assert.equal(result.gate?.status, "passed");
+    assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH, "the patch is written");
     assert.deepEqual(kit.gate.seen, [
-      { repo: "owner/name", dir: join(kit.work, "name"), branch: `doorknock/${id}`, pullRequest: 7 }
+      {
+        repo: "owner/name",
+        dir: join(kit.work, "name"),
+        branch: `doorknock/${id}`,
+        baseSha: "abc123",
+        defaultBranch: "main",
+        pullRequestKey: id
+      }
     ]);
 
     assert.ok(kit.git.seen.some((request) => request.args[0] === "push"), "the branch is pushed");
     const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
     assert.ok(created, "a pull request is created");
-    assert.ok(created.args.includes("--draft"), "the pull request is a draft");
+    assert.equal(created.args.includes("--draft"), false, "the pull request is not a draft");
     const body = created.args[created.args.indexOf("--body") + 1];
     assert.ok(body.includes("AssertionError: expected 3 to equal 4"), "what broke");
     assert.ok(body.includes(DIAGNOSIS.cause), "the cause");
     assert.ok(body.includes("- src/a.ts"), "the changed files");
     assert.ok(body.includes("passed in 12.3s"), "the proof");
     assert.ok(body.includes("Made by Doorknock's overnight run"), "the signature");
+    assert.ok(
+      body.endsWith(`SonarQube: passed (${passedGate().url})`),
+      "the body ends with the gate line and its link"
+    );
 
     assert.equal(existsSync(join(kit.projectDir, "node_modules")), false, "node_modules is deleted");
     assert.equal(existsSync(join(kit.work, "name-verify")), false, "the verification folder is deleted");
-    for (const kind of ["branch", "tirion", "commit", "verify", "push", "pull-request", "gate"]) {
+    for (const kind of ["branch", "tirion", "commit", "verify", "patch", "push", "pull-request", "gate"]) {
       assert.ok(kit.logged.kinds.includes(kind), `sub-step ${kind} is logged`);
     }
     assert.ok(kit.tirion.prompts[0].includes("smallest change"), "the prompt asks for the smallest change");
     assert.ok(kit.tirion.prompts[0].includes("do not commit"), "the prompt forbids committing");
+    assert.ok(
+      kit.tirion.prompts[0].includes("stop as soon as the failing command passes"),
+      "the prompt's closing line"
+    );
     assert.ok(kit.tirion.prompts[0].includes(DIAGNOSIS.brief), "the prompt carries the diagnosis brief");
     assert.equal(kit.tirion.cwds[0], kit.projectDir, "Tirion runs in the kept clone");
   } finally {
@@ -301,7 +350,8 @@ test("when pull requests are not allowed, the change is written as a patch and n
     assert.equal(result.outcome, "patch-only");
     assert.equal(result.attempts, 1);
     assert.equal(result.pullRequestUrl, undefined);
-    assert.equal(result.gate, undefined);
+    assert.equal(result.gate?.status, "passed");
+    assert.equal(kit.gate.seen.length, 1, "the gate runs even when no pull request is allowed");
     assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH);
     assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
     assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request command runs");
@@ -408,6 +458,7 @@ test("with noPullRequests every repair ends as a patch, whatever the target allo
     const result = await repairRepo(kit.request);
     assert.equal(result.outcome, "patch-only");
     assert.equal(result.pullRequestUrl, undefined);
+    assert.equal(result.gate?.status, "passed");
     assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH);
     assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
     assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request command runs");
@@ -416,14 +467,139 @@ test("with noPullRequests every repair ends as a patch, whatever the target allo
   }
 });
 
-test("the gate's own result is recorded beside the pull request", async () => {
+test("a repair with no gate configured still opens the pull request", async () => {
   const id = runId();
-  const failed: GateResult = { ok: false, status: "FAILED", detail: "coverage is below the gate" };
-  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()], gateResult: failed });
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  kit.request.gate = undefined;
   try {
     const result = await repairRepo(kit.request);
     assert.equal(result.outcome, "pull-request");
-    assert.deepEqual(result.gate, failed);
+    assert.equal(result.gate?.status, "not-configured");
+    const created = kit.git.seen.find((request) => request.command === "gh" && request.args[1] === "create");
+    const body = created?.args[(created?.args.indexOf("--body") ?? -1) + 1] ?? "";
+    assert.ok(body.endsWith("SonarQube: not configured"), "the body ends with the gate line");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a configured Tirion model-request cap reaches every Tirion run", async () => {
+  const id = runId();
+  const kit = repairKit({ runId: id, tirionResults: [okTirion()], verifications: [okVerification()] });
+  kit.request.config = { ...kit.request.config, tirionMaxModelRequests: 25 };
+  try {
+    await repairRepo(kit.request);
+    assert.deepEqual(kit.tirion.maxRequests, [25]);
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+/** A gate verdict that refuses the change, with one condition and one issue. */
+const refusedGate = (): GateResult => ({
+  ok: false,
+  status: "failed",
+  detail: "the quality gate refused this change",
+  url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=refused",
+  conditions: [{ metricKey: "coverage", actualValue: "12.5", errorThreshold: "80" }],
+  issues: [{ rule: "typescript:S123", file: "src/a.ts", line: 5, message: "do not use console.log" }]
+});
+
+test("a refused gate gets one more Tirion round, and a pass under the second key opens the pull request", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification(), okVerification()],
+    gateResults: [refusedGate(), passedGate()]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "pull-request");
+    assert.equal(result.attempts, 2);
+    assert.equal(result.gate?.status, "passed");
+    assert.deepEqual(kit.gate.seen.map((input) => input.pullRequestKey), [id, `${id}-2`]);
+    assert.equal(kit.tirion.prompts.length, 2, "one follow-up run");
+    assert.ok(kit.tirion.prompts[1].includes("SonarQube refused this change"), "the brief says what refused the change");
+    assert.ok(kit.tirion.prompts[1].includes("coverage: 12.5 (needs 80)"), "the failing condition is in the brief");
+    assert.ok(kit.tirion.prompts[1].includes("typescript:S123 src/a.ts:5"), "the issue is in the brief");
+    assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH, "the patch is written again");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), true, "the branch is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a gate that refuses the change twice leaves the repair refused, with nothing pushed", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion(), okTirion()],
+    verifications: [okVerification(), okVerification()],
+    gateResults: [refusedGate(), refusedGate()]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+
+    assert.equal(result.outcome, "refused");
+    assert.equal(result.attempts, 2);
+    assert.equal(result.reason, "SonarQube refused this change");
+    assert.equal(result.gate?.status, "failed");
+    assert.deepEqual(result.gate?.conditions, refusedGate().conditions);
+    assert.equal(existsSync(join("runs", id, "repos", "name", "fix.patch")), true, "the patch is still saved");
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+    assert.equal(kit.git.seen.some((request) => request.command === "gh"), false, "no pull request is opened");
+    assert.deepEqual(kit.gate.seen.map((input) => input.pullRequestKey), [id, `${id}-2`]);
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a gate that cannot be reached means patch only, with the reason", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion()],
+    verifications: [okVerification()],
+    gateResults: [{
+      ok: false,
+      status: "unavailable",
+      detail: "the SonarQube task did not finish in time",
+      url: "",
+      conditions: [],
+      issues: []
+    }]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+    assert.equal(result.outcome, "patch-only");
+    assert.equal(result.reason, "SonarQube could not be reached, so no pull request was opened");
+    assert.equal(result.gate?.status, "unavailable");
+    assert.equal(readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"), PATCH);
+    assert.equal(kit.git.seen.some((request) => request.args[0] === "push"), false, "nothing is pushed");
+  } finally {
+    kit.cleanUp();
+  }
+});
+
+test("a saved patch always ends with a newline, so git apply accepts it", async () => {
+  const id = runId();
+  const kit = repairKit({
+    runId: id,
+    tirionResults: [okTirion()],
+    verifications: [okVerification()],
+    pullRequestAllowed: false,
+    gitOverrides: [[/^git diff abc123 HEAD$/, PATCH.slice(0, -1)]]
+  });
+  try {
+    const result = await repairRepo(kit.request);
+    assert.equal(result.outcome, "patch-only");
+    assert.equal(
+      readFileSync(join("runs", id, "repos", "name", "fix.patch"), "utf8"),
+      PATCH,
+      "the final newline is added"
+    );
   } finally {
     kit.cleanUp();
   }

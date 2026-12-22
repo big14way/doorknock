@@ -4,6 +4,7 @@ import { createOmega, defineWorkflow, inputStep, outputStep, tool, toolStep } fr
 import type { AgentWorkflowRunOutput } from "@future-agi/omega-core";
 import type { DoorknockConfig } from "./config.ts";
 import { diagnose, type Ask, type Diagnosis, type DiagnosisKind } from "./diagnose.ts";
+import type { GateResult } from "./gate.ts";
 import { openRunLog, type RunLog } from "./log.ts";
 import { repairRepo, type RepairOutcome, type RepairRequest, type RepairResult, type TirionUsage } from "./repair.ts";
 import { checkRepo, DISK_FULL_REASON, repoName, type CheckRepoRequest, type RepoCheck, type RepoStatus, type StepReport } from "./scout.ts";
@@ -26,7 +27,7 @@ export type RepairDone = {
   pullRequestUrl: string | null;
   pullRequestNumber: number | null;
   patchPath: string | null;
-  gate: string | null;
+  gate: GateResult | null;
   reason: string | null;
   tirion: TirionUsage;
 };
@@ -45,7 +46,7 @@ export type CrewResult = {
   pullRequestUrl: string | null;
   pullRequestNumber: number | null;
   patchPath: string | null;
-  gate: string | null;
+  gate: GateResult | null;
   failedOnce: boolean;
   seconds: number;
   tirion: TirionUsage;
@@ -290,7 +291,7 @@ const repairDone = (repair: RepairResult): RepairDone => ({
   pullRequestUrl: repair.pullRequestUrl ?? null,
   pullRequestNumber: repair.pullRequestNumber ?? null,
   patchPath: repair.patchPath ?? null,
-  gate: repair.gate?.status ?? null,
+  gate: repair.gate ?? null,
   reason: repair.reason ?? null,
   tirion: repair.tirion
 });

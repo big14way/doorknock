@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUDGET_USED_UP, type CrewResult } from "./crew.ts";
+import { gateLine, type GateCondition, type GateResult } from "./gate.ts";
 
 /** One parsed line of runs/<runId>/events.jsonl, as written by openRunLog. */
 export type RunEvent = {
@@ -18,10 +19,10 @@ const BAD_KINDS = ["error", "restart", "paused", "stopped", "disk", "watchdog"];
 /**
  * Render the morning report from one run's events: the count line first — or,
  * when the run stopped before the queue was finished, the stopped-early line
- * with the counts after it — then Repaired, Stopped working, Went wrong tonight
- * and The bill, in that order. A repository checked more than once counts once,
- * by its latest result. An event the report does not understand is skipped,
- * never thrown on.
+ * with the counts after it — then Repaired, Refused by SonarQube, Stopped
+ * working, Went wrong tonight and The bill, in that order. A repository checked
+ * more than once counts once, by its latest result. An event the report does
+ * not understand is skipped, never thrown on.
  */
 export function morningReport(rawEvents: RunEvent[]): string {
   const events = rawEvents.filter(isReadable);
@@ -29,6 +30,7 @@ export function morningReport(rawEvents: RunEvent[]): string {
   return [
     openingLine(events, results),
     section("Repaired", repairedLines(results)),
+    section("Refused by SonarQube", refusedLines(results)),
     section("Stopped working, needs you", stoppedLines(results)),
     section("Went wrong tonight", wentWrongLines(events, results)),
     section("The bill", billLines(results))
@@ -72,7 +74,9 @@ export const countLine = (results: CrewResult[]): string =>
   + `${countOf(results, "works")} still work, `
   + `${countOf(results, "broken")} stopped working, `
   + `${countOf(results, "nothing-to-run")} have nothing to run, `
-  + `${countOf(results, "tool-missing")} could not be checked.`;
+  + `${countOf(results, "tool-missing")} could not be checked, `
+  + `${results.filter(isRepaired).length} repaired, `
+  + `${results.filter(isRefused).length} refused by SonarQube.`;
 
 const countOf = (results: CrewResult[], status: CrewResult["status"]): number =>
   results.filter((result) => result.status === status).length;
@@ -145,22 +149,43 @@ const repairFieldsOf = (repair: CrewResult): Partial<CrewResult> => ({
 export const isRepaired = (result: CrewResult): boolean =>
   result.outcome === "pull-request" || result.outcome === "patch-only";
 
+/** A repair SonarQube refused. */
+export const isRefused = (result: CrewResult): boolean => result.outcome === "refused";
+
 const repairedLines = (results: CrewResult[]): string[] =>
   results
     .filter(isRepaired)
     .map((result) => `- ${result.repo}: ${result.cause ?? "an unknown failure"} — ${changeOf(result)}${gateOf(result)}`);
+
+/** The repairs SonarQube refused, each with its failing conditions. */
+const refusedLines = (results: CrewResult[]): string[] =>
+  results
+    .filter(isRefused)
+    .map((result) => `- ${result.repo}: ${result.cause ?? "an unknown failure"} — ${refusedWhy(result)}`);
+
+const refusedWhy = (result: CrewResult): string => {
+  const conditions = result.gate?.conditions ?? [];
+  if (conditions.length === 0) return "SonarQube refused this change";
+  return `SonarQube refused this change: ${conditions.map(conditionLine).join("; ")}`;
+};
+
+const conditionLine = (condition: GateCondition): string =>
+  `${condition.metricKey} ${condition.actualValue ?? "?"} (needs ${condition.errorThreshold ?? "?"})`;
 
 const changeOf = (result: CrewResult): string =>
   result.pullRequestUrl !== null
     ? `[pull request](${result.pullRequestUrl})`
     : `patch \`${result.patchPath ?? "not written"}\``;
 
-const gateOf = (result: CrewResult): string =>
-  result.gate === null ? "" : ` · gate ${result.gate}`;
+/** The SonarQube line a repaired bullet ends with: the verdict, and its link when there is one. */
+const gateOf = (result: CrewResult): string => {
+  const gate: GateResult | null = result.gate;
+  return gate === null ? "" : ` · ${gateLine(gate)}`;
+};
 
 const stoppedLines = (results: CrewResult[]): string[] =>
   results
-    .filter((result) => result.status === "broken" && !isRepaired(result))
+    .filter((result) => result.status === "broken" && !isRepaired(result) && !isRefused(result))
     .map((result) => `- ${result.repo}: ${result.cause ?? "could not be diagnosed"} — ${whyNotRepaired(result)}`);
 
 const whyNotRepaired = (result: CrewResult): string => {

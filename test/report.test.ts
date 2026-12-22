@@ -8,6 +8,19 @@ import { morningReport, writeMorningReport, type RunEvent } from "../src/report.
 
 const PR_12 = "https://github.com/owner/name/pull/12";
 const PATCH_PATH = "runs/night-1/repos/patchy/fix.patch";
+const GATE_URL = "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=night-1";
+
+/** A gate verdict every passing repair can use. */
+const passedGate = { status: "passed" as const, url: GATE_URL };
+const notConfiguredGate = { status: "not-configured" as const, url: "" };
+const refusedGate = {
+  ok: false,
+  status: "failed" as const,
+  detail: "the quality gate refused this change",
+  url: GATE_URL,
+  conditions: [{ metricKey: "coverage", actualValue: "12.5", errorThreshold: "80" }],
+  issues: [{ rule: "typescript:S123", file: "src/a.ts", line: 5, message: "do not use console.log" }]
+};
 
 const event = (time: string, kind: string, message: string, data?: unknown): RunEvent => ({
   time,
@@ -40,7 +53,7 @@ const repaired = result("owner/name", {
   outcome: "pull-request",
   pullRequestUrl: PR_12,
   pullRequestNumber: 12,
-  gate: "PASSED",
+  gate: { ok: true, ...passedGate, detail: "every quality gate condition passed", conditions: [], issues: [] },
   seconds: 612,
   tirion: { runs: 1, inputTokens: 18_939, outputTokens: 56, costUsd: 0.03 }
 });
@@ -51,6 +64,7 @@ const patched = result("owner/patchy", {
   kind: "dependency",
   outcome: "patch-only",
   patchPath: PATCH_PATH,
+  gate: { ok: true, ...notConfiguredGate, detail: "no SonarQube organization or token is configured", conditions: [], issues: [] },
   seconds: 400,
   tirion: { runs: 1, inputTokens: 1_000, outputTokens: 10, costUsd: 0.01 }
 });
@@ -107,21 +121,57 @@ const NIGHT: RunEvent[] = [
 test("the report opens with the count line, then the sections in order", () => {
   const report = morningReport(NIGHT);
 
-  assert.ok(report.startsWith("9 repositories knocked on: 2 still work, 5 stopped working, 1 have nothing to run, 1 could not be checked."));
-  const at = ["## Repaired", "## Stopped working, needs you", "## Went wrong tonight", "## The bill"].map((part) =>
-    report.indexOf(part)
-  );
+  assert.ok(report.startsWith(
+    "9 repositories knocked on: 2 still work, 5 stopped working, 1 have nothing to run, "
+    + "1 could not be checked, 2 repaired, 0 refused by SonarQube."
+  ));
+  const at = [
+    "## Repaired",
+    "## Refused by SonarQube",
+    "## Stopped working, needs you",
+    "## Went wrong tonight",
+    "## The bill"
+  ].map((part) => report.indexOf(part));
   assert.ok(at.every((index) => index >= 0), "every section is present");
   assert.deepEqual(at, [...at].sort((a, b) => a - b), "the sections appear in order");
 });
 
-test("Repaired lists each repair with its cause, pull request or patch, and gate result", () => {
+test("Repaired lists each repair with its cause, change and SonarQube line", () => {
   const report = morningReport(NIGHT);
 
   assert.ok(report.includes(
-    `- owner/name: the test expects a value the code no longer returns — [pull request](${PR_12}) · gate PASSED`
+    `- owner/name: the test expects a value the code no longer returns — [pull request](${PR_12}) · SonarQube: passed (${GATE_URL})`
   ));
-  assert.ok(report.includes(`- owner/patchy: a dependency stopped installing — patch \`${PATCH_PATH}\``));
+  assert.ok(report.includes(
+    `- owner/patchy: a dependency stopped installing — patch \`${PATCH_PATH}\` · SonarQube: not configured`
+  ));
+});
+
+test("a repair SonarQube refused gets its own section with the failing conditions", () => {
+  const events = [
+    event("2026-01-01T22:00:00.000Z", "start", "night shift starting"),
+    event("2026-01-01T22:30:00.000Z", "result", "owner/gated broken", result("owner/gated", {
+      status: "broken",
+      cause: "the tests fail on the newest Node",
+      kind: "code",
+      outcome: "refused",
+      reason: "SonarQube refused this change",
+      gate: refusedGate
+    }))
+  ];
+  const report = morningReport(events);
+
+  assert.ok(report.startsWith("1 repositories knocked on: 0 still work, 1 stopped working, 0 have nothing to run, "
+    + "0 could not be checked, 0 repaired, 1 refused by SonarQube."));
+  assert.ok(report.includes(
+    "## Refused by SonarQube\n\n- owner/gated: the tests fail on the newest Node — "
+    + "SonarQube refused this change: coverage 12.5 (needs 80)"
+  ));
+  assert.ok(report.includes("## Repaired\n\nNothing."), "a refused repair is not a repaired one");
+  assert.ok(
+    !report.includes("- owner/gated: the tests fail on the newest Node — the diagnosis"),
+    "a refused repair is not repeated under Stopped working"
+  );
 });
 
 test("Stopped working lists each broken repository with the cause and why it was not repaired", () => {
@@ -178,7 +228,8 @@ test("a run that stopped before the queue was finished opens with the stopped-ea
 
   assert.ok(report.startsWith(
     "Stopped early (low disk (1.5 GB free)) after 2 of 118 repositories: "
-    + "2 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, 1 could not be checked."
+    + "2 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, "
+    + "1 could not be checked, 0 repaired, 0 refused by SonarQube."
   ));
 });
 

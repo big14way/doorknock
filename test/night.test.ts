@@ -273,7 +273,14 @@ test("follow-up rounds re-check the broken repositories and read the pull reques
         outcome: "pull-request",
         pullRequestUrl: "https://github.com/owner/a/pull/3",
         pullRequestNumber: 3,
-        gate: "PASSED"
+        gate: {
+          ok: true,
+          status: "passed",
+          detail: "every quality gate condition passed",
+          url: "https://sonar.example.test/dashboard?id=big14way_a&pullRequest=night-rounds",
+          conditions: [],
+          issues: []
+        }
       })],
       "owner/b": [broken(), broken(), broken()]
     });
@@ -474,7 +481,8 @@ test("under 4 GB free the run clears its package caches and goes on; below 2 GB 
     const report = readFileSync(join(dir, "runs", "night-clear", "morning-report.md"), "utf8");
     assert.ok(report.startsWith(
       "Stopped early (low disk (1.5 GB free)) after 1 of 2 repositories: "
-      + "1 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, 0 could not be checked."
+      + "1 repositories knocked on: 1 still work, 0 stopped working, 0 have nothing to run, "
+      + "0 could not be checked, 0 repaired, 0 refused by SonarQube."
     ), "the report opens with the stopped-early line");
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -648,6 +656,30 @@ test("the Tirion budget stops repairs but not checks, and the reason reaches the
       report.includes("- owner/b: a dependency stopped installing — not repaired: the night's Tirion budget was used up")
     );
   } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the work folder is created before the first disk check, so a fresh clone does not crash on it", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "doorknock-night-"));
+  const prior = process.env.NIGHTSHIFT_WORK;
+  process.env.NIGHTSHIFT_WORK = join(dir, "fresh-work");
+  try {
+    const clock = fakeClock();
+    const crew = fakeCrew({ "owner/a": [result("owner/a")] });
+
+    await runNight(nightOptions(dir, "night-work", {
+      list: fakeList([target("a")]).list,
+      crew: crew.crew,
+      sleep: clock.sleep,
+      now: clock.now,
+      diskFree: undefined
+    }));
+
+    assert.ok(existsSync(join(dir, "fresh-work")), "the work folder exists before the disk check reads it");
+  } finally {
+    if (prior === undefined) delete process.env.NIGHTSHIFT_WORK;
+    else process.env.NIGHTSHIFT_WORK = prior;
     rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -92,7 +92,7 @@ const tirionEnv = (
 };
 
 /** The inherited environment, without its undefined values, as one plain string record. */
-const inheritedEnv = (): Record<string, string> => {
+export const inheritedEnv = (): Record<string, string> => {
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(process.env)) {
     if (value !== undefined) env[key] = value;
@@ -116,13 +116,15 @@ export async function runTirion(request: {
   providerProfile?: string;
   /** The work folder whose .cache holds this run's package caches for the child. */
   workDir?: string;
+  /** The night's cap on Tirion's model requests; passed to the CLI as --max-model-requests. */
+  maxModelRequests?: number;
   exec?: TirionSpawner;
 }): Promise<TirionResult> {
   const exec = request.exec ?? spawnTirion;
   const startedAt = Date.now();
   const result = await exec({
     command: process.env.TIRION_BIN ?? "tirion",
-    args: tirionArgs(request.prompt, request.model),
+    args: tirionArgs(request.prompt, request.model, request.maxModelRequests),
     cwd: request.cwd,
     timeoutMs: request.timeoutMs,
     env: tirionEnv(request.providerProfile, request.workDir)
@@ -137,11 +139,12 @@ export async function runTirion(request: {
   };
 }
 
-const tirionArgs = (prompt: string, model: string): string[] => [
+const tirionArgs = (prompt: string, model: string, maxModelRequests?: number): string[] => [
   "--prompt", prompt,
   "--build-base-model", model,
   "--prompt-permission-mode", "auto-approve-ask",
-  "--no-resume-picker"
+  "--no-resume-picker",
+  ...(maxModelRequests === undefined ? [] : ["--max-model-requests", String(maxModelRequests)])
 ];
 
 /** Tirion's own last line, such as "tirion: completed in 8s · …". */

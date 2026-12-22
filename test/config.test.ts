@@ -99,6 +99,25 @@ test("maxTirionInputTokensPerNight is optional, but present it must be a positiv
   }
 });
 
+test("sonarOrganization is optional, but present it must be text", () => {
+  assert.equal(parseConfig(VALID).sonarOrganization, undefined, "absent means no SonarQube gate");
+  assert.equal(parseConfig(rawWith("sonarOrganization", "big14way")).sonarOrganization, "big14way");
+  assert.throws(() => parseConfig(rawWith("sonarOrganization", "")), /"sonarOrganization"/);
+  assert.throws(() => parseConfig(rawWith("sonarOrganization", 5)), /"sonarOrganization"/);
+});
+
+test("tirionMaxModelRequests is optional, but present it must be a positive whole number", () => {
+  assert.equal(parseConfig(VALID).tirionMaxModelRequests, undefined, "absent means no cap");
+  assert.equal(parseConfig(rawWith("tirionMaxModelRequests", 25)).tirionMaxModelRequests, 25);
+  for (const bad of [0, -1, 2.5, "25"]) {
+    assert.throws(
+      () => parseConfig(rawWith("tirionMaxModelRequests", bad)),
+      /"tirionMaxModelRequests"/,
+      String(bad)
+    );
+  }
+});
+
 test("text that is not one JSON object is an error", () => {
   assert.throws(() => parseConfig("not json"), /not valid JSON/);
   assert.throws(() => parseConfig("[]"), /one JSON object/);

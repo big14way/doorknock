@@ -70,6 +70,24 @@ test("qualityGate maps the project status and its conditions", async () => {
   ]);
 });
 
+test("hasProject searches the organization, and createProject posts the project public", async () => {
+  const requests: { url: string; method?: string; body?: string }[] = [];
+  const fetchImpl: SonarFetch = async (url, init) => {
+    requests.push({ url, method: init.method, body: init.body });
+    const path = new URL(url).pathname;
+    return page(path === "/api/projects/search" ? { components: [] } : {})(url, init);
+  };
+  const client = openSonar(fetchImpl);
+
+  assert.equal(await client.hasProject("big14way", "big14way_name"), false);
+  await client.createProject({ organization: "big14way", projectKey: "big14way_name", name: "name" });
+
+  assert.match(requests[0].url, /\/api\/projects\/search\?organization=big14way&projects=big14way_name/);
+  assert.equal(requests[1].method, "POST");
+  assert.match(requests[1].url, /\/api\/projects\/create$/);
+  assert.equal(requests[1].body, "organization=big14way&project=big14way_name&name=name&visibility=public");
+});
+
 test("a failed request throws without leaking the token", async () => {
   const fetchImpl: SonarFetch = page({ message: "forbidden" }, 403);
   await assert.rejects(

@@ -49,6 +49,18 @@ test("parses tokens, cost and success from the last tirion line", async () => {
   ]);
 });
 
+test("a configured model-request cap is passed to the CLI as --max-model-requests", async () => {
+  await runTirion({
+    cwd: "/tmp/checkout",
+    prompt: "p",
+    model: "glm",
+    timeoutMs: 1_000,
+    maxModelRequests: 25,
+    exec: fakeSpawner({ exitCode: 0, output: LAST_LINE })
+  });
+  assert.deepEqual(seen.at(-1)?.args.slice(-2), ["--max-model-requests", "25"]);
+});
+
 test("a timeout is reported as not ok", async () => {
   const result = await runTirion({
     cwd: "/tmp/checkout",

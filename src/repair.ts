@@ -5,7 +5,7 @@ import { findProjects, planSteps, type PlannedStep } from "./detect.ts";
 import { changedFiles, openPullRequest, runCommand, startBranch, type CommandRunner } from "./github.ts";
 import type { DoorknockConfig } from "./config.ts";
 import type { Diagnosis } from "./diagnose.ts";
-import { noGate, type Gate, type GateResult } from "./gate.ts";
+import { gateLine, noGate, sonarGate, type Gate, type GateCondition, type GateResult } from "./gate.ts";
 import type { RunLog } from "./log.ts";
 import { repoName, runStep, safeEnv, tailOf, type RepoCheck, type StepReport } from "./scout.ts";
 import { runTirion as runTirionLive, type TirionResult } from "./tirion.ts";
@@ -23,6 +23,8 @@ export type TirionRunner = (request: {
   timeoutMs: number;
   providerProfile?: string;
   workDir?: string;
+  /** The night's cap on Tirion's model requests, when the config sets one. */
+  maxModelRequests?: number;
 }) => Promise<TirionResult>;
 
 /** Verifies a branch from scratch; injectable so tests clone nothing. */
@@ -56,7 +58,7 @@ export type TirionUsage = {
 };
 
 /** How a repair ended. */
-export type RepairOutcome = "pull-request" | "patch-only" | "not-repaired";
+export type RepairOutcome = "pull-request" | "patch-only" | "refused" | "not-repaired";
 
 export type RepairResult = {
   repo: string;
@@ -78,6 +80,9 @@ type RepairContext = {
   cloneRoot: string;
   workDir: string;
   baseSha: string;
+  /** The branch the clone started on: SonarQube's pull request base. */
+  defaultBranch: string;
+  gate: Gate;
   branch: string;
   name: string;
   verifyDir: string;
@@ -88,9 +93,9 @@ type RepairContext = {
 
 /**
  * Repair one broken repository whose clone was kept: run Tirion on a branch,
- * then verify the change from scratch, and finish with a draft pull request
- * when allowed, or a patch file when not. node_modules and the verification
- * folder are always deleted at the end.
+ * then verify the change from scratch, write the patch, gate the change on
+ * SonarQube, and finish with a pull request when allowed, or the patch alone
+ * when not. node_modules and the verification folder are always deleted at the end.
  */
 export async function repairRepo(request: RepairRequest): Promise<RepairResult> {
   const ctx = await openRepair(request);
@@ -107,6 +112,7 @@ const openRepair = async (request: RepairRequest): Promise<RepairContext> => {
   const git = request.git ?? runCommand;
   const cloneRoot = await git({ command: "git", args: ["rev-parse", "--show-toplevel"], cwd: projectDir });
   const baseSha = await git({ command: "git", args: ["rev-parse", "HEAD"], cwd: cloneRoot });
+  const defaultBranch = await defaultBranchOf(git, cloneRoot);
   const name = repoName(request.check.repo);
   const workDir = dirname(cloneRoot);
   const ctx: RepairContext = {
@@ -116,6 +122,8 @@ const openRepair = async (request: RepairRequest): Promise<RepairContext> => {
     cloneRoot,
     workDir,
     baseSha,
+    defaultBranch,
+    gate: request.gate ?? defaultGate(request.config),
     branch: `doorknock/${request.runId}`,
     name,
     verifyDir: join(workDir, `${name}-verify`),
@@ -127,6 +135,16 @@ const openRepair = async (request: RepairRequest): Promise<RepairContext> => {
   await startBranch({ dir: cloneRoot, branch: ctx.branch }, git);
   return ctx;
 };
+
+/** The clone's current branch: a fresh clone sits on the repository's default branch. */
+const defaultBranchOf = async (git: CommandRunner, cloneRoot: string): Promise<string> => {
+  const shown = await git({ command: "git", args: ["branch", "--show-current"], cwd: cloneRoot });
+  return shown === "" ? "main" : shown;
+};
+
+/** The gate every repair runs when none is injected: SonarQube, when it is configured. */
+const defaultGate = (config: DoorknockConfig): Gate =>
+  config.sonarOrganization === undefined ? noGate : sonarGate({ organization: config.sonarOrganization });
 
 /** The step that broke the check: the last one that did not pass. */
 const failingStep = (check: RepoCheck): StepReport => {
@@ -141,7 +159,7 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
   let attempts = 0;
   while (attempts < ctx.request.config.maxRepairAttempts) {
     attempts += 1;
-    const attempt = await runTirionAttempt(ctx, failing, hint);
+    const attempt = await runTirionFor(ctx, repairPrompt(ctx, failing, hint));
     if (attempt.result.reason === "setup") {
       return repairResult(ctx, "not-repaired", attempts, { reason: "setup" });
     }
@@ -163,19 +181,17 @@ const attemptRepairs = async (ctx: RepairContext): Promise<RepairResult> => {
 
 type Attempt = { result: TirionResult; files: string[] };
 
-const runTirionAttempt = async (
-  ctx: RepairContext,
-  failing: StepReport,
-  hint: string
-): Promise<Attempt> => {
+/** One Tirion run on the kept clone, whatever brief it was given. */
+const runTirionFor = async (ctx: RepairContext, prompt: string): Promise<Attempt> => {
   const runTirion = ctx.request.runTirion ?? runTirionLive;
   const result = await runTirion({
     cwd: ctx.projectDir,
-    prompt: repairPrompt(ctx, failing, hint),
+    prompt,
     model: ctx.request.config.model,
     timeoutMs: TIRION_MS,
     providerProfile: ctx.request.config.tirionProviderProfile,
-    workDir: ctx.workDir
+    workDir: ctx.workDir,
+    maxModelRequests: ctx.request.config.tirionMaxModelRequests
   });
   ctx.usage = addUsage(ctx.usage, result);
   note(ctx, "tirion", `${ctx.request.check.repo} tirion ${result.ok ? "finished" : "failed"}`, tirionEventData(result));
@@ -209,7 +225,8 @@ const repairPrompt = (ctx: RepairContext, failing: StepReport, hint: string): st
     ...(ctx.request.diagnosis.brief === "" ? [] : [`What to change: ${ctx.request.diagnosis.brief}`]),
     ...(hint === "" ? [] : [hint]),
     "Make the smallest change that makes install, build and test pass from a fresh clone.",
-    "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit."
+    "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
+    "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
   ].join("\n\n");
 
 const commitAndVerify = async (ctx: RepairContext, attempt: number): Promise<Verification> => {
@@ -264,21 +281,109 @@ const runPlannedStep = async (projectDir: string, step: PlannedStep, workDir: st
   };
 };
 
+/**
+ * A verified repair, gated: the patch is always written first, then the gate
+ * decides — a refusal gets one follow-up Tirion round, an unreachable gate
+ * means patch only, and a pass means the pull request when one is allowed.
+ */
 const finishRepair = async (
   ctx: RepairContext,
   verification: Verification,
   attempts: number
 ): Promise<RepairResult> => {
-  if (ctx.request.noPullRequests !== true && ctx.request.target.pullRequestAllowed) {
-    return finishWithPullRequest(ctx, verification, attempts);
+  const patchPath = await writePatch(ctx);
+  const gate = await runGate(ctx, ctx.request.runId);
+  if (gate.status === "failed") return retryAfterGate(ctx, gate, patchPath, attempts);
+  return decideAfterGate(ctx, gate, patchPath, attempts, verification);
+};
+
+/** What a gate verdict means for a verified repair whose patch is on disk. */
+const decideAfterGate = async (
+  ctx: RepairContext,
+  gate: GateResult,
+  patchPath: string,
+  attempts: number,
+  verification: Verification
+): Promise<RepairResult> => {
+  if (gate.status === "unavailable") {
+    return repairResult(ctx, "patch-only", attempts, {
+      patchPath,
+      gate,
+      reason: "SonarQube could not be reached, so no pull request was opened"
+    });
   }
-  return finishWithPatch(ctx, attempts);
+  if (ctx.request.noPullRequests !== true && ctx.request.target.pullRequestAllowed) {
+    return finishWithPullRequest(ctx, verification, attempts, patchPath, gate);
+  }
+  return repairResult(ctx, "patch-only", attempts, { patchPath, gate });
+};
+
+/**
+ * SonarQube refused the change: one more Tirion round with the findings as the
+ * brief, then commit, verify, patch and gate again under the key `<runId>-2`.
+ * Still refused — or a round with no verified change — means the repair is
+ * refused outright: no branch pushed, no pull request.
+ */
+const retryAfterGate = async (
+  ctx: RepairContext,
+  gate: GateResult,
+  patchPath: string,
+  attempts: number
+): Promise<RepairResult> => {
+  const attempt = await runTirionFor(ctx, gatePrompt(ctx, gate));
+  if (attempt.result.reason === "setup" || attempt.result.reason === "limit") {
+    return repairResult(ctx, "not-repaired", attempts + 1, { reason: attempt.result.reason, gate, patchPath });
+  }
+  if (attempt.files.length === 0) {
+    return refusedResult(ctx, gate, patchPath, attempts + 1, "the follow-up attempt changed no file");
+  }
+  ctx.files.push(...attempt.files);
+  const verification = await commitAndVerify(ctx, attempts + 1);
+  if (!verification.ok) {
+    return refusedResult(
+      ctx,
+      gate,
+      patchPath,
+      attempts + 1,
+      "the follow-up change did not pass verification from a fresh clone"
+    );
+  }
+  const secondPatch = await writePatch(ctx);
+  const second = await runGate(ctx, `${ctx.request.runId}-2`);
+  if (second.status === "failed") {
+    return refusedResult(ctx, second, secondPatch, attempts + 1, "SonarQube refused this change");
+  }
+  return decideAfterGate(ctx, second, secondPatch, attempts + 1, verification);
+};
+
+const refusedResult = (
+  ctx: RepairContext,
+  gate: GateResult,
+  patchPath: string,
+  attempts: number,
+  reason: string
+): RepairResult => repairResult(ctx, "refused", attempts, { gate, patchPath, reason });
+
+/** Run the gate for this repair, under this pull request key. */
+const runGate = async (ctx: RepairContext, pullRequestKey: string): Promise<GateResult> => {
+  const gate = await ctx.gate({
+    repo: ctx.request.check.repo,
+    dir: ctx.cloneRoot,
+    branch: ctx.branch,
+    baseSha: ctx.baseSha,
+    defaultBranch: ctx.defaultBranch,
+    pullRequestKey
+  });
+  note(ctx, "gate", `${ctx.request.check.repo} gate ${gate.status}`);
+  return gate;
 };
 
 const finishWithPullRequest = async (
   ctx: RepairContext,
   verification: Verification,
-  attempts: number
+  attempts: number,
+  patchPath: string,
+  gate: GateResult
 ): Promise<RepairResult> => {
   await ctx.git({ command: "git", args: ["push", "-u", "origin", ctx.branch], cwd: ctx.cloneRoot });
   note(ctx, "push", `${ctx.request.check.repo} pushed ${ctx.branch}`);
@@ -288,23 +393,20 @@ const finishWithPullRequest = async (
       repo: ctx.request.check.repo,
       branch: ctx.branch,
       title: `Doorknock: repair ${ctx.request.check.repo}`,
-      body: pullRequestBody(ctx, verification),
-      draft: true
+      body: pullRequestBody(ctx, verification, gate)
     },
     ctx.git
   );
   note(ctx, "pull-request", `${ctx.request.check.repo} ${pullRequest.url}`);
-  const gate = await (ctx.request.gate ?? noGate)({
-    repo: ctx.request.check.repo,
-    dir: ctx.cloneRoot,
-    branch: ctx.branch,
-    pullRequest: pullRequest.number
+  return repairResult(ctx, "pull-request", attempts, {
+    pullRequestUrl: pullRequest.url,
+    pullRequestNumber: pullRequest.number,
+    patchPath,
+    gate
   });
-  note(ctx, "gate", `${ctx.request.check.repo} gate ${gate.status}`);
-  return repairResult(ctx, "pull-request", attempts, { pullRequestUrl: pullRequest.url, pullRequestNumber: pullRequest.number, gate });
 };
 
-const pullRequestBody = (ctx: RepairContext, verification: Verification): string =>
+const pullRequestBody = (ctx: RepairContext, verification: Verification, gate: GateResult): string =>
   [
     "## What broke",
     `The overnight check failed at step ${ctx.broke.name} (\`${ctx.broke.command}\`), exit code ${ctx.broke.exitCode}:`,
@@ -318,17 +420,47 @@ const pullRequestBody = (ctx: RepairContext, verification: Verification): string
     "## Proof, from a fresh clone of this branch",
     ...verification.steps.map((step) => `- \`${step.command}\` (${step.name}): passed in ${step.seconds.toFixed(1)}s`),
     "",
-    "Made by Doorknock's overnight run."
+    "Made by Doorknock's overnight run.",
+    "",
+    gateLine(gate)
   ].join("\n");
 
-const finishWithPatch = async (ctx: RepairContext, attempts: number): Promise<RepairResult> => {
-  const patch = await ctx.git({ command: "git", args: ["diff", ctx.baseSha, "HEAD"], cwd: ctx.cloneRoot });
+
+/** The follow-up brief when SonarQube refused the verified change. */
+const gatePrompt = (ctx: RepairContext, gate: GateResult): string =>
+  [
+    `SonarQube refused this change to ${ctx.request.check.repo}.`,
+    ...gateBriefLines(gate),
+    "Fix the findings above the same way as the original failure.",
+    "Do not delete or skip tests, do not weaken lint or type settings, do not add secrets, do not commit.",
+    "Make the smallest change that fixes this one failure. Do not refactor, do not upgrade anything the failure does not need, and stop as soon as the failing command passes."
+  ].join("\n\n");
+
+/** The gate's findings as prompt lines: the failing conditions and the issues. */
+const gateBriefLines = (gate: GateResult): string[] => [
+  ...(gate.conditions.length === 0
+    ? []
+    : ["Failing conditions:", ...gate.conditions.map((condition) => `- ${conditionLine(condition)}`)]),
+  ...(gate.issues.length === 0
+    ? []
+    : ["Issues:", ...gate.issues.map((issue) => `- ${issue.rule} ${issue.file}:${issue.line}: ${issue.message}`)])
+];
+
+const conditionLine = (condition: GateCondition): string =>
+  `${condition.metricKey}: ${condition.actualValue ?? "?"} (needs ${condition.errorThreshold ?? "?"})`;
+
+/** The repair as a patch file, always written, ending with a newline so `git apply` accepts it. */
+const writePatch = async (ctx: RepairContext): Promise<string> => {
+  const diff = await ctx.git({ command: "git", args: ["diff", ctx.baseSha, "HEAD"], cwd: ctx.cloneRoot });
   const file = join("runs", ctx.request.runId, "repos", ctx.name, "fix.patch");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, patch);
+  writeFileSync(file, withFinalNewline(diff));
   note(ctx, "patch", `${ctx.request.check.repo} patch written to ${file}`);
-  return repairResult(ctx, "patch-only", attempts, { patchPath: file });
+  return file;
 };
+
+/** A final newline, so the saved patch is never cut off at its last line. */
+const withFinalNewline = (text: string): string => (text.endsWith("\n") ? text : `${text}\n`);
 
 const repairResult = (
   ctx: RepairContext,

@@ -66,7 +66,14 @@ const repaired = (): RepairResult => ({
   tirion: { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 },
   pullRequestUrl: PR_URL,
   pullRequestNumber: 12,
-  gate: { ok: true, status: "PASSED", detail: "every condition met" }
+  gate: {
+    ok: true,
+    status: "passed",
+    detail: "every quality gate condition passed",
+    url: "https://sonar.example.test/dashboard?id=big14way_name&pullRequest=crew-broken",
+    conditions: [],
+    issues: []
+  }
 });
 
 /** A scout that answers from a script, repeating the last answer; counts its calls. */
@@ -175,7 +182,7 @@ test("a repository broken twice is diagnosed and repaired, and the result carrie
     assert.equal(result.outcome, "pull-request");
     assert.equal(result.pullRequestUrl, PR_URL);
     assert.equal(result.pullRequestNumber, 12);
-    assert.equal(result.gate, "PASSED");
+    assert.equal(result.gate?.status, "passed");
     assert.equal(result.failedOnce, false);
     assert.deepEqual(result.tirion, { runs: 1, inputTokens: 100, outputTokens: 20, costUsd: 0.02 });
     assert.equal(check.calls(), 2, "a failure is checked twice");
