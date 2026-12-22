@@ -1,0 +1,54 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @eth-optimism/contracts@0.6.0
+npm warn Found: ethers@6.14.3
+npm warn node_modules/ethers
+npm warn   ethers@"^6.14.3" from the root project
+npm warn   7 more (@nomicfoundation/hardhat-chai-matchers, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer ethers@"^5" from @eth-optimism/contracts@0.6.0
+npm warn node_modules/@eth-optimism/contracts
+npm warn   @eth-optimism/contracts@"0.6.0" from @chainlink/contracts@1.4.0
+npm warn   node_modules/@chainlink/contracts
+npm warn
+npm warn Conflicting peer dependency: ethers@5.8.0
+npm warn node_modules/ethers
+npm warn   peer ethers@"^5" from @eth-optimism/contracts@0.6.0
+npm warn   node_modules/@eth-optimism/contracts
+npm warn     @eth-optimism/contracts@"0.6.0" from @chainlink/contracts@1.4.0
+npm warn     node_modules/@chainlink/contracts
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @nomicfoundation/hardhat-ignition@0.15.11
+npm error Found: @nomicfoundation/hardhat-verify@1.1.1
+npm error node_modules/@nomicfoundation/hardhat-verify
+npm error   dev @nomicfoundation/hardhat-verify@"^1.1.0" from the root project
+npm error   peer @nomicfoundation/hardhat-verify@"^1.0.0" from @nomicfoundation/hardhat-toolbox@3.0.0
+npm error   node_modules/@nomicfoundation/hardhat-toolbox
+npm error     dev @nomicfoundation/hardhat-toolbox@"^3.0.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @nomicfoundation/hardhat-verify@"^2.0.1" from @nomicfoundation/hardhat-ignition@0.15.11
+npm error node_modules/@nomicfoundation/hardhat-ignition
+npm error   dev @nomicfoundation/hardhat-ignition@"^0.15.11" from the root project
+npm error   peer @nomicfoundation/hardhat-ignition@"^0.15.11" from @nomicfoundation/hardhat-ignition-ethers@0.15.11
+npm error   node_modules/@nomicfoundation/hardhat-ignition-ethers
+npm error     dev @nomicfoundation/hardhat-ignition-ethers@"^0.15.11" from the root project
+npm error
+npm error Conflicting peer dependency: @nomicfoundation/hardhat-verify@2.1.4
+npm error node_modules/@nomicfoundation/hardhat-verify
+npm error   peer @nomicfoundation/hardhat-verify@"^2.0.1" from @nomicfoundation/hardhat-ignition@0.15.11
+npm error   node_modules/@nomicfoundation/hardhat-ignition
+npm error     dev @nomicfoundation/hardhat-ignition@"^0.15.11" from the root project
+npm error     peer @nomicfoundation/hardhat-ignition@"^0.15.11" from @nomicfoundation/hardhat-ignition-ethers@0.15.11
+npm error     node_modules/@nomicfoundation/hardhat-ignition-ethers
+npm error       dev @nomicfoundation/hardhat-ignition-ethers@"^0.15.11" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T17_02_25_317Z-eresolve-report.txt
+npm error A complete log of this run can be found in: ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T17_02_25_317Z-debug-0.log

@@ -1,0 +1,39 @@
+
+> lapse@ build ~/Developer/doorknock-run/.work/lapse
+> pnpm -r build
+
+Scope: 2 of 3 workspace projects
+packages/core build$ tsc -p tsconfig.build.json
+packages/core build: Done
+apps/web build$ next build
+apps/web build: ▲ Next.js 16.4.6 (Turbopack)
+apps/web build: ✓ Running next.config.ts took 774ms
+apps/web build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+apps/web build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+apps/web build: This information is used to shape Next.js' roadmap and prioritize features.
+apps/web build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+apps/web build: https://nextjs.org/telemetry
+apps/web build:   Creating an optimized production build ...
+apps/web build: ✓ Compiled successfully in 3.0s
+apps/web build:   Running TypeScript ...
+apps/web build:   Finished TypeScript in 1607ms ...
+apps/web build:   Collecting page data using 10 workers ...
+apps/web build:   Generating static pages using 10 workers (0/4) ...
+apps/web build:   Generating static pages using 10 workers (1/4) 
+apps/web build:   Generating static pages using 10 workers (2/4) 
+apps/web build:   Generating static pages using 10 workers (3/4) 
+apps/web build: ✓ Generating static pages using 10 workers (4/4) in 112ms
+apps/web build:   Finalizing page optimization ...
+apps/web build: Route (app)
+apps/web build: ┌ ○ /
+apps/web build: ├ ○ /_not-found
+apps/web build: ├ ƒ /api/allowances
+apps/web build: ├ ƒ /api/demo
+apps/web build: ├ ƒ /api/owner
+apps/web build: ├ ƒ /api/revoke
+apps/web build: ├ ƒ /api/submit
+apps/web build: ├ ƒ /app
+apps/web build: └ ○ /icon.svg
+apps/web build: ○  (Static)   prerendered as static content
+apps/web build: ƒ  (Dynamic)  server-rendered on demand
+apps/web build: Done

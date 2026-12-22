@@ -1,0 +1,64 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +475
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 475, reused 204, downloaded 38, added 243
+Progress: resolved 475, reused 204, downloaded 81, added 287
+Progress: resolved 475, reused 204, downloaded 104, added 310
+ WARN  Tarball download average speed 8 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@reown/appkit-polyfills/-/appkit-polyfills-1.8.21.tgz (GET)
+Progress: resolved 475, reused 204, downloaded 134, added 339
+Progress: resolved 475, reused 204, downloaded 171, added 377
+Progress: resolved 475, reused 204, downloaded 208, added 413
+Progress: resolved 475, reused 204, downloaded 225, added 432
+Progress: resolved 475, reused 204, downloaded 241, added 448
+ WARN  Tarball download average speed 28 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.5.33.tgz (GET)
+Progress: resolved 475, reused 204, downloaded 248, added 455
+Progress: resolved 475, reused 204, downloaded 254, added 461
+Progress: resolved 475, reused 204, downloaded 259, added 465
+Progress: resolved 475, reused 204, downloaded 260, added 466
+Progress: resolved 475, reused 204, downloaded 262, added 469
+Progress: resolved 475, reused 204, downloaded 263, added 471
+Progress: resolved 475, reused 204, downloaded 264, added 471
+Progress: resolved 475, reused 204, downloaded 265, added 473
+Progress: resolved 475, reused 204, downloaded 266, added 473
+Progress: resolved 475, reused 204, downloaded 267, added 474
+Progress: resolved 475, reused 204, downloaded 267, added 475, done
+
+dependencies:
++ @creit.tech/stellar-wallets-kit 2.8.0
++ @hono/node-server 2.1.8
++ @simplewebauthn/browser 13.3.0
++ @stellar/stellar-sdk 16.4.1
++ buffer 6.0.3
++ fflate 0.8.3
++ hono 4.13.18
++ lucide-react 1.73.0
++ motion 12.43.0
++ pdf-lib 1.17.1
++ pg 8.23.1
++ react 19.3.1
++ react-dom 19.3.1
++ smart-account-kit 0.10.0
++ wouter 3.13.0
+
+devDependencies:
++ @types/node 26.6.6
++ @types/pg 8.23.1
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ @vitejs/plugin-react 6.3.0
++ esbuild 0.28.2
++ playwright 1.65.1
++ tsx 4.23.15
++ typescript 6.0.3
++ vite 8.3.8
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.21, bufferutil@4.2.0,             │
+│   esbuild@0.28.2, secp256k1@5.0.1, utf-8-validate@6.0.6.                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 21s using pnpm v10.33.0

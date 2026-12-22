@@ -1,0 +1,38 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> earnx-btp@1.0.0 test
+> node --test test/
+
+▶ Export invoice financing
+  ✔ requires sign-in (32.891958ms)
+  ✔ serves the seeded invoices to any signed-in user (13.541583ms)
+  ▶ submitting
+    ✔ lets an exporter submit an invoice through a Fiori draft (29.555709ms)
+    ✔ ignores attempts to set the status or terms directly (11.146875ms)
+    ✔ rejects a due date before the issue date (12.009416ms)
+    ✔ does not let an investor create invoices (3.4635ms)
+  ✔ submitting (61.890459ms)
+  ▶ the financing lifecycle
+    ✔ only lets credit analysts verify (2.828042ms)
+    ✔ refuses to verify an invoice from an exporter without KYC (6.616958ms)
+    ✔ prices the advance from the buyer rating (4.584875ms)
+    ✔ locks the invoice against edits once verified (2.680292ms)
+    ✔ only lets investors fund (2.510667ms)
+    ✔ takes a partial funding and keeps the invoice open (5.61875ms)
+    ✔ refuses to overfund (3.619584ms)
+    ✔ marks the invoice funded when the advance is covered, and announces it (4.443125ms)
+    ✔ cannot be declined after funding (2.884417ms)
+    ✔ pays every investor principal plus their share of the fee, to the cent (9.145083ms)
+  ✔ the financing lifecycle (52.980875ms)
+  ▶ declining
+    ✔ needs a reason, and closes a submitted invoice (7.713416ms)
+  ✔ declining (7.805917ms)
+✔ Export invoice financing (450.674708ms)
+ℹ tests 17
+ℹ suites 4
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 538.553167

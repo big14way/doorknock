@@ -1,0 +1,38 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> last-price@0.4.1 test
+> hardhat test
+
+Compiled 16 Solidity files successfully (evm target: cancun).
+
+
+  LastPrice
+    ✔ rejects a range that is not a power of two or does not fit under the ask
+    ✔ keeps the floor inside the published range, stall after stall (90ms)
+    ✔ answers no deal below the floor, and only the player can read the answer (42ms)
+    ✔ nobody can decrypt the floor while the stall is open, not even the opener
+    ✔ a deal is final: the first accepted offer is the price paid (82ms)
+    ✔ allows three offers and no more
+    ✔ closes with the floor and the best deal, verified against the KMS signatures (81ms)
+    ✔ gives the best deal to the first player on a tie (40ms)
+    ✔ reports no best deal when nobody reached the floor
+    ✔ refuses a closing price the KMS did not sign
+    ✔ every answer agrees with the floor revealed at closing (347ms)
+    ✔ walking away: the trader calls back only when the last offer was within an eighth of the range (158ms)
+    ✔ guards the order of play
+    ✔ shuts early once every visitor has left, and not before (46ms)
+    ✔ takes the entry fee once per player, half to the pot and half as rent, and refuses any other amount
+    ✔ pays the pot to the best buyer when the stall closes (58ms)
+    ✔ carries the pot to the next stall when nobody got a deal (55ms)
+    ✔ gives every buyer one purse of 60,000 Market Naira that only they can read (43ms)
+    ✔ a deal moves exactly the accepted price out of the purse, and later offers move nothing (69ms)
+    ✔ an offer the purse cannot cover is no deal, even above her price (44ms)
+    ✔ only the market can move a buyer's money without their approval
+
+  LastPrice on Sepolia
+    - plays one round end to end
+
+
+  21 passing (1s)
+  1 pending
+

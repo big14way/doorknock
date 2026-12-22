@@ -1,0 +1,224 @@
+Scope: all 2 workspace projects
+(node:86272) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1507
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1507, reused 0, downloaded 33, added 33
+Progress: resolved 1507, reused 0, downloaded 83, added 81
+Progress: resolved 1507, reused 0, downloaded 136, added 136
+Progress: resolved 1507, reused 0, downloaded 158, added 157
+Progress: resolved 1507, reused 0, downloaded 189, added 189
+Progress: resolved 1507, reused 0, downloaded 219, added 218
+Progress: resolved 1507, reused 0, downloaded 287, added 285
+Progress: resolved 1507, reused 0, downloaded 381, added 381
+Progress: resolved 1507, reused 0, downloaded 459, added 459
+Progress: resolved 1507, reused 0, downloaded 493, added 494
+Progress: resolved 1507, reused 0, downloaded 509, added 510
+Progress: resolved 1507, reused 0, downloaded 539, added 541
+Progress: resolved 1507, reused 0, downloaded 578, added 581
+Progress: resolved 1507, reused 0, downloaded 608, added 611
+Progress: resolved 1507, reused 0, downloaded 633, added 636
+Progress: resolved 1507, reused 0, downloaded 650, added 653
+Progress: resolved 1507, reused 0, downloaded 692, added 695
+Progress: resolved 1507, reused 0, downloaded 707, added 709
+Progress: resolved 1507, reused 0, downloaded 722, added 727
+Progress: resolved 1507, reused 0, downloaded 744, added 750
+Progress: resolved 1507, reused 0, downloaded 772, added 778
+Progress: resolved 1507, reused 0, downloaded 796, added 805
+Progress: resolved 1507, reused 0, downloaded 809, added 819
+Progress: resolved 1507, reused 0, downloaded 829, added 840
+Progress: resolved 1507, reused 0, downloaded 835, added 848
+Progress: resolved 1507, reused 0, downloaded 856, added 868
+Progress: resolved 1507, reused 0, downloaded 878, added 892
+Progress: resolved 1507, reused 0, downloaded 893, added 907
+Progress: resolved 1507, reused 0, downloaded 916, added 930
+Progress: resolved 1507, reused 0, downloaded 966, added 978
+Progress: resolved 1507, reused 0, downloaded 986, added 1000
+Progress: resolved 1507, reused 0, downloaded 1031, added 1045
+Progress: resolved 1507, reused 0, downloaded 1052, added 1065
+Progress: resolved 1507, reused 0, downloaded 1073, added 1087
+Progress: resolved 1507, reused 0, downloaded 1097, added 1111
+Progress: resolved 1507, reused 0, downloaded 1132, added 1145
+Progress: resolved 1507, reused 0, downloaded 1157, added 1170
+Progress: resolved 1507, reused 0, downloaded 1176, added 1189
+Progress: resolved 1507, reused 0, downloaded 1232, added 1246
+Progress: resolved 1507, reused 0, downloaded 1262, added 1275
+Progress: resolved 1507, reused 0, downloaded 1279, added 1293
+Progress: resolved 1507, reused 0, downloaded 1295, added 1309
+Progress: resolved 1507, reused 0, downloaded 1322, added 1337
+Progress: resolved 1507, reused 0, downloaded 1396, added 1410
+Progress: resolved 1507, reused 0, downloaded 1440, added 1454
+Progress: resolved 1507, reused 0, downloaded 1468, added 1483
+Progress: resolved 1507, reused 0, downloaded 1489, added 1504
+Progress: resolved 1507, reused 0, downloaded 1490, added 1504
+Progress: resolved 1507, reused 0, downloaded 1491, added 1506
+Progress: resolved 1507, reused 0, downloaded 1492, added 1506
+Progress: resolved 1507, reused 0, downloaded 1492, added 1507, done
+.../node_modules/utf-8-validate install$ node-gyp-build
+.../node_modules/bufferutil install$ node-gyp-build
+.../keccak@3.0.4/node_modules/keccak install$ node-gyp-build || exit 0
+.../node_modules/svelte-preprocess postinstall$ echo "[svelte-preprocess] Don't forget to install the preprocessors packages that will be used: sass, stylus, less, postcss & postcss-load-config, coffeescript, pug, etc..."
+.../core-js@3.46.0/node_modules/core-js postinstall$ node -e "try{require('./postinstall')}catch(e){}"
+.../node_modules/svelte-preprocess postinstall: [svelte-preprocess] Don't forget to install the preprocessors packages that will be used: sass, stylus, less, postcss & postcss-load-config, coffeescript, pug, etc...
+.../node_modules/svelte-preprocess postinstall: Done
+.../core-js@3.46.0/node_modules/core-js postinstall: Done
+.../keccak@3.0.4/node_modules/keccak install: gyp info it worked if it ends with ok
+.../keccak@3.0.4/node_modules/keccak install: gyp info using node-gyp@9.4.1
+.../keccak@3.0.4/node_modules/keccak install: gyp info using node@26.8.1 | darwin | arm64
+.../keccak@3.0.4/node_modules/keccak install: (node:86706) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+.../keccak@3.0.4/node_modules/keccak install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: Done
+.../keccak@3.0.4/node_modules/keccak install: gyp info find Python using Python version 3.14.7 found at "/opt/homebrew/opt/python@3.14/bin/python3.14"
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn /opt/homebrew/opt/python@3.14/bin/python3.14
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args [
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   'binding.gyp',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-f',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   'make',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak/build/config.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/addon.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-I',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '~/Library/Caches/node-gyp/26.8.1/include/node/common.gypi',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dlibrary=shared_library',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dvisibility=default',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dnode_root_dir=~/Library/Caches/node-gyp/26.8.1',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dnode_gyp_dir=~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dnode_lib_file=~/Library/Caches/node-gyp/26.8.1/<(target_arch)/node.lib',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dmodule_root_dir=~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Dnode_engine=v8',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '--depth=.',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '--no-parallel',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '--generator-output',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   'build',
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args   '-Goutput_dir=.'
+.../keccak@3.0.4/node_modules/keccak install: gyp info spawn args ]
+.../keccak@3.0.4/node_modules/keccak install: Traceback (most recent call last):
+.../keccak@3.0.4/node_modules/keccak install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
+.../keccak@3.0.4/node_modules/keccak install:     import gyp  # noqa: E402
+.../keccak@3.0.4/node_modules/keccak install:     ^^^^^^^^^^
+.../keccak@3.0.4/node_modules/keccak install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/pylib/gyp/__init__.py", line 9, in <module>
+.../keccak@3.0.4/node_modules/keccak install:     import gyp.input
+.../keccak@3.0.4/node_modules/keccak install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/pylib/gyp/input.py", line 19, in <module>
+.../keccak@3.0.4/node_modules/keccak install:     from distutils.version import StrictVersion
+.../keccak@3.0.4/node_modules/keccak install: ModuleNotFoundError: No module named 'distutils'
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! configure error 
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! stack Error: `gyp` failed with exit code: 1
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! stack     at ChildProcess.onCpExit (~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/lib/configure.js:325:16)
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! stack     at ChildProcess.emit (node:events:514:20)
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:294:12)
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! System Darwin 27.2.0
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! command "~/.hermes/node/bin/node" "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! cwd ~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/keccak@3.0.4/node_modules/keccak
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! node -v v26.8.1
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! node-gyp -v v9.4.1
+.../keccak@3.0.4/node_modules/keccak install: gyp ERR! not ok 
+.../keccak@3.0.4/node_modules/keccak install: Done
+.../node_modules/utf-8-validate install: Done
+.../node_modules/unrs-resolver postinstall$ napi-postinstall unrs-resolver 1.11.1 check
+.../esbuild@0.21.5/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+.../node_modules/unrs-resolver postinstall: Done
+.../esbuild@0.21.5/node_modules/esbuild postinstall: Done
+.../node_modules/secp256k1 install$ npm run rebuild || echo "Secp256k1 bindings compilation fail. Pure JS implementation will be used."
+.../node_modules/secp256k1 install$ node-gyp-build || exit 0
+.../node_modules/secp256k1 install: npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+.../node_modules/secp256k1 install: > secp256k1@3.8.1 rebuild
+.../node_modules/secp256k1 install: > node-gyp rebuild
+.../node_modules/secp256k1 install: gyp info it worked if it ends with ok
+.../node_modules/secp256k1 install: gyp info using node-gyp@9.4.1
+.../node_modules/secp256k1 install: gyp info using node@26.8.1 | darwin | arm64
+.../node_modules/secp256k1 install: (node:86863) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+.../node_modules/secp256k1 install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/secp256k1 install: gyp info find Python using Python version 3.14.7 found at "/opt/homebrew/opt/python@3.14/bin/python3.14"
+.../node_modules/secp256k1 install: gyp info spawn /opt/homebrew/opt/python@3.14/bin/python3.14
+.../node_modules/secp256k1 install: gyp info spawn args [
+.../node_modules/secp256k1 install: gyp info spawn args   '~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/secp256k1 install: gyp info spawn args   'binding.gyp',
+.../node_modules/secp256k1 install: gyp info spawn args   '-f',
+.../node_modules/secp256k1 install: gyp info spawn args   'make',
+.../node_modules/secp256k1 install: gyp info spawn args   '-I',
+.../node_modules/secp256k1 install: gyp info spawn args   '~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/secp256k1@3.8.1/node_modules/secp256k1/build/config.gypi',
+.../node_modules/secp256k1 install: gyp info spawn args   '-I',
+.../node_modules/secp256k1 install: gyp info spawn args   '~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/secp256k1 install: gyp info spawn args   '-I',
+.../node_modules/secp256k1 install: gyp info spawn args   '~/Library/Caches/node-gyp/26.8.1/include/node/common.gypi',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dlibrary=shared_library',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dvisibility=default',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dnode_root_dir=~/Library/Caches/node-gyp/26.8.1',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dnode_gyp_dir=~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dnode_lib_file=~/Library/Caches/node-gyp/26.8.1/<(target_arch)/node.lib',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dmodule_root_dir=~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/secp256k1@3.8.1/node_modules/secp256k1',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Dnode_engine=v8',
+.../node_modules/secp256k1 install: gyp info spawn args   '--depth=.',
+.../node_modules/secp256k1 install: gyp info spawn args   '--no-parallel',
+.../node_modules/secp256k1 install: gyp info spawn args   '--generator-output',
+.../node_modules/secp256k1 install: gyp info spawn args   'build',
+.../node_modules/secp256k1 install: gyp info spawn args   '-Goutput_dir=.'
+.../node_modules/secp256k1 install: gyp info spawn args ]
+.../node_modules/secp256k1 install: Traceback (most recent call last):
+.../node_modules/secp256k1 install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
+.../node_modules/secp256k1 install:     import gyp  # noqa: E402
+.../node_modules/secp256k1 install:     ^^^^^^^^^^
+.../node_modules/secp256k1 install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/pylib/gyp/__init__.py", line 9, in <module>
+.../node_modules/secp256k1 install:     import gyp.input
+.../node_modules/secp256k1 install:   File "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/gyp/pylib/gyp/input.py", line 19, in <module>
+.../node_modules/secp256k1 install:     from distutils.version import StrictVersion
+.../node_modules/secp256k1 install: ModuleNotFoundError: No module named 'distutils'
+.../node_modules/secp256k1 install: gyp ERR! configure error 
+.../node_modules/secp256k1 install: gyp ERR! stack Error: `gyp` failed with exit code: 1
+.../node_modules/secp256k1 install: gyp ERR! stack     at ChildProcess.onCpExit (~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/lib/configure.js:325:16)
+.../node_modules/secp256k1 install: gyp ERR! stack     at ChildProcess.emit (node:events:514:20)
+.../node_modules/secp256k1 install: gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:294:12)
+.../node_modules/secp256k1 install: gyp ERR! System Darwin 27.2.0
+.../node_modules/secp256k1 install: gyp ERR! command "~/.hermes/node/bin/node" "~/.cache/node/corepack/v1/pnpm/8.15.6/dist/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+.../node_modules/secp256k1 install: gyp ERR! cwd ~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/secp256k1@3.8.1/node_modules/secp256k1
+.../node_modules/secp256k1 install: gyp ERR! node -v v26.8.1
+.../node_modules/secp256k1 install: gyp ERR! node-gyp -v v9.4.1
+.../node_modules/secp256k1 install: gyp ERR! not ok 
+.../node_modules/secp256k1 install: Secp256k1 bindings compilation fail. Pure JS implementation will be used.
+.../node_modules/secp256k1 install: Done
+.../node_modules/secp256k1 install: Done
+.../node_modules/@reown/appkit postinstall$ node scripts/appkit-version-check.js
+.../node_modules/@reown/appkit postinstall: Checking project at: ~/Developer/doorknock-run/.work/baseverse
+.../node_modules/@reown/appkit postinstall: Found project: turbo-starter
+.../node_modules/@reown/appkit postinstall: Found @reown/appkit packages: [ '@reown/appkit', '@reown/appkit-adapter-wagmi' ]
+.../node_modules/@reown/appkit postinstall: Installed @reown/appkit packages and versions:
+.../node_modules/@reown/appkit postinstall:   @reown/appkit: 1.8.14
+.../node_modules/@reown/appkit postinstall:   @reown/appkit-adapter-wagmi: 1.8.14
+.../node_modules/@reown/appkit postinstall: [32m✓ All @reown/appkit packages are in sync (1.8.14)[0m
+.../node_modules/@reown/appkit postinstall: Done
+.../node_modules/@reown/appkit postinstall$ node scripts/appkit-version-check.js
+.../node_modules/@reown/appkit postinstall: Checking project at: ~/Developer/doorknock-run/.work/baseverse
+.../node_modules/@reown/appkit postinstall: Found project: turbo-starter
+.../node_modules/@reown/appkit postinstall: Found @reown/appkit packages: [ '@reown/appkit', '@reown/appkit-adapter-wagmi' ]
+.../node_modules/@reown/appkit postinstall: Installed @reown/appkit packages and versions:
+.../node_modules/@reown/appkit postinstall:   @reown/appkit: 1.8.14
+.../node_modules/@reown/appkit postinstall:   @reown/appkit-adapter-wagmi: 1.8.14
+.../node_modules/@reown/appkit postinstall: [32m✓ All @reown/appkit packages are in sync (1.8.14)[0m
+.../node_modules/@reown/appkit postinstall: Done
+
+dependencies:
++ @openzeppelin/contracts 5.4.0
++ @reown/appkit 1.8.14
++ @reown/appkit-adapter-wagmi 1.8.14
++ @tanstack/react-query 5.90.9
++ viem 2.39.0
++ wagmi 2.19.4
+
+devDependencies:
++ @commitlint/cli 19.8.1
++ @commitlint/config-conventional 19.8.1
++ husky 9.1.7
++ lint-staged 15.5.2
++ prettier 3.6.2
++ turbo 2.6.1
++ typescript 5.6.3
+
+. prepare$ husky
+. prepare: Done
+Done in 56.7s

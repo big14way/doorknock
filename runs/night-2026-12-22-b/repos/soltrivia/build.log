@@ -1,0 +1,44 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> soltrivia@0.1.0 build
+> next build
+
+ ⚠ Warning: Found multiple lockfiles. Selecting ~/Developer/doorknock-run/package-lock.json.
+   Consider removing the lockfiles at:
+   * ~/Developer/doorknock-run/.work/soltrivia/soltrivia-frontend/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.4.1
+
+   Creating an optimized production build ...
+(node:43137) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:43176) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ Compiled successfully in 8.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    3.45 kB         103 kB
+└ ○ /_not-found                            991 B         100 kB
++ First Load JS shared by all            99.4 kB
+  ├ chunks/4bd1b696-2385f465b218746f.js  54.1 kB
+  ├ chunks/964-cb8adfbca15d1653.js       43.4 kB
+  └ other shared chunks (total)          1.84 kB
+
+
+○  (Static)  prerendered as static content
+

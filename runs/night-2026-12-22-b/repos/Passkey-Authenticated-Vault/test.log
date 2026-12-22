@@ -1,0 +1,39 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> passkey-vault-tests@1.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.15 [39m[90m~/Developer/doorknock-run/.work/Passkey-Authenticated-Vault[39m
+
+The Vitest environment clarinet defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mCan create a new vault with passkey
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mCan deposit STX into vault
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+{ amount: u100000000, event: "deposit", new-balance: u100000000, vault-id: u1 } (passkey-vault:815)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mOnly vault owner can deposit
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mCan retrieve vault details
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mEmergency shutdown blocks deposits
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+{ active: true, by: 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM, event: "emergency-shutdown-toggle" } (passkey-vault:1090)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mCan create vault with initial time lock
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u86400, vault-id: u1 } (passkey-vault:784)
+
+[90mstdout[2m | tests/passkey-vault.test.ts[2m > [22m[2mPasskey Vault Tests[2m > [22m[2mGet nonce returns correct initial value
+[22m[39m{ event: "vault-created", owner: 'ST1SJ3DTE5DN7X54YDH5D64R3BCB6A2AG2ZQ8YPD5, time-lock: u0, vault-id: u1 } (passkey-vault:784)
+
+ [32m✓[39m tests/passkey-vault.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 207[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 17:34:53
+[2m   Duration [22m 924ms[2m (transform 34ms, setup 34ms, import 7ms, tests 207ms, environment 589ms)[22m
+

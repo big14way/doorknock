@@ -1,0 +1,52 @@
+
+> hollaback@0.1.0 build ~/Developer/doorknock-run/.work/hollaback
+> pnpm -r build
+
+Scope: 4 of 5 workspace projects
+dashboard build$ next build
+demo-store build$ node build.mjs
+server build$ tsc -p tsconfig.build.json
+snippet build$ node build.mjs
+demo-store build: demo store built to ~/Developer/doorknock-run/.work/hollaback/demo-store/dist (Hollaback API http://localhost:4000)
+demo-store build: Done
+snippet build: hb.js built: 8039 bytes (7.9 KB, limit 15 KB)
+snippet build: Done
+dashboard build:  ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+dashboard build:  We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+dashboard build:  To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+dashboard build:    See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+dashboard build:  Detected additional lockfiles: 
+dashboard build:    * ~/Developer/doorknock-run/.work/hollaback/pnpm-lock.yaml
+dashboard build: ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+dashboard build: Attention: Next.js now collects completely anonymous telemetry regarding usage.
+dashboard build: This information is used to shape Next.js' roadmap and prioritize features.
+dashboard build: You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+dashboard build: https://nextjs.org/telemetry
+dashboard build:    ▲ Next.js 15.5.29
+dashboard build:    Creating an optimized production build ...
+server build: Done
+dashboard build:  ✓ Compiled successfully in 13.0s
+dashboard build:    Skipping linting
+dashboard build:    Checking validity of types ...
+dashboard build:    Collecting page data ...
+dashboard build:    Generating static pages (0/7) ...
+dashboard build:    Generating static pages (1/7) 
+dashboard build:    Generating static pages (3/7) 
+dashboard build:    Generating static pages (5/7) 
+dashboard build:  ✓ Generating static pages (7/7)
+dashboard build:    Finalizing page optimization ...
+dashboard build:    Collecting build traces ...
+dashboard build:    Exporting (0/2) ...
+dashboard build:  ✓ Exporting (2/2)
+dashboard build: Route (app)                                 Size  First Load JS
+dashboard build: ┌ ○ /                                     349 kB         451 kB
+dashboard build: ├ ○ /_not-found                            988 B         103 kB
+dashboard build: ├ ○ /cart                                3.85 kB         110 kB
+dashboard build: ├ ○ /icon.svg                                0 B            0 B
+dashboard build: └ ○ /playbook                             2.3 kB         105 kB
+dashboard build: + First Load JS shared by all             102 kB
+dashboard build:   ├ chunks/97b3449d-283f365d294332db.js  54.2 kB
+dashboard build:   ├ chunks/99-1d7fc7caf163c852.js        46.3 kB
+dashboard build:   └ other shared chunks (total)          1.92 kB
+dashboard build: ○  (Static)  prerendered as static content
+dashboard build: Done

@@ -1,0 +1,121 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> celo-remittance-splitter@1.0.0 test
+> hardhat test
+
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+Compiled 16 Solidity files successfully (evm target: paris).
+
+
+  RemittanceSplitter - Comprehensive Tests
+    1. Deployment
+      ✔ Should deploy successfully and set the correct token address
+      ✔ Should revert deployment with zero address token
+    2. Two-Way Split
+
+💰 2-Way Split Gas Used: 94443
+      ✔ Should successfully split payment between 2 recipients
+    3. Three-Way Split
+💰 3-Way Split Gas Used: 123147
+      ✔ Should successfully split payment between 3 recipients
+      ✔ Should handle equal three-way split correctly
+    4. Edge Cases - Empty Arrays
+      ✔ Should revert when recipients array is empty
+    5. Edge Cases - Mismatched Array Lengths
+      ✔ Should revert when recipients array is longer than amounts
+      ✔ Should revert when amounts array is longer than recipients
+    6. Edge Cases - Insufficient Balance
+      ✔ Should revert when sender has insufficient balance
+      ✔ Should revert when sender tries to spend more than balance
+    7. Edge Cases - Zero Amounts
+      ✔ Should revert when first amount is zero
+      ✔ Should revert when middle amount is zero
+      ✔ Should revert when last amount is zero
+    8. Edge Cases - Zero Address Recipients
+      ✔ Should revert when first recipient is zero address
+      ✔ Should revert when any recipient is zero address
+    9. Edge Cases - Insufficient Allowance
+      ✔ Should revert when sender has not approved contract
+      ✔ Should revert when sender has approved less than needed
+    10. Event Emissions
+      ✔ Should emit PaymentSplit event with correct parameters for 2-way split
+      ✔ Should emit PaymentSplit event with correct parameters for 3-way split
+    11. Helper Functions
+      ✔ Should correctly check if user has approved sufficient allowance
+      ✔ Should correctly check if user has sufficient balance
+    12. Complex Scenarios - Multiple Recipients
+💰 5-Way Split Gas Used: 180569
+      ✔ Should handle 5-way split efficiently
+💰 Large Amount Split Gas Used: 94443
+      ✔ Should handle very large amounts correctly
+    13. Gas Usage Comprehensive Report
+
+============================================================
+📊 COMPREHENSIVE GAS USAGE REPORT
+============================================================
+
+2-Way Split:                    94443 gas
+3-Way Split:                    88947 gas
+
+Gas per additional recipient:   ~-5496 gas
+
+============================================================
+
+      ✔ Should report gas usage for various split scenarios
+    14. Reentrancy Protection
+      ✔ Should prevent reentrancy attacks
+    15. Multiple Sequential Splits
+      ✔ Should handle multiple splits from same sender
+
+  RemittanceSplitter
+    Deployment
+      ✔ should set the correct cUSD token address
+    splitPayment - Input Validation
+      ✔ should revert if recipients array is empty
+      ✔ should revert if arrays have different lengths
+      ✔ should revert if any recipient is zero address
+      ✔ should revert if any amount is zero
+    Helper Functions
+      ✔ should return correct token address
+      1) should correctly check if user has approved sufficient allowance
+      2) should correctly check if user has sufficient balance
+    Event Emission
+      ✔ should have PaymentSplit event with correct signature
+    Gas Optimization Verification
+      ✔ should use calldata for array parameters
+    ReentrancyGuard
+      ✔ should inherit from ReentrancyGuard
+    Integration with Mock ERC20
+      ✔ should validate sufficient balance requirement
+
+
+  36 passing (1s)
+  2 failing
+
+  1) RemittanceSplitter
+       Helper Functions
+         should correctly check if user has approved sufficient allowance:
+     Error: Transaction reverted: function returned an unexpected amount of data
+    at RemittanceSplitter.hasApproved (contracts/RemittanceSplitter.sol:131)
+    at EdrProviderWrapper.request (node_modules/hardhat/src/internal/hardhat-network/provider/provider.ts:359:41)
+    at async staticCallResult (node_modules/ethers/src.ts/contract/contract.ts:337:22)
+    at async staticCall (node_modules/ethers/src.ts/contract/contract.ts:303:24)
+    at async Proxy.hasApproved (node_modules/ethers/src.ts/contract/contract.ts:351:41)
+    at async Context.<anonymous> (test/RemittanceSplitter.test.ts:92:33)
+  
+
+  2) RemittanceSplitter
+       Helper Functions
+         should correctly check if user has sufficient balance:
+     Error: Transaction reverted: function returned an unexpected amount of data
+    at RemittanceSplitter.hasApproved (contracts/RemittanceSplitter.sol:131)
+    at RemittanceSplitter.hasSufficientBalance (contracts/RemittanceSplitter.sol:140)
+    at EdrProviderWrapper.request (node_modules/hardhat/src/internal/hardhat-network/provider/provider.ts:359:41)
+    at async staticCallResult (node_modules/ethers/src.ts/contract/contract.ts:337:22)
+    at async staticCall (node_modules/ethers/src.ts/contract/contract.ts:303:24)
+    at async Proxy.hasSufficientBalance (node_modules/ethers/src.ts/contract/contract.ts:351:41)
+    at async Context.<anonymous> (test/RemittanceSplitter.test.ts:100:36)
+  
+
+
+

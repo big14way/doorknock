@@ -1,0 +1,36 @@
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +382
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 382, reused 203, downloaded 66, added 268
+Progress: resolved 382, reused 203, downloaded 97, added 300
+ WARN  Tarball download average speed 17 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/borsh/-/borsh-1.0.0.tgz (GET)
+ WARN  Tarball download average speed 17 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vercel/oidc/-/oidc-3.2.0.tgz (GET)
+Progress: resolved 382, reused 203, downloaded 155, added 359
+Progress: resolved 382, reused 203, downloaded 172, added 376
+Progress: resolved 382, reused 203, downloaded 175, added 379
+Progress: resolved 382, reused 203, downloaded 177, added 381
+Progress: resolved 382, reused 203, downloaded 178, added 381
+Progress: resolved 382, reused 203, downloaded 178, added 382, done
+
+dependencies:
++ bs58 6.0.0
++ near-api-js 7.4.0
++ near-sandbox 0.3.5
++ tweetnacl 1.0.3
+
+devDependencies:
++ @types/node 26.6.6
++ tsx 4.23.15
++ typescript 7.0.2
++ vitest 5.1.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: secp256k1@5.0.1.                                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 10.5s using pnpm v10.33.0

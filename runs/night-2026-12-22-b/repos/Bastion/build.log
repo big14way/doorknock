@@ -1,0 +1,67 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 build
+> next build --webpack
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * ~/Developer/doorknock-run/.work/Bastion/frontend/package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 16.0.7 (webpack)
+
+   Creating an optimized production build ...
+Failed to compile.
+
+./app/insurance/page.tsx
+Module not found: Can't resolve '@/lib/contracts/addresses'
+
+https://nextjs.org/docs/messages/module-not-found
+
+./hooks/useBasketComposition.ts
+Module not found: Can't resolve '@/lib/contracts/addresses'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./hooks/index.ts
+./app/page.tsx
+
+./hooks/useBasketComposition.ts
+Module not found: Can't resolve '@/lib/contracts/abis'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./hooks/index.ts
+./app/page.tsx
+
+./hooks/useBorrowingCapacity.ts
+Module not found: Can't resolve '@/lib/contracts/addresses'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./hooks/index.ts
+./app/page.tsx
+
+./hooks/useBorrowingCapacity.ts
+Module not found: Can't resolve '@/lib/contracts/abis'
+
+https://nextjs.org/docs/messages/module-not-found
+
+Import trace for requested module:
+./hooks/index.ts
+./app/page.tsx
+
+
+> Build failed because of webpack errors

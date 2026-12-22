@@ -1,0 +1,28 @@
+➤ YN0050: The --frozen-lockfile option is deprecated; use --immutable and/or --immutable-cache instead
+
+➤ YN0087: Migrated your project to the latest Yarn version 🚀
+
+➤ YN0000: · Yarn 4.18.1
+➤ YN0000: ┌ Resolution step
+➤ YN0085: │ + @ant-design/cssinjs@npm:1.24.0, @ant-design/icons@npm:5.6.1, @dynamic-labs/ethereum@npm:4.26.0, @dynamic-labs/sdk-react-core@npm:4.26.0, and 1400 more.
+➤ YN0000: └ Completed in 2s 58ms
+➤ YN0000: ┌ Post-resolution validation
+➤ YN0060: │ chai is listed by your project with version 6.2.1 (p725f1d), which doesn't satisfy what @nomicfoundation/hardhat-chai-matchers and other dependencies request (^4.2.0).
+➤ YN0060: │ eslint is listed by your project with version 8.48.0 (pb7b997), which doesn't satisfy what @typescript-eslint/eslint-plugin (via eslint-config-next) and other dependencies request (^8.57.0).
+➤ YN0060: │ ethers is listed by your project with version 5.7.2 (p1400b9), which doesn't satisfy what @nomicfoundation/hardhat-chai-matchers requests (^6.14.0).
+➤ YN0060: │ typescript is listed by your project with version 5.2.2 (pd62b46), which doesn't satisfy what ox (via viem) and other dependencies request (>=5.4.0 <6.0.0).
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/assert-package-version (pccf6b4), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/ethereum-core (pdbbd0b), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/logger (pedd636), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/rpc-providers (p411b0d), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/types (p4ec684), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @dynamic-labs/wallet-connector-core (pf37091), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide @nomicfoundation/hardhat-ethers (p03aed7), requested by @nomicfoundation/hardhat-chai-matchers.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide eventemitter3 (pa7d4b6), requested by @dynamic-labs/wagmi-connector.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide hardhat (p73e309), requested by @nomicfoundation/hardhat-chai-matchers.
+➤ YN0002: │ SecuredTransfer@workspace:. doesn't provide react-native (p5abfaa), requested by @react-native-async-storage/async-storage.
+➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+➤ YN0028: │ The lockfile would have been modified by this install, which is explicitly forbidden.
+➤ YN0000: └ Completed
+➤ YN0000: · Failed with errors in 2s 97ms

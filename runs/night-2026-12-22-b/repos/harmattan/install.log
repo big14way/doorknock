@@ -1,0 +1,34 @@
+Scope: all 5 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +109
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 109, reused 84, downloaded 6, added 89
+Progress: resolved 109, reused 84, downloaded 21, added 105
+ WARN  Tarball download average speed 5 KiB/s (size 8 KiB) is below 50 KiB/s: https://registry.npmjs.org/@scure/bip32/-/bip32-2.4.0.tgz (GET)
+Progress: resolved 109, reused 84, downloaded 24, added 108
+Progress: resolved 109, reused 84, downloaded 25, added 109, done
+
+dependencies:
++ @ai-sdk/anthropic 4.0.98
++ ai 7.0.164
++ dotenv 18.0.9
++ ripple-binary-codec 2.11.0
++ ripple-keypairs 3.1.0
++ xrpl 5.3.0
++ zod 4.6.7
+
+devDependencies:
++ @types/node 26.6.6
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 5.1.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.28.2.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 3.8s using pnpm v10.33.0

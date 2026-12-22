@@ -1,0 +1,15 @@
+
+> lapse@ test ~/Developer/doorknock-run/.work/lapse
+> pnpm -r test
+
+Scope: 2 of 3 workspace projects
+packages/core test$ vitest run
+packages/core test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/lapse/packages/core[39m
+packages/core test:  [32m✓[39m test/census.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+packages/core test:  [32m✓[39m test/mldsa.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+packages/core test:  [32m✓[39m test/core.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+packages/core test: [2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+packages/core test: [2m      Tests [22m [1m[32m46 passed[39m[22m[90m (46)[39m
+packages/core test: [2m   Start at [22m 19:47:28
+packages/core test: [2m   Duration [22m 474ms[2m (transform 158ms, setup 0ms, collect 798ms, tests 77ms, environment 0ms, prepare 114ms)[22m
+packages/core test: Done

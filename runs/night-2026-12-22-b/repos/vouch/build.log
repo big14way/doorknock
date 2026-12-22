@@ -1,0 +1,204 @@
+
+> vouch@0.1.0 build ~/Developer/doorknock-run/.work/vouch
+> pnpm -r --filter './packages/**' build && pnpm --filter @vouch/web build
+
+Scope: 3 of 7 workspace projects
+packages/abi build$ tsc -p tsconfig.json
+packages/shared build$ tsc -p tsconfig.json
+packages/abi build: Done
+packages/shared build: Done
+packages/mcp build$ esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js --external:@modelcontextprotocol/sdk --external:mppx --external:viem --external:zod --external:ox --log-level=warning && tsc -p tsconfig.json --declaration --emitDeclarationOnly --outDir dist
+packages/mcp build: Done
+
+> @vouch/web@0.1.0 build ~/Developer/doorknock-run/.work/vouch/apps/web
+> prisma generate && next build
+
+Prisma schema loaded from prisma/schema.prisma
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.45                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (v6.19.3) to ./../../node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 91ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of ~/Developer/doorknock-run/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * ~/Developer/doorknock-run/.work/vouch/pnpm-lock.yaml
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.5.25
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 29.6s
+
+../../node_modules/.pnpm/require-in-the-middle@8.0.1/node_modules/require-in-the-middle/index.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../node_modules/.pnpm/require-in-the-middle@8.0.1/node_modules/require-in-the-middle/index.js
+../../node_modules/.pnpm/@opentelemetry+instrumentation@0.220.0_@opentelemetry+api@1.9.1/node_modules/@opentelemetry/instrumentation/build/esm/platform/node/instrumentation.js
+../../node_modules/.pnpm/@opentelemetry+instrumentation@0.220.0_@opentelemetry+api@1.9.1/node_modules/@opentelemetry/instrumentation/build/esm/platform/node/index.js
+../../node_modules/.pnpm/@opentelemetry+instrumentation@0.220.0_@opentelemetry+api@1.9.1/node_modules/@opentelemetry/instrumentation/build/esm/platform/index.js
+../../node_modules/.pnpm/@opentelemetry+instrumentation@0.220.0_@opentelemetry+api@1.9.1/node_modules/@opentelemetry/instrumentation/build/esm/index.js
+../../node_modules/.pnpm/@sentry+node@10.74.0_@opentelemetry+core@2.11.0_@opentelemetry+api@1.9.1_/node_modules/@sentry/node/build/cjs/integrations/tracing/express.js
+../../node_modules/.pnpm/@sentry+node@10.74.0_@opentelemetry+core@2.11.0_@opentelemetry+api@1.9.1_/node_modules/@sentry/node/build/cjs/index.js
+../../node_modules/.pnpm/@sentry+nextjs@10.74.0_@opentelemetry+core@2.11.0_@opentelemetry+api@1.9.1__@openteleme_76d19158d408262f7e607506bde4b913/node_modules/@sentry/nextjs/build/cjs/index.server.js
+./src/lib/errors.ts
+./src/app/api/cron/timelock/route.ts
+
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@3.25.76/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@3.25.76/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@3.25.76/node_modules/ox/_esm/tempo/VirtualMaster.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@3.25.76/node_modules/ox/_esm/tempo/index.js
+../../node_modules/.pnpm/viem@2.56.5_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@3.25.76/node_modules/viem/_esm/tempo/chainConfig.js
+../../node_modules/.pnpm/viem@2.56.5_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@3.25.76/node_modules/viem/_esm/chains/definitions/tempo.js
+../../node_modules/.pnpm/viem@2.56.5_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@3.25.76/node_modules/viem/_esm/chains/index.js
+../../node_modules/.pnpm/x402@0.7.3_@solana+sysvars@5.5.1_typescript@5.9.3__@tanstack+query-core@5.102.8_@tansta_d28a5ce5bcc3f2ddcb4647712ca3b131/node_modules/x402/dist/esm/chunk-3EQVFRKV.mjs
+../../node_modules/.pnpm/x402@0.7.3_@solana+sysvars@5.5.1_typescript@5.9.3__@tanstack+query-core@5.102.8_@tansta_d28a5ce5bcc3f2ddcb4647712ca3b131/node_modules/x402/dist/esm/client/index.mjs
+../../node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm/index.mjs
+./src/components/privy-shell.tsx
+./src/components/auth-shell.tsx
+
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/VirtualMaster.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/index.js
+../../node_modules/.pnpm/viem@2.56.5_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@4.6.5/node_modules/viem/_esm/tempo/index.js
+./src/lib/chain/clients.ts
+./src/app/api/v1/balances/route.ts
+
+ ⚠ Compiled with warnings in 15.8s
+
+../../node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm/index-DkRtfMoa.mjs
+Module not found: Can't resolve '@farcaster/mini-app-solana' in '~/Developer/doorknock-run/.work/vouch/node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm'
+
+Import trace for requested module:
+../../node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm/index-DkRtfMoa.mjs
+../../node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm/index.mjs
+./src/components/privy-shell.tsx
+./src/components/auth-shell.tsx
+
+../../node_modules/.pnpm/ox@0.14.34_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.pnpm/ox@0.14.34_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+../../node_modules/.pnpm/ox@0.14.34_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/VirtualMaster.js
+../../node_modules/.pnpm/ox@0.14.34_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/index.js
+../../node_modules/.pnpm/viem@2.56.0_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@4.6.5/node_modules/viem/_esm/tempo/chainConfig.js
+../../node_modules/.pnpm/viem@2.56.0_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@4.6.5/node_modules/viem/_esm/chains/definitions/tempo.js
+../../node_modules/.pnpm/viem@2.56.0_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@4.6.5/node_modules/viem/_esm/chains/index.js
+../../node_modules/.pnpm/@privy-io+react-auth@3.42.0_@solana-program+system@0.10.0_@solana+kit@5.5.1_bufferutil@_ebcc1fb37c0cc01e7a6203522a99d518/node_modules/@privy-io/react-auth/dist/esm/index.mjs
+./src/components/privy-shell.tsx
+./src/components/auth-shell.tsx
+
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/VirtualMaster.js
+../../node_modules/.pnpm/ox@0.14.44_typescript@5.9.3_zod@4.6.5/node_modules/ox/_esm/tempo/index.js
+../../node_modules/.pnpm/viem@2.56.5_bufferutil@4.1.0_typescript@5.9.3_utf-8-validate@6.0.6_zod@4.6.5/node_modules/viem/_esm/tempo/index.js
+./src/components/job/zone-payout.tsx
+./src/app/(app)/withdraw/page.tsx
+
+ ✓ Compiled successfully in 45s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/23) ...
+   Generating static pages (5/23) 
+   Generating static pages (11/23) 
+(node:54587) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (17/23) 
+ ✓ Generating static pages (23/23)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    12.8 kB         250 kB
+├ ○ /_not-found                            227 B         106 kB
+├ ƒ /api/cron/indexer                      227 B         106 kB
+├ ƒ /api/cron/timelock                     227 B         106 kB
+├ ƒ /api/cron/verifier                     227 B         106 kB
+├ ƒ /api/openapi.json                      227 B         106 kB
+├ ƒ /api/v1/agents/keys                    227 B         106 kB
+├ ƒ /api/v1/arbiter/jobs                   227 B         106 kB
+├ ƒ /api/v1/balances                       227 B         106 kB
+├ ƒ /api/v1/deposits/attribute             227 B         106 kB
+├ ƒ /api/v1/earn/vaults                    227 B         106 kB
+├ ƒ /api/v1/files/[...key]                 227 B         106 kB
+├ ƒ /api/v1/health                         227 B         106 kB
+├ ƒ /api/v1/jobs                           227 B         106 kB
+├ ƒ /api/v1/jobs/[id]                      227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/approve              227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/dispute              227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/events               227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/fund                 227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/fund/batch           227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/fund/confirm         227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/fund/eip3009         227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/refund               227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/resolve              227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/resubmit             227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/sign                 227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/submit               227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/timeline             227 B         106 kB
+├ ƒ /api/v1/jobs/[id]/verdict              227 B         106 kB
+├ ƒ /api/v1/me                             227 B         106 kB
+├ ƒ /api/v1/stats                          227 B         106 kB
+├ ƒ /api/v1/withdraw                       227 B         106 kB
+├ ƒ /api/v1/withdraw/zone                  227 B         106 kB
+├ ƒ /api/webhooks/alchemy                  227 B         106 kB
+├ ○ /arbiter                             3.14 kB         234 kB
+├ ○ /dashboard                           4.76 kB         231 kB
+├ ○ /docs                                  180 B         218 kB
+├ ƒ /j/[id]                               9.1 kB         255 kB
+├ ƒ /llms.txt                              227 B         106 kB
+├ ○ /login                                 946 B         219 kB
+├ ○ /manifest.webmanifest                  227 B         106 kB
+├ ○ /new                                 7.72 kB         226 kB
+├ ○ /onboarding                          3.18 kB         221 kB
+├ ƒ /openapi.json                          227 B         106 kB
+├ ○ /opengraph-image                       227 B         106 kB
+├ ○ /privacy                               180 B         218 kB
+├ ○ /terms                                 180 B         218 kB
+├ ƒ /try                                   186 B         218 kB
+├ ○ /twitter-image                         227 B         106 kB
+└ ○ /withdraw                            31.9 kB         359 kB
++ First Load JS shared by all             105 kB
+  ├ chunks/07d24644-156b5d98c5d67594.js  54.2 kB
+  ├ chunks/6785-b511ff65779c558d.js      46.7 kB
+  └ other shared chunks (total)          4.54 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

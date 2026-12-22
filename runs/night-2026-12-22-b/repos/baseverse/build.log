@@ -1,0 +1,41 @@
+
+> turbo-starter@ build ~/Developer/doorknock-run/.work/baseverse
+> turbo build
+
+• Packages in scope: web-vite
+• Running build in 1 packages
+• Remote caching disabled
+web-vite:build: cache miss, executing c67d573013586ee7
+web-vite:build: 
+web-vite:build: > web-vite@0.0.0 build ~/Developer/doorknock-run/.work/baseverse/apps/web
+web-vite:build: > vite build
+web-vite:build: 
+web-vite:build: (node:87069) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+web-vite:build: (Use `node --trace-deprecation ...` to show where the warning was created)
+web-vite:build: [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+web-vite:build: transforming...
+web-vite:build: [32m✓[39m 5170 modules transformed.
+web-vite:build: [31mx[39m Build failed in 6.92s
+web-vite:build: [31merror during build:
+web-vite:build: [31m[commonjs--resolver] Missing "./experimental/erc7821" specifier in "viem" package[31m
+web-vite:build:     at e (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46042:25)
+web-vite:build:     at n (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46042:627)
+web-vite:build:     at o (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46042:1297)
+web-vite:build:     at resolveExportsOrImports (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46663:18)
+web-vite:build:     at resolveDeepImport (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46686:25)
+web-vite:build:     at tryNodeResolve (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46451:16)
+web-vite:build:     at Object.resolveId (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.1/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:46201:19)
+web-vite:build:     at file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/rollup@4.53.2/node_modules/rollup/dist/es/shared/node-entry.js:22437:40
+web-vite:build:     at async PluginDriver.hookFirstAndGetPlugin (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/rollup@4.53.2/node_modules/rollup/dist/es/shared/node-entry.js:22319:28)
+web-vite:build:     at async resolveId (file://~/Developer/doorknock-run/.work/baseverse/node_modules/.pnpm/rollup@4.53.2/node_modules/rollup/dist/es/shared/node-entry.js:20795:26)[39m
+web-vite:build:  ELIFECYCLE  Command failed with exit code 1.
+web-vite:build: ERROR: command finished with error: command (~/Developer/doorknock-run/.work/baseverse/apps/web) ~/.nvm/versions/node/v22.23.1/bin/pnpm run build exited (1)
+web-vite#build: command (~/Developer/doorknock-run/.work/baseverse/apps/web) ~/.nvm/versions/node/v22.23.1/bin/pnpm run build exited (1)
+
+ Tasks:    0 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    10.436s 
+Failed:    web-vite#build
+
+ ERROR  run failed: command  exited (1)
+ ELIFECYCLE  Command failed with exit code 1.

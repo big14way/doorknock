@@ -1,0 +1,83 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> three-things@0.1.0 build
+> vite build && node scripts/build-emulator.mjs
+
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[33mnode_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[33mnode_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[32m✓[39m 2200 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                                [39m[1m[2m    1.95 kB[22m[1m[22m[2m │ gzip:     0.95 kB[22m
+[2mdist/[22m[2massets/[22m[32mphysics-worker-C0UdwKyG.js                         [39m[1m[2m    7.15 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[32mworker-_Lh8Vt-i.js                                 [39m[1m[2m   41.91 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[36m_virtual_iwsdk-disabled-bundled-fonts-BO7XWqUe.js  [39m[1m[2m    0.77 kB[22m[1m[22m[2m │ gzip:     0.46 kB[22m
+[2mdist/[22m[2massets/[22m[36mphysics-runtime-DcXr6nyO.js                        [39m[1m[2m    6.34 kB[22m[1m[22m[2m │ gzip:     2.51 kB[22m
+[2mdist/[22m[2massets/[22m[36mdist-Brupejm_.js                                   [39m[1m[2m    6.82 kB[22m[1m[22m[2m │ gzip:     2.86 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-CS_jku66.js                                  [39m[1m[2m   21.26 kB[22m[1m[22m[2m │ gzip:     6.39 kB[22m
+[2mdist/[22m[2massets/[22m[36mworld-initializer-BMiXL0pc.js                      [39m[1m[2m   45.11 kB[22m[1m[22m[2m │ gzip:    15.22 kB[22m
+[2mdist/[22m[2massets/[22m[36mworker-BkRtSCqm.js                                 [39m[1m[2m  198.82 kB[22m[1m[22m[2m │ gzip:    64.73 kB[22m
+[2mdist/[22m[2massets/[22m[36minter-BNVRAYFH.js                                  [39m[1m[2m  423.25 kB[22m[1m[22m[2m │ gzip:   282.73 kB[22m
+[2mdist/[22m[2massets/[22m[36mmsdf-worker-BUaSHgMS.js                            [39m[1m[2m  455.99 kB[22m[1m[22m[2m │ gzip:   180.25 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-BEdd74yp.js                                  [39m[1m[33m6,625.08 kB[39m[22m[2m │ gzip: 1,698.04 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 4.70s[39m
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[33mnode_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[33mnode_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+[32m✓[39m 2201 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/emulator/[22m[32mindex.html                                                [39m[1m[2m    1.95 kB[22m[1m[22m[2m │ gzip:     0.95 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[32mphysics-worker-C0UdwKyG.js                         [39m[1m[2m    7.15 kB[22m[1m[22m
+[2mdist/emulator/[22m[2massets/[22m[32mworker-_Lh8Vt-i.js                                 [39m[1m[2m   41.91 kB[22m[1m[22m
+[2mdist/emulator/[22m[2massets/[22m[36m_virtual_iwsdk-disabled-bundled-fonts-BO7XWqUe.js  [39m[1m[2m    0.77 kB[22m[1m[22m[2m │ gzip:     0.46 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mphysics-runtime-BpJUj0Xj.js                        [39m[1m[2m    6.34 kB[22m[1m[22m[2m │ gzip:     2.51 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mdist-Brupejm_.js                                   [39m[1m[2m    6.82 kB[22m[1m[22m[2m │ gzip:     2.86 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mindex-Ba0xWys-.js                                  [39m[1m[2m   21.26 kB[22m[1m[22m[2m │ gzip:     6.39 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mworld-initializer-DGC1MsOV.js                      [39m[1m[2m   45.11 kB[22m[1m[22m[2m │ gzip:    15.22 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mworker-BkRtSCqm.js                                 [39m[1m[2m  198.82 kB[22m[1m[22m[2m │ gzip:    64.73 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36minter-BNVRAYFH.js                                  [39m[1m[2m  423.25 kB[22m[1m[22m[2m │ gzip:   282.73 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mmsdf-worker-BUaSHgMS.js                            [39m[1m[2m  455.99 kB[22m[1m[22m[2m │ gzip:   180.25 kB[22m
+[2mdist/emulator/[22m[2massets/[22m[36mindex-DQXbC5i_.js                                  [39m[1m[33m7,824.20 kB[39m[22m[2m │ gzip: 2,028.77 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 5.33s[39m
+
+🥽 IWSDK Dev Summary (Build):
+  - Device: metaQuest3
+  - Runtime injected: 1156.7KB
+  - Activation mode: always
+  - SEM environment: living_room
+

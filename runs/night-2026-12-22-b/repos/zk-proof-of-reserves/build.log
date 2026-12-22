@@ -1,0 +1,80 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> zk-por-frontend@0.1.0 build
+> next build
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+   Downloading swc package @next/swc-darwin-arm64...
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ ⚠ Compiled with warnings
+
+./node_modules/require-addon/lib/node.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+./node_modules/require-addon/lib/node.js
+./node_modules/sodium-native/index.js
+./node_modules/@stellar/stellar-base/lib/signing.js
+./node_modules/@stellar/stellar-base/lib/index.js
+./node_modules/@stellar/stellar-sdk/lib/index.js
+./lib/stellar.ts
+./app/page.tsx
+
+./node_modules/require-addon/lib/node.js
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/require-addon/lib/node.js
+./node_modules/sodium-native/index.js
+./node_modules/@stellar/stellar-base/lib/signing.js
+./node_modules/@stellar/stellar-base/lib/index.js
+./node_modules/@stellar/stellar-sdk/lib/index.js
+./lib/stellar.ts
+./app/page.tsx
+
+./node_modules/sodium-native/index.js
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+./node_modules/sodium-native/index.js
+./node_modules/@stellar/stellar-base/lib/signing.js
+./node_modules/@stellar/stellar-base/lib/index.js
+./node_modules/@stellar/stellar-sdk/lib/index.js
+./lib/stellar.ts
+./app/page.tsx
+
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+ ⨯ ESLint must be installed in order to run during builds: npm install --save-dev eslint
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    4.33 kB         336 kB
+├ ○ /_not-found                          873 B          88.2 kB
+└ ○ /verify                              3.81 kB         335 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/117-9bcfe95f89d4b2e1.js       31.7 kB
+  ├ chunks/fd9d1056-9f91b5e418130764.js  53.6 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+○  (Static)  prerendered as static content
+

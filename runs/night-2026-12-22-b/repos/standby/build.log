@@ -1,0 +1,41 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> standby-web@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[33m[plugin rolldown:vite-resolve] Module "node:worker_threads" has been externalized for browser compatibility, imported by "~/Developer/doorknock-run/.work/standby/web/node_modules/ox/_esm/tempo/internal/virtualMasterPool.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+✓ 1736 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                   1.44 kB │ gzip:   0.67 kB
+dist/assets/geist-mono-symbols2-wght-normal-CO5SzqOn.woff2        5.81 kB
+dist/assets/geist-mono-cyrillic-ext-wght-normal-X_5orZeX.woff2    6.17 kB
+dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2         7.42 kB
+dist/assets/geist-mono-vietnamese-wght-normal-DadHysG0.woff2      7.69 kB
+dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2           8.00 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2         8.52 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2              9.44 kB
+dist/assets/geist-mono-cyrillic-wght-normal-DiZS0aHC.woff2       12.94 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2          14.50 kB
+dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2      14.69 kB
+dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2            15.08 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2         15.12 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2           16.51 kB
+dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2          23.12 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2             24.83 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2               29.40 kB
+dist/assets/index-BiEzFrhR.css                                   43.05 kB │ gzip:  11.62 kB
+dist/assets/secp256k1-D5oJ0ZkA.js                                 0.04 kB │ gzip:   0.06 kB
+dist/assets/utils-Bpv4vmSW.js                                     2.19 kB │ gzip:   0.97 kB
+dist/assets/ccip-B_GzAETG.js                                      4.39 kB │ gzip:   1.94 kB
+dist/assets/chain-jJsuB-AQ.js                                   314.83 kB │ gzip:  93.95 kB
+dist/assets/index-BcenkXfS.js                                   514.33 kB │ gzip: 171.90 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 944ms[39m

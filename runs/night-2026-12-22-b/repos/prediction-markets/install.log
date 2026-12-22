@@ -1,0 +1,4 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated @hirosystems/chainhook-client@1.12.0: Deprecated by @hirosystems/chainhooks-client
+
+added 98 packages in 2s

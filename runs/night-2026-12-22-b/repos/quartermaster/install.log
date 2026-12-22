@@ -1,0 +1,32 @@
+Scope: all 17 workspace projects
+ WARN  There are cyclic workspace dependencies: ~/Developer/doorknock-run/.work/quartermaster/apps/sim, ~/Developer/doorknock-run/.work/quartermaster/packages/runtime
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +214
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 214, reused 44, downloaded 74, added 118
+Progress: resolved 214, reused 44, downloaded 107, added 151
+ WARN  Tarball download average speed 23 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz (GET)
+ WARN  Tarball download average speed 6 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/send/-/send-1.2.1.tgz (GET)
+ WARN  Tarball download average speed 15 KiB/s (size 26 KiB) is below 50 KiB/s: https://registry.npmjs.org/@scure/base/-/base-1.2.6.tgz (GET)
+Progress: resolved 214, reused 44, downloaded 131, added 174
+ WARN  Tarball download average speed 13 KiB/s (size 15 KiB) is below 50 KiB/s: https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz (GET)
+ WARN  Tarball download average speed 4 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz (GET)
+Progress: resolved 214, reused 44, downloaded 161, added 206
+Progress: resolved 214, reused 44, downloaded 163, added 208
+Progress: resolved 214, reused 44, downloaded 167, added 212
+Progress: resolved 214, reused 44, downloaded 167, added 213
+Progress: resolved 214, reused 44, downloaded 167, added 214, done
+
+dependencies:
++ @qm/core 0.1.0 <- packages/core
++ @qm/metal 0.1.0 <- packages/metal
+
+devDependencies:
++ @types/express 5.0.6
++ @types/node 24.10.1
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 3.2.4
+
+Done in 8.1s using pnpm v10.33.0

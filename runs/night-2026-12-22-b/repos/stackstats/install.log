@@ -1,0 +1,32 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @cartridge/controller@0.7.13
+npm error Found: @metamask/sdk@0.33.0
+npm error node_modules/@metamask/sdk
+npm error   @metamask/sdk@"^0.33.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @metamask/sdk@"^0.32.1" from @cartridge/controller@0.7.13
+npm error node_modules/@cartridge/controller
+npm error   @cartridge/controller@"^0.7.13" from the root project
+npm error   @cartridge/controller@"0.7.13" from @cartridge/connector@0.7.13
+npm error   node_modules/@cartridge/connector
+npm error     @cartridge/connector@"^0.7.13" from the root project
+npm error
+npm error Conflicting peer dependency: @metamask/sdk@0.32.1
+npm error node_modules/@metamask/sdk
+npm error   peer @metamask/sdk@"^0.32.1" from @cartridge/controller@0.7.13
+npm error   node_modules/@cartridge/controller
+npm error     @cartridge/controller@"^0.7.13" from the root project
+npm error     @cartridge/controller@"0.7.13" from @cartridge/connector@0.7.13
+npm error     node_modules/@cartridge/connector
+npm error       @cartridge/connector@"^0.7.13" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T13_53_58_211Z-eresolve-report.txt
+npm error A complete log of this run can be found in: ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T13_53_58_211Z-debug-0.log

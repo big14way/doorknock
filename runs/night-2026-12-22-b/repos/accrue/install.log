@@ -1,0 +1,85 @@
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +821
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 821, reused 0, downloaded 7, added 9
+Progress: resolved 821, reused 0, downloaded 20, added 20
+ WARN  Tarball download average speed 48 KiB/s (size 54 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.7.tgz (GET)
+ WARN  Tarball download average speed 5 KiB/s (size 5 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz (GET)
+ WARN  Tarball download average speed 11 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-19.2.5.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 42, added 46
+ WARN  Tarball download average speed 36 KiB/s (size 92 KiB) is below 50 KiB/s: https://registry.npmjs.org/@scure/bip39/-/bip39-1.6.0.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 57, added 61
+ WARN  Tarball download average speed 10 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/@privy-io/api-base/-/api-base-1.10.0.tgz (GET)
+ WARN  Tarball download average speed 4 KiB/s (size 5 KiB) is below 50 KiB/s: https://registry.npmjs.org/@privy-io/are-addresses-equal/-/are-addresses-equal-0.0.12.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 109, added 113
+ WARN  Tarball download average speed 29 KiB/s (size 115 KiB) is below 50 KiB/s: https://registry.npmjs.org/@noble/hashes/-/hashes-1.4.0.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 147, added 154
+Progress: resolved 821, reused 0, downloaded 171, added 179
+ WARN  Tarball download average speed 14 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/@walletconnect/window-metadata/-/window-metadata-1.0.1.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 216, added 213
+Progress: resolved 821, reused 0, downloaded 239, added 231
+Progress: resolved 821, reused 0, downloaded 259, added 233
+Progress: resolved 821, reused 0, downloaded 295, added 305
+Progress: resolved 821, reused 0, downloaded 327, added 335
+Progress: resolved 821, reused 0, downloaded 360, added 364
+Progress: resolved 821, reused 0, downloaded 391, added 390
+Progress: resolved 821, reused 0, downloaded 438, added 448
+Progress: resolved 821, reused 0, downloaded 455, added 468
+Progress: resolved 821, reused 0, downloaded 487, added 502
+Progress: resolved 821, reused 0, downloaded 505, added 520
+Progress: resolved 821, reused 0, downloaded 533, added 548
+Progress: resolved 821, reused 0, downloaded 553, added 567
+Progress: resolved 821, reused 0, downloaded 571, added 585
+Progress: resolved 821, reused 0, downloaded 623, added 638
+ WARN  GET https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz error (ETIMEDOUT). Will retry in 10 seconds. 2 retries left.
+Progress: resolved 821, reused 0, downloaded 678, added 693
+Progress: resolved 821, reused 0, downloaded 708, added 722
+Progress: resolved 821, reused 0, downloaded 732, added 746
+ WARN  Tarball download average speed 14 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/esbuild/-/esbuild-0.27.7.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 758, added 774
+ WARN  Tarball download average speed 31 KiB/s (size 100 KiB) is below 50 KiB/s: https://registry.npmjs.org/rescript-schema/-/rescript-schema-9.5.1.tgz (GET)
+Progress: resolved 821, reused 0, downloaded 778, added 795
+Progress: resolved 821, reused 0, downloaded 787, added 804
+Progress: resolved 821, reused 0, downloaded 791, added 807
+Progress: resolved 821, reused 0, downloaded 792, added 809
+Progress: resolved 821, reused 0, downloaded 795, added 812
+Progress: resolved 821, reused 0, downloaded 796, added 812
+Progress: resolved 821, reused 0, downloaded 797, added 814
+Progress: resolved 821, reused 0, downloaded 798, added 815
+Progress: resolved 821, reused 0, downloaded 799, added 816
+Progress: resolved 821, reused 0, downloaded 800, added 816
+Progress: resolved 821, reused 0, downloaded 801, added 818
+Progress: resolved 821, reused 0, downloaded 802, added 818
+Progress: resolved 821, reused 0, downloaded 802, added 819
+Progress: resolved 821, reused 0, downloaded 803, added 819
+Progress: resolved 821, reused 0, downloaded 803, added 820
+Progress: resolved 821, reused 0, downloaded 804, added 820
+Progress: resolved 821, reused 0, downloaded 804, added 821, done
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/sdk/dist/mcp.js'
+
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/apps/console/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/drill/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/evaluator/node_modules/@accrue/sdk/dist/mcp.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/cli.js'
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/.bin/accrue-mcp. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/accrue/packages/providers/node_modules/@accrue/sdk/dist/mcp.js'
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.9, bufferutil@4.1.0,              │
+│   esbuild@0.27.7, esbuild@0.28.2, keccak@3.0.4, utf-8-validate@5.0.10.       │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 49.7s using pnpm v10.33.0

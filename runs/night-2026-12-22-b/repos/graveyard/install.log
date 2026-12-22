@@ -1,0 +1,50 @@
+Scope: all 5 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +228
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 228, reused 0, downloaded 75, added 75
+Progress: resolved 228, reused 0, downloaded 99, added 99
+ WARN  Tarball download average speed 48 KiB/s (size 49 KiB) is below 50 KiB/s: https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.5.0.tgz (GET)
+ WARN  Tarball download average speed 36 KiB/s (size 42 KiB) is below 50 KiB/s: https://registry.npmjs.org/ignore/-/ignore-7.0.16.tgz (GET)
+ WARN  Tarball download average speed 9 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/spy/-/spy-5.1.1.tgz (GET)
+ WARN  Tarball download average speed 14 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/magic-string/-/magic-string-1.4.5.tgz (GET)
+Progress: resolved 228, reused 0, downloaded 144, added 144
+ WARN  Tarball download average speed 9 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.73.0.tgz (GET)
+Progress: resolved 228, reused 0, downloaded 174, added 174
+ WARN  Tarball download average speed 7 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/signal-exit/-/signal-exit-4.1.0.tgz (GET)
+Progress: resolved 228, reused 0, downloaded 196, added 196
+ WARN  Tarball download average speed 13 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.5.33.tgz (GET)
+ WARN  Tarball download average speed 8 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz (GET)
+Progress: resolved 228, reused 0, downloaded 211, added 211
+Progress: resolved 228, reused 0, downloaded 215, added 215
+Progress: resolved 228, reused 0, downloaded 218, added 218
+Progress: resolved 228, reused 0, downloaded 219, added 219
+Progress: resolved 228, reused 0, downloaded 220, added 220
+Progress: resolved 228, reused 0, downloaded 222, added 222
+Progress: resolved 228, reused 0, downloaded 223, added 222
+Progress: resolved 228, reused 0, downloaded 224, added 224
+Progress: resolved 228, reused 0, downloaded 225, added 224
+Progress: resolved 228, reused 0, downloaded 225, added 225
+Progress: resolved 228, reused 0, downloaded 226, added 226
+Progress: resolved 228, reused 0, downloaded 227, added 226
+Progress: resolved 228, reused 0, downloaded 228, added 227
+Progress: resolved 228, reused 0, downloaded 228, added 228, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ @typescript-eslint/eslint-plugin 8.73.0
++ @typescript-eslint/parser 8.73.0
++ eslint 10.15.0
++ prettier 3.10.1
++ typescript 5.9.3
++ vitest 5.1.1
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.25.12.                                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 29.5s using pnpm v10.33.0

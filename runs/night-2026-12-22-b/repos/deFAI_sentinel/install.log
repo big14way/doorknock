@@ -1,0 +1,30 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @rainbow-me/rainbowkit@1.3.7
+npm error Found: viem@2.23.11
+npm error node_modules/viem
+npm error   viem@"^2.23.11" from the root project
+npm error   peer viem@">=2.23.11" from @reown/appkit-adapter-wagmi@1.7.3
+npm error   node_modules/@reown/appkit-adapter-wagmi
+npm error     @reown/appkit-adapter-wagmi@"^1.7.3" from the root project
+npm error   4 more (@wagmi/connectors, @safe-global/safe-apps-sdk, ...)
+npm error
+npm error Could not resolve dependency:
+npm error peer viem@"~0.3.19 || ^1.0.0" from @rainbow-me/rainbowkit@1.3.7
+npm error node_modules/@rainbow-me/rainbowkit
+npm error   dev @rainbow-me/rainbowkit@"^1.3.4" from the root project
+npm error
+npm error Conflicting peer dependency: viem@1.21.4
+npm error node_modules/viem
+npm error   peer viem@"~0.3.19 || ^1.0.0" from @rainbow-me/rainbowkit@1.3.7
+npm error   node_modules/@rainbow-me/rainbowkit
+npm error     dev @rainbow-me/rainbowkit@"^1.3.4" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T13_21_36_000Z-eresolve-report.txt
+npm error A complete log of this run can be found in: ~/Developer/doorknock-run/.work/.cache/npm/_logs/2026-12-22T13_21_36_000Z-debug-0.log

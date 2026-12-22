@@ -1,0 +1,42 @@
+Scope: all 3 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +506
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 506, reused 45, downloaded 50, added 94
+Progress: resolved 506, reused 45, downloaded 112, added 157
+Progress: resolved 506, reused 45, downloaded 167, added 214
+Progress: resolved 506, reused 45, downloaded 199, added 245
+Progress: resolved 506, reused 45, downloaded 246, added 292
+ WARN  Tarball download average speed 18 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/lit-element/-/lit-element-4.2.2.tgz (GET)
+Progress: resolved 506, reused 45, downloaded 279, added 327
+ WARN  Tarball download average speed 39 KiB/s (size 65 KiB) is below 50 KiB/s: https://registry.npmjs.org/@solana/addresses/-/addresses-8.6.0.tgz (GET)
+Progress: resolved 506, reused 45, downloaded 352, added 398
+ WARN  Tarball download average speed 44 KiB/s (size 69 KiB) is below 50 KiB/s: https://registry.npmjs.org/@solana-program/system/-/system-0.14.1.tgz (GET)
+Progress: resolved 506, reused 45, downloaded 377, added 424
+Progress: resolved 506, reused 45, downloaded 403, added 451
+Progress: resolved 506, reused 45, downloaded 433, added 481
+Progress: resolved 506, reused 45, downloaded 443, added 490
+Progress: resolved 506, reused 45, downloaded 448, added 495
+Progress: resolved 506, reused 45, downloaded 450, added 498
+Progress: resolved 506, reused 45, downloaded 452, added 500
+Progress: resolved 506, reused 45, downloaded 454, added 502
+Progress: resolved 506, reused 45, downloaded 455, added 502
+Progress: resolved 506, reused 45, downloaded 455, added 503
+Progress: resolved 506, reused 45, downloaded 456, added 505
+Progress: resolved 506, reused 45, downloaded 457, added 505
+Progress: resolved 506, reused 45, downloaded 457, added 506, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/.bin/lapse. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/lapse/packages/core/dist/cli.js'
+
+ WARN  Failed to create bin at ~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/.bin/lapse. ENOENT: no such file or directory, open '~/Developer/doorknock-run/.work/lapse/apps/web/node_modules/@lapse/core/dist/cli.js'
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @reown/appkit@1.8.21, bufferutil@4.2.0,             │
+│   secp256k1@5.0.1, utf-8-validate@6.1.0.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 22.6s using pnpm v10.33.0

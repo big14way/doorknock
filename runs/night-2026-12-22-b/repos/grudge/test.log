@@ -1,0 +1,15 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> grudge-broker@0.1.0 test
+> node --test test/
+
+✔ requireMemory exits when the service is unreachable (15.299084ms)
+✔ Memory has no local ranking method (0.186625ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.224416

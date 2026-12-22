@@ -1,0 +1,16 @@
+
+> shadow-desk@0.1.0 build ~/Developer/doorknock-run/.work/shadow-desk
+> vite build
+
+[36mvite v8.3.3 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 152 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                               0.63 kB │ gzip:   0.36 kB
+dist/web/assets/index-EnvbkuZp.css                7.07 kB │ gzip:   2.31 kB
+dist/web/assets/browser-CGLCKmMi.js              23.46 kB │ gzip:   8.85 kB
+dist/web/assets/index-B30c45f8.js               335.62 kB │ gzip: 105.84 kB
+dist/web/assets/libsodium-wrappers-CsAS_2cX.js  432.60 kB │ gzip: 152.83 kB
+
+[32m✓ built in 463ms[39m

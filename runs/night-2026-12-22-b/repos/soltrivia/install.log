@@ -1,0 +1,98 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: qrcode.react@1.0.1
+npm warn Found: react@19.1.0
+npm warn node_modules/react
+npm warn   react@"19.1.0" from the root project
+npm warn   15 more (@keystonehq/sdk, @react-native/virtualized-lists, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^15.5.3 || ^16.0.0 || ^17.0.0" from qrcode.react@1.0.1
+npm warn node_modules/@keystonehq/sdk/node_modules/qrcode.react
+npm warn   qrcode.react@"^1.0.1" from @keystonehq/sdk@0.19.2
+npm warn   node_modules/@keystonehq/sdk
+npm warn
+npm warn Conflicting peer dependency: react@17.0.2
+npm warn node_modules/react
+npm warn   peer react@"^15.5.3 || ^16.0.0 || ^17.0.0" from qrcode.react@1.0.1
+npm warn   node_modules/@keystonehq/sdk/node_modules/qrcode.react
+npm warn     qrcode.react@"^1.0.1" from @keystonehq/sdk@0.19.2
+npm warn     node_modules/@keystonehq/sdk
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-qr-reader@2.2.1
+npm warn Found: react@19.1.0
+npm warn node_modules/react
+npm warn   react@"19.1.0" from the root project
+npm warn   15 more (@keystonehq/sdk, @react-native/virtualized-lists, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"~16" from react-qr-reader@2.2.1
+npm warn node_modules/@keystonehq/sdk/node_modules/react-qr-reader
+npm warn   react-qr-reader@"^2.2.1" from @keystonehq/sdk@0.19.2
+npm warn   node_modules/@keystonehq/sdk
+npm warn
+npm warn Conflicting peer dependency: react@16.14.0
+npm warn node_modules/react
+npm warn   peer react@"~16" from react-qr-reader@2.2.1
+npm warn   node_modules/@keystonehq/sdk/node_modules/react-qr-reader
+npm warn     react-qr-reader@"^2.2.1" from @keystonehq/sdk@0.19.2
+npm warn     node_modules/@keystonehq/sdk
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-qr-reader@2.2.1
+npm warn Found: react-dom@19.1.0
+npm warn node_modules/react-dom
+npm warn   react-dom@"19.1.0" from the root project
+npm warn   5 more (@keystonehq/sdk, @solana/wallet-adapter-react-ui, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react-dom@"~16" from react-qr-reader@2.2.1
+npm warn node_modules/@keystonehq/sdk/node_modules/react-qr-reader
+npm warn   react-qr-reader@"^2.2.1" from @keystonehq/sdk@0.19.2
+npm warn   node_modules/@keystonehq/sdk
+npm warn
+npm warn Conflicting peer dependency: react-dom@16.14.0
+npm warn node_modules/react-dom
+npm warn   peer react-dom@"~16" from react-qr-reader@2.2.1
+npm warn   node_modules/@keystonehq/sdk/node_modules/react-qr-reader
+npm warn     react-qr-reader@"^2.2.1" from @keystonehq/sdk@0.19.2
+npm warn     node_modules/@keystonehq/sdk
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: use-sync-external-store@1.2.0
+npm warn Found: react@19.1.0
+npm warn node_modules/react
+npm warn   react@"19.1.0" from the root project
+npm warn   15 more (@keystonehq/sdk, @react-native/virtualized-lists, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from use-sync-external-store@1.2.0
+npm warn node_modules/valtio/node_modules/use-sync-external-store
+npm warn   use-sync-external-store@"1.2.0" from valtio@1.13.2
+npm warn   node_modules/valtio
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^16.8.0 || ^17.0.0 || ^18.0.0" from use-sync-external-store@1.2.0
+npm warn   node_modules/valtio/node_modules/use-sync-external-store
+npm warn     use-sync-external-store@"1.2.0" from valtio@1.13.2
+npm warn     node_modules/valtio
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated uuidv4@6.2.13: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+npm warn deprecated @toruslabs/solana-embed@2.1.0: This sdk is now deprecated. Please use @web3auth/ws-embed instead
+
+added 1276 packages in 46s
+npm warn install-scripts 10 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @tailwindcss/oxide@4.1.11 (postinstall: node ./scripts/install.js)
+npm warn install-scripts   blake-hash@2.0.0 (install: node-gyp-build || exit 0)
+npm warn install-scripts   bufferutil@4.0.9 (install: node-gyp-build)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   protobufjs@7.4.0 (postinstall: node scripts/postinstall)
+npm warn install-scripts   sharp@0.34.3 (install: node install/check.js)
+npm warn install-scripts   tiny-secp256k1@1.1.7 (install: npm run build || echo "secp256k1 bindings compilation fail. Pure JS implementation will be used.")
+npm warn install-scripts   unrs-resolver@1.11.1 (postinstall: napi-postinstall unrs-resolver 1.11.1 check)
+npm warn install-scripts   usb@2.16.0 (install: node-gyp-build)
+npm warn install-scripts   utf-8-validate@5.0.10 (install: node-gyp-build)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

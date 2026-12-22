@@ -1,0 +1,35 @@
+$ hardhat test
+[31m[1mError[22m[39m [31m[1mHH19:[22m[39m Your project is an ESM project (you have "type": "module" set in your package.json) but your Hardhat config file uses the .js extension.
+
+Rename the file to use the .cjs to fix this problem.
+
+HardhatError: HH19: Your project is an ESM project (you have "type": "module" set in your package.json) but your Hardhat config file uses the .js extension.
+
+Rename the file to use the .cjs to fix this problem.
+    at importCsjOrEsModule (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/core/config/config-loading.ts:45:13)
+    at loadConfigAndTasks (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/core/config/config-loading.ts:107:18)
+    at main (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/cli/cli.ts:221:62)
+    at Object.<anonymous> (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/cli/cli.ts:482:1)
+    at Module._compile (node:internal/modules/cjs/loader:1934:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:2074:10)
+    at Module.load (node:internal/modules/cjs/loader:1656:32)
+    at Module._load (node:internal/modules/cjs/loader:1448:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1679:12)
+
+    Caused by: Error [ERR_REQUIRE_ESM]: Must use import to load ES Module: ~/Developer/doorknock-run/.work/orbitlaunch-forge/hardhat.config.ts
+    require() of ES modules is not supported.
+    require() of ~/Developer/doorknock-run/.work/orbitlaunch-forge/hardhat.config.ts from ~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/internal/core/config/config-loading.js is an ES module file as it is a .ts file whose nearest parent package.json contains "type": "module" which defines all .ts files in that package scope as ES modules.
+    Instead change the requiring code to use import(), or remove "type": "module" from ~/Developer/doorknock-run/.work/orbitlaunch-forge/package.json.
+    
+        at createErrRequireEsm (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/ts-node/dist-raw/node-internal-errors.js:46:15)
+        at assertScriptCanLoadAsCJSImpl (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/ts-node/dist-raw/node-internal-modules-cjs-loader.js:584:11)
+        at Object.require.extensions.<computed> [as .ts] (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/ts-node/src/index.ts:1610:5)
+        at Module.load (node:internal/modules/cjs/loader:1656:32)
+        at Module._load (node:internal/modules/cjs/loader:1448:12)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+        at Module.require (node:internal/modules/cjs/loader:1679:12)
+        at require (node:internal/modules/helpers:196:16)
+        at importCsjOrEsModule (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/core/config/config-loading.ts:29:22)
+        at loadConfigAndTasks (~/Developer/doorknock-run/.work/orbitlaunch-forge/node_modules/hardhat/src/internal/core/config/config-loading.ts:107:18)
+error: script "test" exited with code 1

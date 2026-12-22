@@ -1,0 +1,43 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> streetrate@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in ~/Developer/doorknock-run because it is outside the current Git repository (~/Developer/doorknock-run/.work/streetrate).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 816ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 1427ms ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/4) ...
+  Generating static pages using 10 workers (1/4) 
+  Generating static pages using 10 workers (2/4) 
+  Generating static pages using 10 workers (3/4) 
+✓ Generating static pages using 10 workers (4/4) in 123ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/history
+├ ƒ /api/payment
+├ ƒ /api/rates
+├ ƒ /api/wallet
+├ ƒ /api/world
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

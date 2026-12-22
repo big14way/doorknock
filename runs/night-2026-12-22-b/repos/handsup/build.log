@@ -1,0 +1,23 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> handsup@0.1.0 build
+> npm run build -w glasses && npm run typecheck -w server
+
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> handsup-glasses@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 7 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                [39m[1m[2m 2.68 kB[22m[1m[22m[2m │ gzip:  1.09 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-BWm7oEmw.js  [39m[1m[2m89.22 kB[22m[1m[22m[2m │ gzip: 35.31 kB[22m
+[32m✓ built in 153ms[39m
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> handsup-server@0.1.0 typecheck
+> tsc --noEmit
+

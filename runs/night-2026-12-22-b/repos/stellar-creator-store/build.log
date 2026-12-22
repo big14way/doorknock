@@ -1,0 +1,24 @@
+
+> paperstall-app@ build ~/Developer/doorknock-run/.work/stellar-creator-store/app
+> tsc -p . && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 3097 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.15 kB │ gzip:   0.56 kB
+dist/assets/index-DotUJnuW.css             64.16 kB │ gzip:  14.39 kB
+dist/assets/rolldown-runtime-BCiCTKAo.js    1.30 kB │ gzip:   0.71 kB
+dist/assets/sac-spec-B3J1ifeu.js            9.79 kB │ gzip:   3.02 kB
+dist/assets/sdk-DYtaRR07.js                96.98 kB │ gzip:  34.31 kB
+dist/assets/utils-kOydSweC.js             152.42 kB │ gzip:  41.91 kB
+dist/assets/utils-DzrqEh-a.js             249.75 kB │ gzip:  64.02 kB
+dist/assets/index-BdGhd_NE.js             792.76 kB │ gzip: 236.85 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 628ms[39m

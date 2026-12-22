@@ -1,0 +1,3 @@
+Internal Error: The "yarn-path" option has been set (in ~/Developer/doorknock-run/.work/cairo-counter/.yarnrc.yml), but the specified location doesn't exist (~/Developer/doorknock-run/.work/cairo-counter/.yarn/releases/yarn-3.2.3.cjs).
+    at i (~/.cache/node/corepack/v1/yarn/3.2.3/yarn.js:446:11811)
+    at async t (~/.cache/node/corepack/v1/yarn/3.2.3/yarn.js:446:10914)

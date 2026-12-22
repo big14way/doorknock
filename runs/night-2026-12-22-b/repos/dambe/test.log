@@ -1,0 +1,41 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dambe@0.1.0 test
+> node --test test/
+
+✔ every charm is won from a man on the ladder, gives something and takes something (0.393ms)
+✔ no charm is the plain fight (0.6995ms)
+✔ the iron charm takes less footing and breath from a body blow (0.391042ms)
+✔ the shield charm turns a punch aside from further off (0.108292ms)
+✔ the hawk's charm leaves him open longer after a parry (0.085042ms)
+✔ every feat the game can mark is declared for the game page, with the same words (0.733625ms)
+✔ a clean two-round win over Sani earns the bout feats (0.46475ms)
+✔ losing a round on the way rules out two straight (0.124792ms)
+✔ the open hand points the fist: high is the head, low the body, far right round the side (0.52025ms)
+✔ a punch to an uncovered head lands (0.77575ms)
+✔ the open hand in the line of the punch turns it aside, and a counter then lands harder (1.193292ms)
+✔ a punch thrown at a part the other fighter guards is blocked and leaves the thrower open (0.353ms)
+✔ out of reach, a punch misses (0.211667ms)
+✔ a held button throws a heavy punch that hurts more and costs more breath (0.300833ms)
+✔ out of breath, the fist will not go, and the swing leaves you open (0.113542ms)
+✔ a punch thrown short of breath lands softer (0.335625ms)
+✔ covering up, he turns aside punches to the head but not to the body (0.4185ms)
+✔ punch after punch makes a guarding man cover up (2.759167ms)
+✔ a light punch late in his draw does not stop his punch; a heavy one does (0.257792ms)
+✔ a fighter who loses all footing goes down and loses the round; two rounds win the bout (0.172583ms)
+✔ when the clock runs out the round goes to the one with more footing (0.083292ms)
+✔ the steady opponent throws, guards and wins rounds against a player who does nothing (2.241875ms)
+✔ every man on the ladder fights, and the champion beats a player who stands still faster than the first man does (1.556708ms)
+✔ a fresh lean lets a head punch go past and leaves him open (1.846917ms)
+✔ a hook goes past only if you lean away from it, and leaning into it hurts more (1.00625ms)
+✔ leaning does nothing against a body punch (0.35775ms)
+✔ a lean held too long is stale, so leaning at a feint gets you caught (0.239833ms)
+✔ each new lean costs a little breath (0.2ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.100125

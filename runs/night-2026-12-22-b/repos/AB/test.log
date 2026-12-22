@@ -1,0 +1,42 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> afribridge@1.0.0 test
+> jest --config jest.config.js
+
+FAIL tests/bot.test.js
+  ● Test suite failed to run
+
+    ReferenceError: before is not defined
+
+    [0m [90m  6 |[39m   [36mlet[39m sentMessages [33m=[39m [][33m;[39m
+     [90m  7 |[39m
+    [31m[1m>[22m[39m[90m  8 |[39m   before(() [33m=>[39m {
+     [90m    |[39m   [31m[1m^[22m[39m
+     [90m  9 |[39m     [90m// Mock sendMessage function[39m
+     [90m 10 |[39m     [36mconst[39m mockSendMessage [33m=[39m [36masync[39m (to[33m,[39m message) [33m=>[39m {
+     [90m 11 |[39m       sentMessages[33m.[39mpush({ to[33m,[39m message })[33m;[39m[0m
+
+      at before (tests/bot.test.js:8:3)
+      at Object.describe (tests/bot.test.js:3:1)
+
+FAIL tests/integration.test.js
+  ● Test suite failed to run
+
+    ReferenceError: before is not defined
+
+    [0m [90m 18 |[39m   [36mlet[39m server[33m;[39m
+     [90m 19 |[39m
+    [31m[1m>[22m[39m[90m 20 |[39m   before(() [33m=>[39m {
+     [90m    |[39m   [31m[1m^[22m[39m
+     [90m 21 |[39m     [90m// Import app after env vars are set[39m
+     [90m 22 |[39m     app [33m=[39m require([32m'../backend/server'[39m)[33m;[39m
+     [90m 23 |[39m   })[33m;[39m[0m
+
+      at before (tests/integration.test.js:20:3)
+      at Object.describe (tests/integration.test.js:16:1)
+
+Test Suites: 2 failed, 2 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.297 s
+Ran all test suites.

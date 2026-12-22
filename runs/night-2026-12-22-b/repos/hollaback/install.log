@@ -1,0 +1,47 @@
+Scope: all 5 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +504
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 504, reused 164, downloaded 73, added 237
+Progress: resolved 504, reused 164, downloaded 126, added 290
+Progress: resolved 504, reused 164, downloaded 176, added 340
+ WARN  Tarball download average speed 13 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fastify/cors/-/cors-11.4.0.tgz (GET)
+ WARN  Tarball download average speed 34 KiB/s (size 44 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.4.31.tgz (GET)
+ WARN  Tarball download average speed 11 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz (GET)
+ WARN  Tarball download average speed 35 KiB/s (size 44 KiB) is below 50 KiB/s: https://registry.npmjs.org/commander/-/commander-11.1.0.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 213, added 377
+ WARN  Tarball download average speed 5 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/isexe/-/isexe-3.1.5.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 251, added 413
+ WARN  Tarball download average speed 48 KiB/s (size 88 KiB) is below 50 KiB/s: https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-4.0.0-beta.3.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 269, added 433
+ WARN  Tarball download average speed 23 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 306, added 470
+ WARN  Tarball download average speed 35 KiB/s (size 91 KiB) is below 50 KiB/s: https://registry.npmjs.org/typed-function/-/typed-function-4.2.2.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 330, added 494
+Progress: resolved 504, reused 164, downloaded 333, added 497
+ WARN  Tarball download average speed 30 KiB/s (size 122 KiB) is below 50 KiB/s: https://registry.npmjs.org/@supabase/realtime-js/-/realtime-js-2.109.0.tgz (GET)
+Progress: resolved 504, reused 164, downloaded 337, added 500
+Progress: resolved 504, reused 164, downloaded 337, added 501
+Progress: resolved 504, reused 164, downloaded 338, added 501
+Progress: resolved 504, reused 164, downloaded 338, added 502
+Progress: resolved 504, reused 164, downloaded 339, added 502
+Progress: resolved 504, reused 164, downloaded 339, added 503
+Progress: resolved 504, reused 164, downloaded 340, added 503
+Progress: resolved 504, reused 164, downloaded 340, added 504, done
+.../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+
+devDependencies:
++ @eslint/js 9.39.5
++ @types/node 20.19.43
++ concurrently 9.2.5
++ dotenv 17.4.2
++ eslint 9.39.5
++ globals 16.5.0
++ tsx 4.23.15
++ typescript 5.9.3
++ typescript-eslint 8.72.1
++ vitest 3.2.7
+
+Done in 27s using pnpm v10.33.0

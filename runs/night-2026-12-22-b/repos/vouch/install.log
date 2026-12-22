@@ -1,0 +1,97 @@
+Scope: all 7 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1142
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1142, reused 0, downloaded 21, added 20
+ WARN  Tarball download average speed 35 KiB/s (size 39 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-sdk/middleware-sdk-s3/-/middleware-sdk-s3-3.972.76.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 122, added 120
+ WARN  Tarball download average speed 33 KiB/s (size 62 KiB) is below 50 KiB/s: https://registry.npmjs.org/bowser/-/bowser-2.14.1.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 151, added 151
+ WARN  Tarball download average speed 16 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/pure-rand/-/pure-rand-6.1.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 174, added 177
+ WARN  Tarball download average speed 6 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/@scure/bip32/-/bip32-1.7.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 193, added 196
+ WARN  Tarball download average speed 33 KiB/s (size 115 KiB) is below 50 KiB/s: https://registry.npmjs.org/@noble/hashes/-/hashes-1.4.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 209, added 211
+Progress: resolved 1142, reused 0, downloaded 223, added 224
+ WARN  Tarball download average speed 1 KiB/s (size 6 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-sdk/credential-provider-env/-/credential-provider-env-3.972.71.tgz (GET)
+ WARN  Tarball download average speed 31 KiB/s (size 88 KiB) is below 50 KiB/s: https://registry.npmjs.org/@base-ui/utils/-/utils-0.4.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 243, added 246
+Progress: resolved 1142, reused 0, downloaded 277, added 283
+Progress: resolved 1142, reused 0, downloaded 301, added 308
+Progress: resolved 1142, reused 0, downloaded 314, added 321
+Progress: resolved 1142, reused 0, downloaded 341, added 346
+Progress: resolved 1142, reused 0, downloaded 367, added 360
+Progress: resolved 1142, reused 0, downloaded 381, added 388
+Progress: resolved 1142, reused 0, downloaded 403, added 413
+Progress: resolved 1142, reused 0, downloaded 419, added 428
+ WARN  Tarball download average speed 37 KiB/s (size 233 KiB) is below 50 KiB/s: https://registry.npmjs.org/@walletconnect/relay-auth/-/relay-auth-1.1.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 449, added 459
+Progress: resolved 1142, reused 0, downloaded 470, added 479
+ WARN  Tarball download average speed 36 KiB/s (size 66 KiB) is below 50 KiB/s: https://registry.npmjs.org/@solana/transactions/-/transactions-5.5.1.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 489, added 497
+Progress: resolved 1142, reused 0, downloaded 537, added 544
+Progress: resolved 1142, reused 0, downloaded 564, added 575
+Progress: resolved 1142, reused 0, downloaded 589, added 601
+Progress: resolved 1142, reused 0, downloaded 617, added 627
+ WARN  Tarball download average speed 48 KiB/s (size 126 KiB) is below 50 KiB/s: https://registry.npmjs.org/@reown/appkit-common/-/appkit-common-1.7.8.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 661, added 673
+Progress: resolved 1142, reused 0, downloaded 683, added 696
+Progress: resolved 1142, reused 0, downloaded 732, added 746
+Progress: resolved 1142, reused 0, downloaded 752, added 765
+Progress: resolved 1142, reused 0, downloaded 777, added 790
+Progress: resolved 1142, reused 0, downloaded 797, added 811
+ WARN  Tarball download average speed 18 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/@webassemblyjs/wasm-parser/-/wasm-parser-1.14.1.tgz (GET)
+ WARN  Tarball download average speed 47 KiB/s (size 85 KiB) is below 50 KiB/s: https://registry.npmjs.org/minimizer-webpack-plugin/-/minimizer-webpack-plugin-5.10.1.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 812, added 826
+Progress: resolved 1142, reused 0, downloaded 822, added 836
+ WARN  Tarball download average speed 15 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/structured-headers/-/structured-headers-2.0.3.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 831, added 845
+Progress: resolved 1142, reused 0, downloaded 858, added 870
+Progress: resolved 1142, reused 0, downloaded 891, added 905
+Progress: resolved 1142, reused 0, downloaded 917, added 931
+ WARN  Tarball download average speed 29 KiB/s (size 386 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.33.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 935, added 949
+Progress: resolved 1142, reused 0, downloaded 965, added 979
+ WARN  Tarball download average speed 26 KiB/s (size 128 KiB) is below 50 KiB/s: https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1003, added 1017
+Progress: resolved 1142, reused 0, downloaded 1024, added 1038
+Progress: resolved 1142, reused 0, downloaded 1045, added 1059
+ WARN  Tarball download average speed 31 KiB/s (size 43 KiB) is below 50 KiB/s: https://registry.npmjs.org/tsconfig-paths/-/tsconfig-paths-3.15.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1067, added 1081
+ WARN  Tarball download average speed 30 KiB/s (size 58 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-iterator-helpers/-/es-iterator-helpers-1.4.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1094, added 1107
+ WARN  Tarball download average speed 34 KiB/s (size 44 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/utils/-/utils-4.1.11.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1111, added 1125
+ WARN  Tarball download average speed 49 KiB/s (size 181 KiB) is below 50 KiB/s: https://registry.npmjs.org/eslint-plugin-react/-/eslint-plugin-react-7.37.5.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1114, added 1128
+ WARN  Tarball download average speed 21 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-7.29.7.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1117, added 1131
+Progress: resolved 1142, reused 0, downloaded 1118, added 1131
+ WARN  Tarball download average speed 42 KiB/s (size 163 KiB) is below 50 KiB/s: https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz (GET)
+Progress: resolved 1142, reused 0, downloaded 1121, added 1135
+Progress: resolved 1142, reused 0, downloaded 1122, added 1135
+Progress: resolved 1142, reused 0, downloaded 1122, added 1136
+Progress: resolved 1142, reused 0, downloaded 1123, added 1137
+Progress: resolved 1142, reused 0, downloaded 1124, added 1137
+Progress: resolved 1142, reused 0, downloaded 1125, added 1138
+Progress: resolved 1142, reused 0, downloaded 1125, added 1139
+Progress: resolved 1142, reused 0, downloaded 1126, added 1139
+Progress: resolved 1142, reused 0, downloaded 1126, added 1140
+Progress: resolved 1142, reused 0, downloaded 1127, added 1140
+Progress: resolved 1142, reused 0, downloaded 1127, added 1141
+Progress: resolved 1142, reused 0, downloaded 1128, added 1141
+Progress: resolved 1142, reused 0, downloaded 1128, added 1142, done
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @prisma/client@6.19.3, @prisma/engines@6.19.3,      │
+│   @reown/appkit@1.8.9, @sentry/cli@2.58.6, bufferutil@4.1.0,                 │
+│   esbuild@0.28.2, keccak@3.0.4, prisma@6.19.3, unrs-resolver@1.12.2,         │
+│   utf-8-validate@5.0.10, utf-8-validate@6.0.6.                               │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 1m 4.2s using pnpm v10.33.0

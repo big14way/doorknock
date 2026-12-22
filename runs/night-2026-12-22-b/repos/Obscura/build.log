@@ -1,0 +1,8 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> obscura@0.1.0 build
+> hardhat compile
+
+Generating typings for: 27 artifacts in dir: typechain-types for target: ethers-v6
+Successfully generated 86 typings!
+Compiled 19 Solidity files successfully (evm target: paris).

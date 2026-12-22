@@ -1,0 +1,36 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +54
+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 54, reused 24, downloaded 4, added 28
+ WARN  Tarball download average speed 4 KiB/s (size 5 KiB) is below 50 KiB/s: https://registry.npmjs.org/@next/env/-/env-16.5.3.tgz (GET)
+Progress: resolved 54, reused 24, downloaded 15, added 38
+ WARN  Tarball download average speed 37 KiB/s (size 40 KiB) is below 50 KiB/s: https://registry.npmjs.org/@tailwindcss/node/-/node-4.3.5.tgz (GET)
+ WARN  Tarball download average speed 24 KiB/s (size 32 KiB) is below 50 KiB/s: https://registry.npmjs.org/tapable/-/tapable-2.3.6.tgz (GET)
+Progress: resolved 54, reused 24, downloaded 20, added 44
+ WARN  Tarball download average speed 25 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/magic-string/-/magic-string-1.5.1.tgz (GET)
+Progress: resolved 54, reused 24, downloaded 24, added 48
+Progress: resolved 54, reused 24, downloaded 26, added 50
+Progress: resolved 54, reused 24, downloaded 27, added 50
+Progress: resolved 54, reused 24, downloaded 28, added 52
+Progress: resolved 54, reused 24, downloaded 29, added 52
+Progress: resolved 54, reused 24, downloaded 29, added 53
+Progress: resolved 54, reused 24, downloaded 30, added 53
+Progress: resolved 54, reused 24, downloaded 30, added 54
+Progress: resolved 54, reused 24, downloaded 30, added 54, done
+
+dependencies:
++ motion 15.0.3
++ next 16.5.3
++ react 19.3.1
++ react-dom 19.3.1
+
+devDependencies:
++ @tailwindcss/postcss 4.3.5
++ @types/node 26.6.12
++ @types/react 19.3.4
++ @types/react-dom 19.3.0
++ tailwindcss 4.3.5
++ typescript 7.1.2
+
+Done in 27.4s using pnpm v10.33.0

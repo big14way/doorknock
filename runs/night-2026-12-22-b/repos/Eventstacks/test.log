@@ -1,0 +1,246 @@
+npm warn Unknown env config "store-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> event-ticketing-main@1.0.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m~/Developer/doorknock-run/.work/Eventstacks[39m
+
+[90mstdout[2m | unknown test
+[22m[39mUpdated deployment plan file
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that organizer can create an event successfully
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails with invalid ticket count (zero)
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails with invalid ticket count (too many)
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails with price below minimum
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails when start block is in the past
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails when end block is before start block
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Creation[2m > [22m[2mensures that event creation fails when duration is too short
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Purchase[2m > [22m[2mensures that user can buy a ticket for an active event
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Purchase[2m > [22m[2mensures that buying a ticket fails for non-existent event
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Purchase[2m > [22m[2mensures that buying fails when event hasn't started yet
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Purchase[2m > [22m[2mensures that multiple tickets can be sold and tracked correctly
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Purchase[2m > [22m[2mensures that buying fails when event is sold out
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Transfer[2m > [22m[2mensures that ticket owner can transfer their ticket
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Transfer[2m > [22m[2mensures that non-owner cannot transfer a ticket
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Transfer[2m > [22m[2mensures that transfer to self fails
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Refund[2m > [22m[2mensures that organizer can refund a ticket
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mTicket Refund[2m > [22m[2mensures that non-organizer cannot refund a ticket
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Management[2m > [22m[2mensures that organizer can cancel event before it starts
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mEvent Management[2m > [22m[2mensures that organizer can invalidate a ticket
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that get-contract-hash returns a hash
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that verify-contract-integrity returns true
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that get-event-id-string converts uint to ascii
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that get-ticket-id-string converts uint to ascii
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that get-event-status-string returns correct status
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+[90mstderr[2m | tests/event.test.ts[2m > [22m[2mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22m[2mRead-Only Functions - Clarity 4 Features[2m > [22m[2mensures that get-ticket-valid-status returns correct status
+[22m[39mError: Runtime error while interpreting ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event
+
+ [31m❯[39m tests/event.test.ts [2m([22m[2m25 tests[22m[2m | [22m[31m25 failed[39m[2m)[22m[32m 10[2mms[22m[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that organizer can create an event successfully[39m[32m 3[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u8, u152) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with invalid ticket count (zero)[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u0, u1000000, u9, u153) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with invalid ticket count (too many)[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u20000, u1000000, u10, u154) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with price below minimum[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u500000, u11, u155) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when start block is in the past[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u6, u156) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when end block is before start block[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u13, u12) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when duration is too short[39m[32m 1[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u14, u17) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that user can buy a ticket for an active event[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u15, u159) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying a ticket fails for non-existent event[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::buy-ticket(u999999) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying fails when event hasn't started yet[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u17, u161) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that multiple tickets can be sold and tracked correctly[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u3, u1000000, u18, u162) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying fails when event is sold out[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u1, u1000000, u19, u163) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that ticket owner can transfer their ticket[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u20, u164) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that non-owner cannot transfer a ticket[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u21, u165) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that transfer to self fails[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u22, u166) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Refund[2m > [22mensures that organizer can refund a ticket[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u23, u167) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Refund[2m > [22mensures that non-organizer cannot refund a ticket[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u24, u168) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Management[2m > [22mensures that organizer can cancel event before it starts[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u25, u169) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Management[2m > [22mensures that organizer can invalidate a ticket[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u26, u170) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-contract-hash returns a hash[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::get-contract-hash() -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that verify-contract-integrity returns true[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::verify-contract-integrity() -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-event-id-string converts uint to ascii[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::get-event-id-string(u42) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-ticket-id-string converts uint to ascii[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::get-ticket-id-string(u123) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-event-status-string returns correct status[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u27, u171) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m   [31m×[31m Event Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-ticket-valid-status returns correct status[39m[32m 0[2mms[22m[39m
+[31m     → Call contract function error: event::create-event(u100, u1000000, u28, u172) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 25 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that organizer can create an event successfully
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u8, u152) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with invalid ticket count (zero)
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u0, u1000000, u9, u153) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with invalid ticket count (too many)
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u20000, u1000000, u10, u154) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails with price below minimum
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u500000, u11, u155) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when start block is in the past
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u6, u156) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when end block is before start block
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u13, u12) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Creation[2m > [22mensures that event creation fails when duration is too short
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u14, u17) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that user can buy a ticket for an active event
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u15, u159) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying a ticket fails for non-existent event
+[31m[1mUnknown Error[22m: Call contract function error: event::buy-ticket(u999999) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying fails when event hasn't started yet
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u17, u161) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that multiple tickets can be sold and tracked correctly
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u3, u1000000, u18, u162) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Purchase[2m > [22mensures that buying fails when event is sold out
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u1, u1000000, u19, u163) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that ticket owner can transfer their ticket
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u20, u164) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that non-owner cannot transfer a ticket
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u21, u165) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Transfer[2m > [22mensures that transfer to self fails
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u22, u166) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Refund[2m > [22mensures that organizer can refund a ticket
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u23, u167) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mTicket Refund[2m > [22mensures that non-organizer cannot refund a ticket
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u24, u168) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Management[2m > [22mensures that organizer can cancel event before it starts
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u25, u169) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mEvent Management[2m > [22mensures that organizer can invalidate a ticket
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u26, u170) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-contract-hash returns a hash
+[31m[1mUnknown Error[22m: Call contract function error: event::get-contract-hash() -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that verify-contract-integrity returns true
+[31m[1mUnknown Error[22m: Call contract function error: event::verify-contract-integrity() -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-event-id-string converts uint to ascii
+[31m[1mUnknown Error[22m: Call contract function error: event::get-event-id-string(u42) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-ticket-id-string converts uint to ascii
+[31m[1mUnknown Error[22m: Call contract function error: event::get-ticket-id-string(u123) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-event-status-string returns correct status
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u27, u171) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/event.test.ts[2m > [22mEvent Ticketing Contract Tests - Clarity 4 Enhanced[2m > [22mRead-Only Functions - Clarity 4 Features[2m > [22mensures that get-ticket-valid-status returns correct status
+[31m[1mUnknown Error[22m: Call contract function error: event::create-event(u100, u1000000, u28, u172) -> Contract 'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.event' does not exist[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m25 failed[39m[22m[90m (25)[39m
+[2m   Start at [22m 17:11:12
+[2m   Duration [22m 810ms[2m (transform 27ms, setup 0ms, collect 25ms, tests 10ms, environment 522ms, prepare 80ms)[22m
+
